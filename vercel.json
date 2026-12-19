@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|images/|bjp-logo\\.svg|.*\\.png|.*\\.webmanifest|sw\\.js|workbox-.*|offline\\.html).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

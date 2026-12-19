@@ -1,0 +1,311 @@
+{
+  "brand": {
+    "name": "Rajan Naik",
+    "shortName": "Rajan Naik",
+    "devanagari": "राजन नाईक",
+    "title": "Member of the Legislative Assembly",
+    "constituency": "Nalasopara, Maharashtra",
+    "eyebrow": "Nalasopara · Maharashtra",
+    "shri": "Shri"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "biography": "Biography",
+    "journey": "Journey",
+    "constituency": "Constituency",
+    "development": "Development",
+    "assembly": "Assembly",
+    "publicRecords": "Public Records",
+    "newsroom": "Newsroom",
+    "community": "Community",
+    "work": "Work",
+    "media": "Media",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skipToContent": "Skip to main content",
+    "installApp": "Install App",
+    "backToTop": "Back to Top"
+  },
+  "manogat": {
+    "label": "Message from Rajan Naik",
+    "dialogLabel": "Message from Rajan Naik — Manogat PDF",
+    "canvasAlt": "Original Marathi Manogat letter from Shri Rajan Naik",
+    "closeLabel": "Close message",
+    "resetZoom": "Reset zoom",
+    "fallbackText": "Preview could not be rendered inline on this device. You can open the original Marathi PDF directly.",
+    "openOriginal": "Open original PDF"
+  },
+  "hero": {
+    "supporting": "A documentary biography, constituency archive, and public service record for 132 — Nalasopara, Palghar district.",
+    "primaryCta": "Explore the Journey",
+    "secondaryCta": "View Development Projects",
+    "scrollCue": "Scroll to explore"
+  },
+  "biography": {
+    "index": "01",
+    "eyebrow": "Biography",
+    "heading": "Rajan Balkrishna Naik",
+    "lead": "Indian politician and businessman representing the Nalasopara Assembly constituency (132) in Maharashtra’s Palghar district.",
+    "body1": "A member of the Bharatiya Janata Party, he completed his Bachelor of Commerce in 1985 in Vasai and pursued a career in construction, land development, and fuel retail before contesting the 2014 Assembly election and serving as BJP Vasai–Virar District President and Nalasopara Assembly Constituency Chief.",
+    "body2": "On 23 November 2024, he was elected to the Maharashtra Legislative Assembly with 1,65,113 votes and a winning margin of 36,875 votes. Since assuming office, he has raised matters concerning railway flyovers, healthcare infrastructure, electricity supply, residential redevelopment, and regional urban planning.",
+    "cta": "Read Full Profile",
+    "figureCaption": "Fig. 15 · Walking portrait from the supplied archive"
+  },
+  "journey": {
+    "index": "02",
+    "eyebrow": "Political Journey",
+    "heading": "A journey of public service",
+    "sub": "An archival sequence documenting organisational meetings, party discussions, and state-level constituency visits.",
+    "pageSub": "15 documented educational, professional, organisational, electoral, and legislative chapters — 1979 to September 2026.",
+    "archivalNote": "Architectural motif · No verified archival photograph supplied for this chapter",
+    "viewRelatedProject": "View related project"
+  },
+  "constituency": {
+    "index": "03",
+    "eyebrow": "Constituency Overview",
+    "heading": "Nalasopara at a glance",
+    "sub": "An illustrative architectural overview highlighting key areas of civic engagement documented in the photograph archive. Verified GIS boundaries and official ward coordinates are pending publication integration.",
+    "illustrativeNote": "Illustrative schematic · Not an exact geographic map",
+    "listHeading": "Focus Areas",
+    "viewPhoto": "View in archive",
+    "closeSheet": "Close details"
+  },
+  "infrastructure": {
+    "index": "04",
+    "eyebrow": "Infrastructure & Field Review",
+    "heading": "Monitoring works on the ground",
+    "sub": "Documented construction site inspections and outdoor plan reviews conducted with engineering personnel. Photographed site visits do not imply project completion or budget claims.",
+    "primaryCaption": "Photo 09 · Construction site visit with engineers",
+    "secondaryCaption": "Photo 13 · Outdoor infrastructure plan review",
+    "tabs": {
+      "all": "All Focus Areas",
+      "roads": "Site Inspections",
+      "plans": "Plan Reviews"
+    },
+    "note": "Official budgets, sanction dates, and department references will be published here once verified."
+  },
+  "transport": {
+    "index": "05",
+    "eyebrow": "Transportation & Inaugurations",
+    "heading": "Keeping Nalasopara moving",
+    "sub": "Documentary photographs capturing a public bus service ceremony and a civic facility ribbon-cutting event.",
+    "card1Title": "Public Bus Service Ceremony",
+    "card1Text": "Traditional ceremony photographed under umbrellas alongside transport personnel and citizens.",
+    "card2Title": "Facility Inauguration",
+    "card2Text": "Ceremonial ribbon-cutting event recorded in the supplied public events archive."
+  },
+  "jansampark": {
+    "index": "06",
+    "eyebrow": "Jansampark",
+    "heading": "Direct citizen connect",
+    "sub": "Meeting families, housing societies, and commuters in Nalasopara lanes to listen directly to local civic concerns.",
+    "cta": "Contact Public Office",
+    "prev": "Previous story",
+    "next": "Next story"
+  },
+  "monsoon": {
+    "index": "07",
+    "eyebrow": "Monsoon & Field Visits",
+    "heading": "Present in challenging weather",
+    "sub": "Unretouched documentary records of monsoon street inspections, rain-gear field visits, and emergency-service coordination.",
+    "authenticity": "Original photographs preserved without artificial rain or lighting effects."
+  },
+  "admin": {
+    "index": "08",
+    "eyebrow": "Government & Administration",
+    "heading": "Institutional dialogue & representations",
+    "sub": "Official courtesy meetings, departmental roundtables, Maharashtra Police coordination visits, and formal written representations.",
+    "primaryDocTitle": "Formal Written Representation",
+    "primaryDocText": "Recorded across two archive angles (Photos 50 & 54). Subject matter and approval outcomes are not inferred beyond the documented photograph."
+  },
+  "media": {
+    "index": "09",
+    "eyebrow": "Public Addresses & Media",
+    "heading": "Voices from public gatherings",
+    "sub": "Speeches, press interactions, community hall addresses, and stage views drawn directly from the supplied archive. Video playback will activate when official recordings are linked.",
+    "noQuoteNote": "No fabricated quotations or synthetic audio recordings are published on this site.",
+    "openFullMedia": "Explore Media Archive"
+  },
+  "health": {
+    "index": "10",
+    "eyebrow": "Health & Awareness",
+    "heading": "Well-being and civic care",
+    "sub": "Participation in mental well-being awareness initiatives and community blood donation recognition programmes.",
+    "item1Title": "Mental Well-Being Awareness Lamp Lighting",
+    "item1Desc": "Ceremonial lamp lighting beside the community awareness display (Photo 40).",
+    "item2Title": "Blood Donation Certificate Recognition",
+    "item2Desc": "Encouraging voluntary donors and organisers at a local blood donation drive (Photo 34)."
+  },
+  "sports": {
+    "index": "11",
+    "eyebrow": "Youth & Sports",
+    "heading": "Energy, unity, and active living",
+    "sub": "Joining youth runners and community organisers at the Namo Yuva Run and Umralla Unity Run.",
+    "industryEyebrow": "Industry & Enterprise",
+    "industryHeading": "Supporting local business dialogue",
+    "industryText": "Engaging with local entrepreneurs and business community representatives during an industry gathering (Photo 12)."
+  },
+  "community": {
+    "index": "12",
+    "eyebrow": "Community Celebrations",
+    "heading": "Bonds built across neighbourhoods",
+    "sub": "Raksha Bandhan gatherings, traditional tilak welcomes, evening community interactions, and public felicitations across Nalasopara.",
+    "pageHeading": "Social, Cultural & Community Engagement"
+  },
+  "national": {
+    "index": "13",
+    "eyebrow": "National Events",
+    "heading": "Honouring the Tricolour together",
+    "sub": "Dignified community processions, flag marches, and national observances captured with respect for the natural proportions of the Indian flag."
+  },
+  "culture": {
+    "index": "14",
+    "eyebrow": "Faith, Culture & Maharashtra",
+    "heading": "Honouring shared traditions",
+    "sub": "Temple visits, Ganeshotsav prayers, Durga Puja pandal visits, floral shrines, and spiritual ceremonies preserved with dignity."
+  },
+  "gallery": {
+    "index": "15",
+    "eyebrow": "Complete Photographic Archive",
+    "heading": "All 56 supplied photographs",
+    "sub": "Browse, filter, search, and inspect every supplied photograph in full resolution. Photos flagged for review remain clearly marked until publication clearance.",
+    "searchPlaceholder": "Search by keyword, category, or number...",
+    "showing": "Showing {{count}} of {{total}} photographs",
+    "empty": "No photographs match your current filter.",
+    "resetFilters": "Reset filters",
+    "reviewBadge": "Review required",
+    "download": "Download photo",
+    "share": "Copy link",
+    "copied": "Link copied",
+    "prev": "Previous",
+    "next": "Next",
+    "close": "Close viewer",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "news": {
+    "index": "16",
+    "eyebrow": "Archive Notes & Updates",
+    "heading": "Documented field records",
+    "sub": "Structured stories derived strictly from the supplied photography archive—without fabricated news, quotes, or dates.",
+    "readMore": "Read record",
+    "backToNews": "Back to Archive",
+    "newsroomHeading": "Newsroom & Verified Sources",
+    "newsroomSub": "Concise summaries of documented coverage and official filings—no fabricated headlines, logos, or copied articles.",
+    "linkPending": "URL pending verification"
+  },
+  "contact": {
+    "index": "17",
+    "eyebrow": "Contact & Jansampark Office",
+    "heading": "Reach the public office",
+    "sub": "Use this accessible enquiry and grievance form. Official telephone, email, WhatsApp, and visiting hours can be configured once authorised.",
+    "demoBanner": "Demonstration mode: Backend submission is not yet connected. No personal information is stored or falsely reported as submitted.",
+    "officeLabel": "Office Details",
+    "addressValue": "Nalasopara Constituency Office · Exact address pending verification",
+    "hoursValue": "Visiting hours pending official confirmation",
+    "phoneValue": "Official phone & WhatsApp pending authorization",
+    "form": {
+      "fullName": "Full Name",
+      "mobile": "Mobile Number (10 digits)",
+      "locality": "Locality / Area",
+      "category": "Enquiry Category",
+      "categories": {
+        "civic": "Civic & Infrastructure",
+        "transport": "Transportation",
+        "health": "Health & Welfare",
+        "appointment": "Office Appointment",
+        "other": "General Enquiry"
+      },
+      "subject": "Subject",
+      "description": "Message / Details",
+      "consent": "I acknowledge this is a demonstration preview form and no live backend submission will occur.",
+      "submit": "Validate & Preview Submission",
+      "reset": "Clear Form",
+      "previewTitle": "Validation Passed (Preview Only)",
+      "previewBody": "All fields are valid. Because no backend endpoint is connected in this environment, your data was not transmitted or saved.",
+      "errors": {
+        "required_name": "Please enter your full name (at least 2 characters).",
+        "invalid_mobile": "Please enter a valid 10-digit Indian mobile number.",
+        "required_locality": "Please enter your locality or ward area.",
+        "required_category": "Please select an enquiry category.",
+        "required_subject": "Please enter a short subject line.",
+        "required_description": "Please describe your enquiry (at least 10 characters).",
+        "required_consent": "Please confirm the consent checkbox to proceed."
+      }
+    }
+  },
+  "closing": {
+    "eyebrow": "With Gratitude",
+    "heading": "Rajan Naik",
+    "sub": "Nalasopara, Maharashtra",
+    "contactCta": "Contact Office",
+    "galleryCta": "Explore Archive"
+  },
+  "footer": {
+    "disclaimer": "Independent demonstration archive built with supplied photographs. Pending formal publication authorisation.",
+    "quickLinks": "Navigation",
+    "legal": "Information",
+    "privacy": "Privacy Policy",
+    "disclaimerLink": "Disclaimer",
+    "offlineNotice": "Offline mode — Viewing cached content.",
+    "iosTitle": "Install on iPhone or iPad",
+    "iosSteps": "Tap the Share icon in Safari, then scroll down and select Add to Home Screen.",
+    "copyright": "© 2026 Rajan Naik Archive Prototype"
+  },
+  "development": {
+    "eyebrow": "Development Tracker",
+    "heading": "Key constituency initiatives",
+    "previewSub": "Selected documented proposals, land-transfer approvals, and regional infrastructure interventions across Nalasopara and Vasai–Virar.",
+    "exploreAll": "Explore All Development Projects",
+    "trackerTitle": "Development Tracker",
+    "trackerSub": "13 documented proposals, land approvals, public interventions, and planning updates. Physical infrastructure and advocacy representations are tracked separately without invented budgets or percentages.",
+    "totalRecords": "Total documented records",
+    "physicalLabel": "Physical infrastructure / utility items",
+    "advocacyLabel": "Planning, housing & public representations",
+    "searchPlaceholder": "Search by project, locality, or keyword...",
+    "tabProjects": "Projects",
+    "tabMap": "Map",
+    "approxNote": "Marker positions are illustrative locality references pending verified GIS constituency boundaries.",
+    "openDetails": "View project details",
+    "budgetPending": "Budget & completion % not published in supplied records",
+    "empty": "No projects match your search or category filter.",
+    "notFound": "Development record not found.",
+    "backToTracker": "Back to Development Tracker",
+    "lastUpdated": "Latest documented date",
+    "roleLabel": "Documented Role",
+    "agencyLabel": "Responsible Agency",
+    "budgetLabel": "Budget & Progress",
+    "infoUnavailable": "Pending official confirmation",
+    "historyHeading": "Chronological History",
+    "relatedPhotos": "Related Archive Photographs",
+    "sourcesHeading": "Documented Sources"
+  },
+  "elections": {
+    "eyebrow": "Electoral History",
+    "heading": "Nalasopara Assembly Elections",
+    "sub": "Factual comparison of 2014 and 2024 results for 132 — Nalasopara from affidavit and Form 20 records.",
+    "totalVotes": "Total votes recorded",
+    "margin": "Winning margin",
+    "showAll": "View full Form 20 breakdown",
+    "showTop": "Show top two candidates",
+    "electorateNote": "Note: The electorate size changed substantially between 2014 and 2024; vote totals should be read in their respective election-year contexts."
+  },
+  "assembly": {
+    "eyebrow": "Legislative Activities",
+    "heading": "Inside the Legislative Assembly",
+    "sub": "Documented Assembly interventions, calling-attention notices, and recorded government responses.",
+    "allYears": "All Years",
+    "responseLabel": "Documented Response / Follow-up",
+    "integrityNote": "Attendance totals and unverified legislative performance counts are intentionally omitted pending official Assembly publications."
+  },
+  "records": {
+    "eyebrow": "Transparency & Sources",
+    "heading": "Public Records",
+    "sub": "Objective historical disclosures from 2014 and 2024 affidavits, expenditure filings, Form 20 results, and government directories.",
+    "openSource": "View source",
+    "disclaimer": "Asset and liability figures reflect the relevant dated affidavit categories only and do not represent current personal net worth. Pending cases recorded in an affidavit are allegations and do not establish guilt."
+  }
+}

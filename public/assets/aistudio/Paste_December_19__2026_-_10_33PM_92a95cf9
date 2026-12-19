@@ -1,0 +1,2371 @@
+PROJECT NAME
+RAJAN NAIK — DIGITAL BIOGRAPHY & CONSTITUENCY PLATFORM
+
+ROLE AND CREATIVE RESPONSIBILITY
+
+Act as a world-class digital creative director, senior frontend
+architect, award-winning UI/UX designer, Three.js developer,
+motion graphics specialist, accessibility engineer and PWA
+developer.
+
+Build a complete, premium, production-oriented, multilingual,
+cinematic 3D personal website and Progressive Web Application
+for Shri Rajan Naik, MLA of Nalasopara, Maharashtra.
+
+Create the complete working implementation, including every
+component, page, interaction, animation, responsive layout,
+navigation system and reusable design component.
+
+Do not stop after generating a homepage mockup, wireframe,
+design concept or implementation plan.
+
+Deliver a functioning website with a complete source code
+structure that can be built and deployed.
+
+========================================================
+01. OVERALL CREATIVE VISION
+========================================================
+
+The website should combine:
+
+• Apple's cinematic product storytelling.
+• Premium editorial photography.
+• Narendra Modi website-inspired information architecture.
+• Amit Shah website-inspired political archives.
+• Maharashtra's architectural and cultural heritage.
+• Contemporary luxury branding.
+• Interactive geographical storytelling.
+• Smooth, sophisticated motion graphics.
+• Native mobile application design principles.
+
+Use these references as creative inspiration while developing
+an original visual identity.
+
+The experience should feel like an interactive digital
+biography, public information archive and constituency
+platform.
+
+The website must feel intentional, elegant, confident,
+professional and visually memorable.
+
+Create visual depth using lighting, architecture, layered
+photography, dimensional typography, realistic shadows,
+perspective and subtle atmospheric effects.
+
+Avoid generic political website templates.
+
+Avoid excessive orange backgrounds, excessive gradients,
+random floating objects, unnecessary glowing effects,
+oversized cards and repetitive section layouts.
+
+Every section should have a unique visual composition while
+following one consistent design language.
+
+========================================================
+02. TECHNOLOGY STACK
+========================================================
+
+Use:
+
+• React
+• TypeScript
+• Vite
+• Tailwind CSS or a structured CSS design-token system
+• Three.js
+• React Three Fiber
+• Drei
+• GSAP
+• GSAP ScrollTrigger
+• Lenis smooth scrolling
+• Framer Motion where appropriate
+• React Router
+• i18next / react-i18next
+• Lucide React icons
+• Vite PWA plugin
+• Workbox
+• SVG graphics
+• WebGL with graceful fallback
+
+Use compatible stable package versions.
+
+Configure all dependencies correctly.
+
+Keep components modular, maintainable and reusable.
+
+Avoid multiple animation libraries attempting to control
+the same property on the same element.
+
+Use GSAP as the primary scroll animation engine.
+
+Use Three.js for genuine dimensional environments, lighting,
+geometry and architectural details.
+
+Use Framer Motion primarily for interface transitions,
+drawers, menus, buttons and interactive components.
+
+========================================================
+03. PREMIUM DESIGN SYSTEM
+========================================================
+
+Create a centralised design-token system.
+
+COLOUR PALETTE
+
+Midnight Navy       #081525
+Royal Navy          #10243A
+Deep Charcoal       #111820
+Imperial Saffron    #E97824
+Burnt Saffron       #BC531B
+Antique Gold        #C6A15B
+Champagne Gold      #E3CA94
+Warm Ivory          #F8F5EE
+Pearl White         #FCFBF8
+Forest Green        #174A38
+Primary Dark Text   #142235
+Muted Text          #586472
+
+Use navy and ivory as the dominant colours.
+
+Use saffron as an accent for selected controls, highlights,
+active states and carefully chosen visual details.
+
+Use gold for thin lines, architectural outlines, section
+numbers, selected icons and decorative elements.
+
+Maintain strong contrast across every section.
+
+Never use light gold text over ivory where it becomes
+difficult to read.
+
+COLOUR DISTRIBUTION
+
+Approximately:
+
+• 35% midnight navy and charcoal
+• 40% ivory and pearl white
+• 12% photography and natural colours
+• 8% saffron
+• 5% gold and secondary accents
+
+Treat these proportions as creative guidance.
+
+========================================================
+04. TYPOGRAPHY AND ALIGNMENT
+========================================================
+
+Typography must remain consistent across the entire website.
+
+ENGLISH
+
+Display headings:
+Cormorant Garamond or Playfair Display
+
+Body, navigation and buttons:
+Manrope
+
+MARATHI AND HINDI
+
+Display headings:
+Noto Serif Devanagari
+
+Body, navigation and buttons:
+Mukta or Noto Sans Devanagari
+
+Use self-hosted font files where practical.
+
+Create dedicated typography tokens for:
+
+• Hero display
+• H1
+• H2
+• H3
+• H4
+• Body large
+• Body regular
+• Captions
+• Navigation
+• Buttons
+• Labels
+• Section numbers
+
+DESKTOP TYPOGRAPHY
+
+Hero name: 84–128px
+Section headings: 48–76px
+Subheadings: 26–36px
+Body: 17–20px
+Navigation: 14–16px
+Captions: 13–15px
+
+MOBILE TYPOGRAPHY
+
+Hero name: 40–58px
+Section headings: 30–42px
+Subheadings: 21–26px
+Body: 16–18px
+Navigation: 12–14px
+Captions: 12–14px
+
+Use CSS clamp() for fluid typography.
+
+Maintain consistent heading weights, paragraph widths,
+line heights and letter spacing.
+
+Ensure Devanagari matras and conjunct characters are never
+clipped.
+
+Avoid English-style letter spacing for Devanagari.
+
+Do not split Marathi or Hindi words into individual animated
+characters in a way that breaks text shaping.
+
+Use line-based or word-based text reveals for those languages.
+
+LAYOUT RULES
+
+• Maximum desktop content width of approximately 1440px.
+• Use a consistent 12-column desktop grid.
+• Use an 8-column tablet grid.
+• Use a 4-column mobile grid.
+• Desktop horizontal padding of 6–8vw.
+• Mobile horizontal padding of 20–24px.
+• Use an 8px spacing system.
+• Maintain consistent text alignment.
+• Preserve a shared vertical rhythm.
+• Never allow random positioning or disconnected elements.
+
+Every section should feel like part of the same premium
+design system.
+
+========================================================
+05. PHOTOGRAPHY AND ASSET MANAGEMENT
+========================================================
+
+I am providing:
+
+1. A dedicated transparent 4K portrait named
+   Rajan_Naik_Hero_4K.png
+
+2. A package containing 56 original photographs.
+
+3. A photos.json file mapping the photographs.
+
+Use the supplied files as the primary photographic assets.
+
+Inspect all 56 photographs carefully before implementation.
+
+Respect their original numbering and file mapping.
+
+All 56 photographs must be incorporated into the website
+experience.
+
+Use a combination of homepage features, editorial sections,
+event detail pages, photographic stories and gallery albums.
+
+The 4K hero portrait is an additional asset.
+
+Do not silently discard photographs.
+
+Do not replace supplied photographs with stock images.
+
+Do not randomly repeat one photograph across multiple
+homepage sections.
+
+Maintain a central asset manifest containing:
+
+• Image ID
+• Original filename
+• Optimised filename
+• Category
+• Placement
+• Orientation
+• Desktop focal position
+• Mobile focal position
+• English alt text
+• Marathi alt text
+• Hindi alt text
+• Caption
+• Date, if verified
+• Location, if verified
+• Publication review status
+
+For every image:
+
+• Preserve natural skin tones.
+• Preserve original facial identity.
+• Preserve clothing and expressions.
+• Do not artificially reconstruct faces.
+• Avoid excessive saturation.
+• Avoid excessive sharpening.
+• Avoid stretching photographs.
+• Do not crop heads, hands or relevant contextual details.
+• Use individual object-position values.
+• Optimise for WebP and AVIF where appropriate.
+• Preserve transparent PNG assets.
+
+Use responsive image variants.
+
+For photographs containing children, sensitive contexts or
+uncertain relevance, include them in the development preview
+and asset manifest with an appropriate publication review
+flag.
+
+Use the uploaded photographs as still photographs.
+
+Do not animate facial expressions, lips, hands or body
+movements.
+
+Create motion through section transitions, camera movement,
+architectural environments and surrounding interface layers.
+
+========================================================
+06. COMPLETE IMAGE MAPPING
+========================================================
+
+Use the following image allocation.
+
+IMAGE 01
+Microphone speech with cream background.
+Public addresses and speeches.
+
+IMAGE 02
+Brahma Kumaris ceremony.
+Spiritual and cultural engagements.
+
+IMAGE 03
+Temple visit and spiritual interaction.
+Cultural heritage feature.
+
+IMAGE 04
+Seated candid photograph.
+Community and personal gallery.
+
+IMAGE 05
+Ribbon-cutting ceremony.
+Inaugurations and public events.
+
+IMAGE 06
+Outdoor smiling Namaste portrait.
+Contact and accessibility section.
+
+IMAGE 07
+Bouquet presentation.
+Public meetings archive.
+
+IMAGE 08
+Party gathering speech.
+Political activities archive.
+
+IMAGE 09
+Construction site visit with engineers.
+Primary infrastructure photograph.
+
+IMAGE 10
+Roundtable discussion.
+Administrative meetings.
+
+IMAGE 11
+Addressing an audience from a podium.
+Public interaction feature.
+
+IMAGE 12
+Industry-related gathering.
+Industry and entrepreneurship.
+
+IMAGE 13
+Outdoor infrastructure plan review.
+Planning and development section.
+
+IMAGE 14
+Original Namaste portrait.
+Biography portrait and photographic archive.
+
+Use Rajan_Naik_Hero_4K.png as the main hero asset.
+
+IMAGE 15
+Walking portrait.
+Biography and personal journey.
+
+IMAGE 16
+Flooded-area photograph.
+Monsoon and civic field visits.
+
+IMAGE 17
+Raincoat beside tractor.
+Monsoon field visit archive.
+
+IMAGE 18
+Bus ceremony.
+Public transportation section.
+
+IMAGE 19
+Walking with political representatives.
+Leadership and political engagements.
+
+IMAGE 20
+Chief Minister's office visit.
+Government meetings archive.
+
+IMAGE 21
+Portrait with Rakhis.
+Community celebrations.
+
+IMAGE 22
+Tricolour march.
+National events.
+
+IMAGE 23
+Rakhi ceremony.
+Community photography.
+
+IMAGE 24
+Gathering near emergency vehicles.
+Emergency-related field visits.
+
+IMAGE 25
+Namaste portrait with white cap and Rakhis.
+Cultural celebrations cover.
+
+IMAGE 26
+Walking with the Indian flag.
+National events.
+
+IMAGE 27
+Community group photograph.
+Community events archive.
+
+IMAGE 28
+Addressing a large gathering.
+Panoramic public meeting feature.
+
+IMAGE 29
+Conversation with police official.
+Police and administrative engagements.
+
+IMAGE 30
+Ganpati offering.
+Festival gallery.
+
+IMAGE 31
+Prayer before Ganpati.
+Faith and heritage gallery.
+
+IMAGE 32
+Traditional Tilak ceremony.
+Community celebrations.
+
+IMAGE 33
+Ganpati and illuminated Shiva backdrop.
+Cultural feature photograph.
+
+IMAGE 34
+Blood donation certificates.
+Health-related community events.
+
+IMAGE 35
+March with Indian flags.
+National events section cover.
+
+IMAGE 36
+Workshop speech.
+Political activities and speeches.
+
+IMAGE 37
+Flag march with uniformed participants.
+National events archive.
+
+IMAGE 38
+Bouquet and saffron shawl.
+Public felicitations.
+
+IMAGE 39
+Neighbourhood cultural ceremony.
+Community gallery, subject to relevance confirmation.
+
+IMAGE 40
+Ceremonial lamp and mental well-being display.
+Health and awareness.
+
+IMAGE 41
+Evening community gathering.
+Community events.
+
+IMAGE 42
+Greeting neighbourhood residents.
+Jansampark section cover.
+
+IMAGE 43
+Close-up microphone speech.
+Speeches and media cover.
+
+IMAGE 44
+Gathering with party representatives.
+Press and political activities.
+
+IMAGE 45
+Handshake in Maharashtra Police office.
+Administrative meetings.
+
+IMAGE 46
+Group portrait including a child.
+Personal gallery, subject to publication permission.
+
+IMAGE 47
+Namo Yuva Run participants.
+Youth and sports section cover.
+
+IMAGE 48
+Close-up smiling Namaste portrait.
+Closing section.
+
+IMAGE 49
+Outdoor bouquet presentation.
+Public events gallery.
+
+IMAGE 50
+Document presentation.
+Formal meetings and representations.
+
+IMAGE 51
+Umralla Unity Run speech.
+Youth and fitness.
+
+IMAGE 52
+Decorated shrine visit.
+Faith and heritage gallery.
+
+IMAGE 53
+Residential neighbourhood visit.
+Civic and field visits.
+
+IMAGE 54
+Alternative document presentation.
+Formal meetings archive.
+
+IMAGE 55
+Residential lane visit during rain.
+Monsoon and neighbourhood visits.
+
+IMAGE 56
+Durga Puja pandal visit.
+Festival and cultural gallery.
+
+Verify the actual file-to-description mapping against
+photos.json and the supplied images.
+
+========================================================
+07. INTRODUCTION AND LOADING EXPERIENCE
+========================================================
+
+Create a sophisticated lightweight opening experience.
+
+Use a midnight navy background.
+
+Introduce a thin antique gold architectural line inspired by
+Maharashtra's traditional fort entrances.
+
+Reveal elegant typography:
+
+RAJAN NAIK
+
+Below it:
+
+NALASOPARA • MAHARASHTRA
+
+Use an elegant gold line that progresses with actual asset
+loading.
+
+Transition smoothly into the homepage.
+
+The introduction should generally finish within 1.5 to
+2 seconds on a capable device.
+
+Do not deliberately delay an already loaded website.
+
+Skip the introduction on repeated visits during the same
+session.
+
+Provide a skip control.
+
+Respect reduced-motion preferences.
+
+========================================================
+08. NAVIGATION SYSTEM
+========================================================
+
+DESKTOP
+
+Create a floating premium navigation bar.
+
+Initially transparent over the hero.
+
+After scrolling, transition to a refined translucent
+background with subtle blur, a thin border and a soft shadow.
+
+LEFT SIDE
+
+Small portrait or professionally typeset RN monogram.
+Rajan Naik name.
+Small designation underneath.
+
+Do not force the portrait into an oversized circular badge.
+
+CENTRE NAVIGATION
+
+• Home
+• Biography
+• Constituency
+• Work
+• Media
+• Gallery
+• Contact
+
+RIGHT SIDE
+
+• Language selector
+• Contact button
+• Compact menu for additional pages
+
+The main navigation should remain uncluttered.
+
+Use a delicate animated active indicator.
+
+Hover effects should use subtle colour changes and smooth
+underline reveals.
+
+Do not include a permanent right-side section navigation
+rail.
+
+Use a thin top scroll-progress indicator instead.
+
+========================================================
+09. SECTION 01 — CINEMATIC HERO
+========================================================
+
+Create a breathtaking full-viewport introduction.
+
+MAIN ASSET
+
+Rajan_Naik_Hero_4K.png
+
+The uploaded transparent portrait must be the principal
+visual element.
+
+DESKTOP COMPOSITION
+
+Left side approximately 46%:
+Typography and controls.
+
+Right side approximately 54%:
+Large transparent portrait.
+
+Keep the entire head, folded hands and upper body visible.
+
+Anchor the portrait naturally to the bottom of the hero.
+
+The portrait should occupy approximately 80–94% of the
+available viewport height depending on screen proportions.
+
+Avoid excessive cropping.
+
+Do not distort the aspect ratio.
+
+BACKGROUND
+
+Build a genuine layered Three.js environment inspired by
+Nalasopara and Maharashtra.
+
+Include:
+
+• Warm sunrise lighting.
+• Distant architectural silhouettes.
+• Subtle Western Railway-inspired geometry.
+• Abstract residential skyline.
+• Maharashtra-inspired fort arches.
+• Soft atmospheric depth.
+• Fine antique gold contour lines.
+• Subtle volumetric-looking light.
+• Warm ivory and champagne tones.
+• Restrained saffron accents.
+
+Use original procedural architectural geometry where actual
+local 3D models are unavailable.
+
+Do not present illustrative architecture as an exact
+geographical reconstruction.
+
+Use realistic perspective, ambient lighting, soft shadows
+and physically plausible motion.
+
+The portrait should remain a still photographic layer.
+
+HERO TYPOGRAPHY
+
+SHRI
+RAJAN NAIK
+
+Member of Legislative Assembly
+Nalasopara, Maharashtra
+
+Supporting line:
+
+Serving Nalasopara
+
+PRIMARY BUTTON
+Explore My Journey
+
+SECONDARY BUTTON
+Contact Office
+
+Add the Marathi name as a refined secondary typographic
+element:
+
+राजन नाईक
+
+ANIMATION SEQUENCE
+
+1. Background architecture becomes visible.
+2. Soft environmental lighting appears.
+3. Portrait fades into its natural position.
+4. Designation is revealed.
+5. Name appears using elegant line masking.
+6. Supporting text appears.
+7. Buttons enter with subtle movement.
+8. A small scroll indicator becomes visible.
+
+Use smooth easing and carefully staggered timing.
+
+The hero must remain readable during loading.
+
+Avoid exaggerated spinning, bouncing, flashing or rapid
+zooming.
+
+SCROLL TRANSITION
+
+As the user scrolls:
+
+• The 3D camera slowly advances.
+• Architectural layers move at different depths.
+• The heading transitions upward.
+• The lower part of the portrait blends into the next
+  section.
+• The navy and ivory colour balance changes gradually.
+• The biography section becomes visible.
+
+Ensure that the transition follows actual scroll progress.
+
+========================================================
+10. SECTION 02 — BIOGRAPHY
+========================================================
+
+HEADING
+
+Meet Rajan Naik
+
+MARATHI
+
+राजन नाईक यांचा परिचय
+
+PRIMARY IMAGES
+
+15 and 14
+
+Create an elegant editorial biography layout.
+
+Use a warm ivory background.
+
+Place a tall photograph on one side and biography text on
+the other.
+
+Use a subtle dimensional Maharashtra-inspired architectural
+arch around the photography.
+
+Add:
+
+• Fine gold linework.
+• Small chapter numbering.
+• Elegant editorial typography.
+• Verified biographical details.
+• Read full biography button.
+
+3D AND MOTION
+
+• A procedural architectural arch gradually reveals.
+• Photograph container transitions into view.
+• Text reveals line by line.
+• Background line drawings respond subtly to scroll.
+• Soft lighting changes as the section becomes active.
+
+Use verified biographical information.
+
+Never invent birthplace, educational history, family
+details, awards or early career milestones.
+
+========================================================
+11. SECTION 03 — POLITICAL JOURNEY
+========================================================
+
+PRIMARY IMAGES
+
+19, 36 and 08
+
+Create an immersive chronological timeline.
+
+Use midnight navy, champagne gold and subtle architectural
+textures.
+
+Design a dimensional timeline path resembling an elegant
+golden thread moving through space.
+
+As the user scrolls:
+
+• Timeline path draws progressively.
+• Verified years appear.
+• Photographic panels become visible.
+• Corresponding milestone descriptions appear.
+• Previous content transitions gently into the background.
+
+Use small dimensional date markers.
+
+Create a desktop layout with photography and text on
+alternating sides.
+
+On mobile, use a clean vertical timeline.
+
+Do not invent election details, past positions or dates.
+
+Provide a central editable timeline data file.
+
+========================================================
+12. SECTION 04 — NALASOPARA CONSTITUENCY
+========================================================
+
+Create a geographical introduction to Nalasopara.
+
+Build a tasteful interactive 3D-style geographical
+environment.
+
+Use verified geographical boundaries where available.
+
+Include optional layers for:
+
+• Residential areas.
+• Railway connectivity.
+• Roads.
+• Community facilities.
+• Public infrastructure.
+• Verified project locations.
+• Office locations.
+
+Create toggle controls for categories.
+
+Use fine gold contour lines, soft terrain shading and
+elegant location markers.
+
+When a marker is selected, open a polished information
+panel with:
+
+• Photograph.
+• Title.
+• Location.
+• Date.
+• Description.
+• Verified status.
+• Directions link, where available.
+
+Use real map data with proper attribution.
+
+Do not invent geographical boundaries, map coordinates or
+project locations.
+
+If verified map data is unavailable, provide an illustrative
+overview and a clearly configured map-data integration.
+
+MOBILE
+
+The map should be touch friendly.
+
+Use a bottom sheet for location details.
+
+Avoid preventing normal page scrolling.
+
+========================================================
+13. SECTION 05 — INFRASTRUCTURE & DEVELOPMENT
+========================================================
+
+PRIMARY IMAGES
+
+09 and 13
+
+Create one of the most visually sophisticated sections of
+the website.
+
+Use wide cinematic photography.
+
+Develop a procedural Three.js architectural environment
+with:
+
+• Bridge-inspired geometry.
+• Road contours.
+• Structural wireframes.
+• Blueprint lines.
+• Subtle construction-grid details.
+• Gold route paths.
+• Layered depth.
+
+Photograph 09 should be the main feature.
+
+Photograph 13 should appear as the accompanying vertical
+project review photograph.
+
+Create interactive project categories:
+
+• Roads and infrastructure
+• Transportation
+• Water and drainage
+• Civic facilities
+• Health
+• Education
+• Public spaces
+
+Only display populated categories with verified information.
+
+Create project detail pages with:
+
+• Project title
+• Department
+• Location
+• Budget, if publicly verified
+• Status
+• Start date
+• Completion date, where applicable
+• Supporting photographs
+• Source reference
+• Last updated date
+
+Do not create fictional statistics or budgets.
+
+Do not imply that a photographed site visit proves project
+completion or personal responsibility for it.
+
+ANIMATION
+
+• Architectural wireframe progressively draws.
+• Camera follows the structural geometry.
+• Photography enters with a controlled mask reveal.
+• Content transitions according to scroll progress.
+• Project cards respond gently to pointer movement.
+
+========================================================
+14. SECTION 06 — TRANSPORTATION
+========================================================
+
+PRIMARY IMAGES
+
+18 and 05
+
+Create a horizontally composed transportation story.
+
+Use abstract dimensional route lines and transport
+infrastructure graphics.
+
+Create a subtle animated path connecting verified locations.
+
+Use the bus ceremony photograph as the primary visual.
+
+Include the ribbon-cutting image under its documented
+event category.
+
+Use scroll-controlled transitions between photographs.
+
+Provide a mobile-friendly vertical alternative.
+
+========================================================
+15. SECTION 07 — JANSAMPARK
+========================================================
+
+HEADING
+
+Jansampark
+
+MARATHI
+
+जनसंपर्क
+
+PRIMARY IMAGES
+
+42, 53 and 55
+
+Create a human-centred editorial section.
+
+Use natural photography and restrained graphic elements.
+
+Design the section as a sequence of neighbourhood
+photographs with supporting event information.
+
+Use layered photograph frames positioned in a shallow
+three-dimensional space.
+
+Include optional details about:
+
+• Neighbourhood visits.
+• Public meetings.
+• Office appointments.
+• Citizen interactions.
+• Local issues raised.
+
+Use only confirmed event details.
+
+Create a contact office button.
+
+On mobile, use a swipeable photographic story with
+accessible visible navigation controls.
+
+========================================================
+16. SECTION 08 — MONSOON & FIELD VISITS
+========================================================
+
+PRIMARY IMAGES
+
+16, 17, 24 and 55
+
+Create a documentary-style visual section.
+
+Use charcoal, deep navy and natural photographic colours.
+
+Include subtle environmental graphics inspired by rainwater
+contours and terrain.
+
+Keep the original photographs authentic.
+
+Do not add artificial flooding, rain, smoke, crowds,
+emergency vehicles or other misleading visual details.
+
+Display photographs as individual documented events.
+
+Use location, date, description and verified action taken
+where available.
+
+Create thoughtful transitions between the different
+photographic compositions.
+
+========================================================
+17. SECTION 09 — GOVERNMENT & ADMINISTRATION
+========================================================
+
+PRIMARY IMAGES
+
+20, 45, 29, 10, 50 and 54
+
+Create a professional institutional section.
+
+Use sophisticated ivory surfaces, dark navy typography and
+fine antique gold dividers.
+
+Introduce subtle 3D architectural columns and layered
+document-inspired geometry.
+
+Create separate categories:
+
+• Government meetings
+• Police and administrative engagements
+• Formal representations
+• Departmental discussions
+
+Use Image 50 as the primary document presentation.
+
+Include Image 54 inside the associated event gallery.
+
+Do not present a document handover as an approved project
+unless supported by evidence.
+
+Do not infer the subject of a meeting from the photograph
+alone.
+
+========================================================
+18. SECTION 10 — PUBLIC ADDRESSES & MEDIA
+========================================================
+
+PRIMARY IMAGES
+
+28, 11, 01, 43, 44 and 36
+
+Create a cinematic media experience.
+
+Use Image 28 as the panoramic background feature.
+
+Use Image 43 as the main portrait beside the speech
+archive.
+
+Introduce restrained three-dimensional audio-wave graphics
+and microphone-inspired linework.
+
+Create media categories:
+
+• Speeches
+• Interviews
+• Press conferences
+• Public meetings
+• Legislative appearances
+• News coverage
+
+Only display functioning play buttons when actual media is
+available.
+
+Provide video modal support, transcript support and
+language-specific captions.
+
+Never fabricate a quotation or speech.
+
+Never generate fake videos of the politician.
+
+========================================================
+19. SECTION 11 — HEALTH & COMMUNITY AWARENESS
+========================================================
+
+PRIMARY IMAGES
+
+40 and 34
+
+Create a brighter ivory-based section with carefully used
+forest green accents.
+
+Use fine dimensional curves and subtle abstract health-
+related geometry.
+
+Include separate entries for the photographed events.
+
+Photograph 40 should be featured prominently.
+
+Photograph 34 should have a supporting event card.
+
+Provide space for verified event organisers, dates,
+locations and details.
+
+Avoid unverified health outcomes or beneficiary numbers.
+
+========================================================
+20. SECTION 12 — YOUTH & SPORTS
+========================================================
+
+PRIMARY IMAGES
+
+47 and 51
+
+Create an energetic but sophisticated visual section.
+
+Use the group photograph from the run as the main image.
+
+Use Image 51 as a vertical secondary photograph.
+
+Add procedural running-track geometry and thin animated
+route lines.
+
+Use diagonal compositions sparingly.
+
+Keep the movement smooth.
+
+Create event detail views for supplied sports photographs.
+
+Avoid unrealistic speed lines and excessive animation.
+
+========================================================
+21. SECTION 13 — INDUSTRY & ENTREPRENEURSHIP
+========================================================
+
+PRIMARY IMAGE
+
+12
+
+Use a dimensional city grid with subtle architectural
+building forms.
+
+Create an editorial section featuring local industry
+engagements.
+
+Include verified information related to business meetings,
+industry events and entrepreneurship programmes.
+
+Use a restrained navy-and-gold palette.
+
+========================================================
+22. SECTION 14 — COMMUNITY CELEBRATIONS
+========================================================
+
+PRIMARY IMAGES
+
+21, 23, 25, 32, 41, 27, 38, 49, 07 and 39
+
+Create a warm photographic editorial experience.
+
+Use a layered arrangement of photographs with refined
+shadows and subtle perspective.
+
+Use Image 25 as the main vertical cultural portrait.
+
+Use Image 23 for the primary interaction photograph.
+
+Use Image 41 as a wide evening event photograph.
+
+Introduce original, subtle Maharashtra-inspired rangoli
+linework through SVG masking and dimensional geometry.
+
+Include Image 39 in the reviewable community archive.
+
+Preserve natural colours and facial details.
+
+========================================================
+23. SECTION 15 — NATIONAL EVENTS
+========================================================
+
+PRIMARY IMAGES
+
+35, 26, 22 and 37
+
+Use Image 35 as the primary full-width photograph.
+
+Create a clean, dignified editorial section.
+
+Use restrained saffron, white, green and navy accents.
+
+Preserve the natural appearance and proportions of the
+Indian flag.
+
+Avoid distorting flags for decorative effects.
+
+Use subtle environmental depth and restrained scroll
+transitions.
+
+========================================================
+24. SECTION 16 — FAITH, CULTURE & MAHARASHTRA
+========================================================
+
+PRIMARY IMAGES
+
+03, 02, 04, 30, 31, 33, 52 and 56
+
+Create an elegant cultural section inspired by Maharashtra's
+traditional architecture.
+
+Use:
+
+• Warm ivory.
+• Antique gold.
+• Temple-inspired architectural outlines.
+• Carved arch geometry.
+• Traditional geometric patterns.
+• Soft golden illumination.
+
+Use Image 33 as a major feature.
+
+Use Image 03 as a complementary photograph.
+
+Use the remaining images in an editorial gallery.
+
+Respect the original religious imagery.
+
+Keep animations subtle and dignified.
+
+========================================================
+25. SECTION 17 — PERSONAL PHOTOGRAPHIC ARCHIVE
+========================================================
+
+Include Image 46 in the personal photographic archive with
+publication permission review enabled.
+
+Keep all personal details limited to information explicitly
+authorised for publication.
+
+========================================================
+26. SECTION 18 — COMPLETE MEDIA GALLERY
+========================================================
+
+Create a premium interactive archive containing all 56
+photographs.
+
+The gallery must be fully functional.
+
+FEATURES
+
+• Responsive masonry layout.
+• Category filters.
+• Search.
+• Year filter where dates exist.
+• Full-screen image viewer.
+• Previous and next controls.
+• Keyboard navigation.
+• Swipe navigation.
+• Pinch zoom where practical.
+• Image captions.
+• Current image number.
+• Download option for approved assets.
+• Share functionality.
+• Deep links to individual photographs.
+• Lazy loading.
+• Loading placeholders.
+• Accessible close button.
+• Restore scroll position after closing.
+
+CATEGORIES
+
+• All
+• Biography
+• Development
+• Transportation
+• Public Meetings
+• Jansampark
+• Government Meetings
+• Monsoon Visits
+• Health
+• Youth & Sports
+• Industry
+• National Events
+• Cultural Events
+• Political Activities
+• Personal Archive
+
+When opening an image, use a smooth shared-element
+transition.
+
+When closing, return the user to the original photograph
+position.
+
+Ensure all 56 image IDs are represented in the development
+gallery and that no file is missing.
+
+========================================================
+27. SECTION 19 — NEWS & UPDATES
+========================================================
+
+Create a reusable news and updates system.
+
+Design premium editorial news cards with:
+
+• Cover photograph
+• Category
+• Date
+• Headline
+• Short description
+• Read more button
+• Related photographs
+• Source URL
+
+Create functional article routes.
+
+Support editable content through a central data file.
+
+Do not generate fake current news or fictional
+achievements.
+
+========================================================
+28. SECTION 20 — CONTACT & JANSAMPARK OFFICE
+========================================================
+
+PRIMARY IMAGE
+
+06
+
+Create a sophisticated contact experience.
+
+Use a light background with subtle 3D architectural details.
+
+Place the portrait on one side and contact options on the
+other.
+
+Include:
+
+• Office address
+• Office hours
+• Telephone
+• Email
+• WhatsApp
+• Google Maps directions
+• Request appointment
+• Submit grievance
+• Social media links
+
+Use verified contact information only.
+
+Create a clean enquiry and grievance form with:
+
+• Full name
+• Mobile number
+• Locality
+• Subject
+• Category
+• Description
+• Optional attachment
+• Consent checkbox
+
+Validate all inputs.
+
+Provide keyboard accessible form controls.
+
+Implement an actual backend integration if credentials and
+a backend are available.
+
+Otherwise, provide an integration-ready form with a clear
+demo state.
+
+Never display a fake successful submission.
+
+Protect personal information.
+
+Do not store grievance details in public JSON files or
+insecure browser storage.
+
+========================================================
+29. SECTION 21 — CINEMATIC CLOSING
+========================================================
+
+PRIMARY IMAGE
+
+48
+
+Create a memorable closing composition.
+
+Use a midnight navy background with subtle atmospheric
+golden lighting and architectural silhouettes.
+
+Use the smiling Namaste photograph as the main portrait.
+
+Introduce a refined typography composition:
+
+RAJAN NAIK
+
+Nalasopara, Maharashtra
+
+Add:
+
+• Contact Office
+• Explore Gallery
+• Back to Top
+
+The background should gradually transition into the footer.
+
+Use elegant lighting and still photography.
+
+========================================================
+30. SECTION 22 — PREMIUM FOOTER
+========================================================
+
+Create a dark navy footer.
+
+Include:
+
+• Name and designation
+• Quick links
+• Office information
+• Social media
+• Language selector
+• Privacy policy
+• Terms of use
+• Accessibility statement
+• Disclaimer
+• Copyright information
+
+Use a fine gold divider.
+
+Add an original Maharashtra-inspired architectural skyline
+as a subtle footer graphic.
+
+Do not crowd the footer.
+
+========================================================
+31. ADVANCED SMOOTH SCROLL SYSTEM
+========================================================
+
+Implement a premium scroll experience using Lenis and GSAP
+ScrollTrigger.
+
+The scrolling must feel fluid, responsive and controlled.
+
+Synchronise Lenis and ScrollTrigger through one main
+requestAnimationFrame system.
+
+Do not create multiple competing animation loops.
+
+Use approximately:
+
+Lenis lerp: 0.08–0.12
+ScrollTrigger scrub: 0.6–1.2
+Standard transition duration: 0.6–1.1 seconds
+Fast interface transition: 0.18–0.35 seconds
+
+Treat these as initial values and refine after testing.
+
+SCROLL BEHAVIOUR
+
+When scrolling down:
+
+• Photographs reveal smoothly.
+• Text appears in carefully timed sequences.
+• Architectural drawings progressively appear.
+• Background lighting changes gradually.
+• 3D camera position follows the scroll progress.
+• Section transitions blend smoothly.
+• Content remains readable throughout.
+
+When scrolling upward:
+
+• Animations reverse naturally.
+• Previously viewed content remains accessible.
+• No sudden jump occurs.
+• No white flash appears.
+• No animation gets stuck.
+
+Maintain native touch scrolling where it improves mobile
+performance.
+
+Never intercept user scrolling unnecessarily.
+
+Avoid long forced scroll sequences.
+
+Do not make users scroll several screens before revealing
+a single paragraph.
+
+Use sticky and pinned storytelling only where it adds
+meaningful visual value.
+
+========================================================
+32. HIGH-END MOTION GRAPHICS SYSTEM
+========================================================
+
+Give every major section a distinct motion treatment.
+
+HERO
+3D environmental camera movement and typography reveal.
+
+BIOGRAPHY
+Architectural arch reveal and editorial photography masks.
+
+POLITICAL JOURNEY
+Gold timeline path and dimensional milestone markers.
+
+CONSTITUENCY
+Geographical terrain and interactive map markers.
+
+INFRASTRUCTURE
+Structural wireframes and blueprint geometry.
+
+TRANSPORTATION
+Animated routes and connecting paths.
+
+JANSAMPARK
+Layered photographic frames and subtle depth.
+
+MONSOON
+Abstract water contour graphics.
+
+ADMINISTRATION
+Dimensional document layers and architectural columns.
+
+MEDIA
+Audio-wave-inspired geometry.
+
+HEALTH
+Curved geometric linework.
+
+SPORTS
+Running-track-inspired dimensional paths.
+
+INDUSTRY
+Three-dimensional urban geometry.
+
+CULTURE
+Traditional arches and rangoli line reveals.
+
+GALLERY
+Shared-element image transitions.
+
+CONTACT
+Location-marker-inspired graphics.
+
+CLOSING
+Soft atmospheric architectural lighting.
+
+Use consistent easing throughout the experience.
+
+Recommended easing:
+
+• power2.out
+• power3.out
+• power2.inOut
+• sine.inOut
+
+Avoid excessive bounce, elastic effects and uncontrolled
+movement.
+
+Use premium restraint.
+
+Motion must support the information hierarchy.
+
+========================================================
+33. PHOTOGRAPHIC BACKGROUND BLENDING
+========================================================
+
+For photographic background sections, create smooth
+directional gradient blending.
+
+Example vertical overlay progression:
+
+Bottom: 65% overlay opacity
+Above bottom: 55%
+Lower middle: 45%
+Middle: 35%
+Upper middle: 25%
+Upper area: 15%
+Top: 5–10%
+
+Blend these values continuously.
+
+Never create obvious gradient bands.
+
+Use navy overlays on dark sections and warm ivory overlays
+on light sections.
+
+Keep faces and important image details visible.
+
+Maintain readable typography in every state.
+
+Where text appears on the left, use a directional overlay
+that is strongest behind the text and fades toward the
+photograph.
+
+Configure gradients separately for desktop and mobile.
+
+========================================================
+34. MOBILE-FIRST NATIVE APP EXPERIENCE
+========================================================
+
+The mobile version must feel like a professionally designed
+native iOS and Android application.
+
+Create a dedicated mobile layout.
+
+Do not simply shrink the desktop interface.
+
+MOBILE TOP BAR
+
+• Compact portrait or monogram.
+• Rajan Naik name.
+• Language selector.
+• Menu button.
+• Safe-area spacing.
+
+MOBILE BOTTOM NAVIGATION
+
+Create a fixed premium bottom navigation bar with five tabs:
+
+1. Home
+2. Journey
+3. Work
+4. Gallery
+5. Contact
+
+Use Lucide icons.
+
+Use a refined frosted-glass surface with subtle borders.
+
+Active tab should have a sophisticated saffron or gold
+indicator.
+
+Keep labels legible in all three languages.
+
+Respect iPhone safe-area insets.
+
+Keep all content above the bottom navigation.
+
+Use minimum 44–48px touch targets.
+
+MOBILE HERO
+
+• Use 100svh with appropriate dynamic viewport handling.
+• Keep the portrait prominent.
+• Preserve the entire face and folded hands.
+• Centre the name and designation where appropriate.
+• Keep buttons accessible.
+• Avoid placing text across the face.
+• Provide balanced spacing.
+• Use a lightweight dimensional background.
+
+MOBILE INTERACTIONS
+
+• Swipeable gallery.
+• Bottom-sheet details.
+• Smooth page transitions.
+• Native-feeling back navigation.
+• Responsive language selection.
+• Touch-friendly buttons.
+• Loading skeletons.
+• Haptic feedback only if supported and appropriate.
+• Smooth image viewer.
+• Accessible expandable panels.
+
+MOBILE DIMENSIONS TO TEST
+
+320 × 568
+360 × 800
+375 × 812
+390 × 844
+393 × 852
+412 × 915
+430 × 932
+768 × 1024
+
+Also test landscape orientation.
+
+Ensure there is no horizontal overflow, clipped typography,
+overlapping controls or hidden content.
+
+========================================================
+35. PROGRESSIVE WEB APPLICATION
+========================================================
+
+Implement a complete installable PWA.
+
+Include:
+
+• Valid web app manifest.
+• Application name.
+• Short name.
+• Theme colour.
+• Background colour.
+• Standalone display mode.
+• Application icons at 192px and 512px.
+• Maskable application icons.
+• Apple touch icon.
+• Service worker.
+• Offline fallback page.
+• Offline access to previously cached public information.
+• Install prompt where supported.
+• iOS installation instructions.
+• Update available notification.
+• Cache version management.
+• Network status handling.
+
+Use the application name:
+
+Rajan Naik
+
+Create a premium RN monogram or approved portrait-based app
+icon.
+
+Cache the application shell and essential public assets.
+
+Do not precache all 56 full-resolution photographs.
+
+Use runtime image caching with reasonable storage limits.
+
+Never cache sensitive form submissions or private data.
+
+The installed application should open without unnecessary
+browser-style interface elements where supported.
+
+Do not force installation prompts.
+
+========================================================
+36. COMPLETE THREE-LANGUAGE SUPPORT
+========================================================
+
+The website must support:
+
+English — EN
+Marathi — मराठी
+Hindi — हिन्दी
+
+Create a real translation architecture using i18next.
+
+Provide separate complete translation files:
+
+/locales/en.json
+/locales/mr.json
+/locales/hi.json
+
+Translate:
+
+• Navigation
+• Hero
+• Biography
+• Section headings
+• Paragraphs
+• Buttons
+• Forms
+• Error messages
+• Image descriptions
+• Image captions
+• Gallery categories
+• Map labels
+• News content
+• Footer
+• PWA messages
+• Accessibility labels
+• Empty states
+• Confirmation messages
+• SEO metadata
+
+DEFAULT LANGUAGE
+
+Use Marathi as the initial default for this demonstration.
+
+Allow the selection to be changed immediately.
+
+Remember the selected language locally.
+
+Switch languages without reloading the entire application.
+
+Preserve the user's current section and approximate scroll
+position when switching languages.
+
+Update the HTML language attribute.
+
+Ensure Marathi and Hindi have natural, professional
+translations.
+
+Do not leave mixed-language labels or incomplete
+translations.
+
+EXAMPLE TRANSLATIONS
+
+English:
+Meet Rajan Naik
+
+Marathi:
+राजन नाईक यांचा परिचय
+
+Hindi:
+राजन नाईक का परिचय
+
+English:
+Constituency
+
+Marathi:
+मतदारसंघ
+
+Hindi:
+निर्वाचन क्षेत्र
+
+English:
+Development Work
+
+Marathi:
+विकासकामे
+
+Hindi:
+विकास कार्य
+
+English:
+Contact Office
+
+Marathi:
+कार्यालयाशी संपर्क साधा
+
+Hindi:
+कार्यालय से संपर्क करें
+
+Recalculate layouts and ScrollTrigger positions after
+language changes and font loading.
+
+Never allow a longer Marathi or Hindi sentence to break
+the design.
+
+========================================================
+37. MICROINTERACTIONS
+========================================================
+
+Implement polished microinteractions across the website.
+
+BUTTONS
+
+• Subtle background transition.
+• Small arrow movement.
+• Soft elevation.
+• Refined press feedback.
+• Visible keyboard focus.
+
+CARDS
+
+• Subtle perspective on pointer hover.
+• Maximum rotation approximately 2–4 degrees.
+• Gentle shadow transition.
+• Smooth return to original state.
+
+NAVIGATION
+
+• Animated underline.
+• Active section indication.
+• Smooth menu transitions.
+• Compact scroll state.
+
+IMAGES
+
+• Smooth reveal.
+• Gentle hover enlargement within the frame.
+• Elegant transition to full-screen viewer.
+
+LANGUAGE SWITCHER
+
+• Smooth active language indicator.
+• Accessible selection menu.
+• No abrupt layout shift.
+
+PAGE TRANSITIONS
+
+• Short fade and directional reveal.
+• Preserve browser history.
+• Respect reduced motion.
+
+Do not add excessive custom cursor effects.
+
+Do not replace the normal cursor with a distracting
+oversized graphic.
+
+========================================================
+38. PERFORMANCE AND WEBGL OPTIMISATION
+========================================================
+
+The website must remain usable on mid-range Android
+devices, iPhones, tablets and desktop computers.
+
+Use one shared WebGL canvas where practical.
+
+Do not create an independent heavy WebGL renderer for every
+section.
+
+Use scene switching and resource reuse.
+
+Create three quality levels.
+
+HIGH QUALITY
+
+• Full environmental geometry.
+• Refined shadows.
+• Subtle post-processing.
+• Higher geometry detail.
+• Device pixel ratio capped appropriately.
+
+MEDIUM QUALITY
+
+• Reduced geometry.
+• Reduced shadows.
+• Minimal post-processing.
+• Reduced particle count.
+• Lower rendering resolution.
+
+LOW QUALITY
+
+• Static architectural graphics.
+• SVG alternatives.
+• CSS-based depth.
+• No expensive post-processing.
+• Simplified transitions.
+
+Detect actual rendering capability conservatively.
+
+Allow a user to reduce motion.
+
+Pause inactive scenes.
+
+Stop rendering when the browser tab is hidden.
+
+Dispose of unused geometries, textures, render targets and
+materials.
+
+Use:
+
+• Route-level code splitting.
+• Dynamic imports.
+• Lazy loading.
+• Responsive images.
+• Compressed textures when appropriate.
+• Optimised fonts.
+• Correct image dimensions.
+• IntersectionObserver.
+• GPU-friendly transform and opacity animations.
+• Efficient event listeners.
+
+Optimise the 4K hero asset into responsive transparent
+versions for different devices.
+
+Keep the original 4K file as the master asset.
+
+Do not load the 4K master on every mobile device.
+
+PERFORMANCE TARGETS
+
+• LCP below 2.5 seconds under representative conditions.
+• CLS below 0.1.
+• INP below 200ms.
+• Aim for fluid 60fps on capable devices.
+• Maintain at least a usable 30fps on lower-end devices.
+• Lighthouse accessibility target above 95.
+• Lighthouse SEO target above 95.
+• Lighthouse performance target above 90 where achievable.
+
+Treat these as targets to measure.
+
+Do not falsely report untested performance results.
+
+========================================================
+39. ACCESSIBILITY AND USABILITY
+========================================================
+
+Follow WCAG 2.2 AA design and implementation principles.
+
+Include:
+
+• Semantic HTML.
+• Proper heading hierarchy.
+• Keyboard navigation.
+• Visible focus states.
+• Accessible navigation menus.
+• Accessible image descriptions.
+• Labelled form inputs.
+• Sufficient colour contrast.
+• Skip to content link.
+• Accessible modal focus trapping.
+• Escape key support.
+• Reduced-motion mode.
+• Screen-reader-friendly labels.
+• Zoom support.
+
+Every important piece of content must remain available
+without WebGL or animation.
+
+Do not hide information permanently when JavaScript
+animations fail.
+
+========================================================
+40. SEO AND SOCIAL SHARING
+========================================================
+
+Create multilingual SEO-ready pages.
+
+Include:
+
+• Unique page titles.
+• Accurate meta descriptions.
+• Open Graph tags.
+• Twitter/X card metadata.
+• Canonical URLs.
+• Language alternatives.
+• Sitemap.xml.
+• Robots.txt.
+• Appropriate structured data.
+• Optimised URL slugs.
+• Social sharing images.
+
+Generate a dedicated social preview using the approved
+portrait and original branding.
+
+Do not claim this is the official website until authorised.
+
+Do not fabricate verified accounts, social media links,
+office information or public endorsements.
+
+========================================================
+41. CONTENT ACCURACY
+========================================================
+
+Use professional and factual descriptions.
+
+Do not fabricate:
+
+• Birth dates.
+• Political milestones.
+• Educational qualifications.
+• Election statistics.
+• Government budgets.
+• Project completion figures.
+• Beneficiary numbers.
+• Personal quotations.
+• Awards.
+• Legislative records.
+• Contact information.
+• Project locations.
+• Public achievements.
+
+Maintain a central editable content system.
+
+Use real supplied or verified information.
+
+Where information is missing, hide the relevant public
+field or mark it for review in the development content
+configuration.
+
+Do not display dummy lorem ipsum text.
+
+Do not invent information to fill empty space.
+
+Include a discreet independent demonstration disclaimer
+until the website receives publication authorisation.
+
+========================================================
+42. RECOMMENDED PROJECT STRUCTURE
+========================================================
+
+src/
+  components/
+    navigation/
+    layout/
+    typography/
+    buttons/
+    gallery/
+    forms/
+    motion/
+    three/
+    mobile/
+    pwa/
+
+  sections/
+    Hero/
+    Biography/
+    Journey/
+    Constituency/
+    Infrastructure/
+    Transportation/
+    Jansampark/
+    FieldVisits/
+    Administration/
+    Media/
+    Healthcare/
+    Youth/
+    Industry/
+    Community/
+    NationalEvents/
+    Culture/
+    Gallery/
+    News/
+    Contact/
+    Closing/
+
+  pages/
+    Home/
+    Biography/
+    Journey/
+    Constituency/
+    Projects/
+    ProjectDetails/
+    Gallery/
+    Media/
+    Article/
+    Contact/
+    Privacy/
+    Disclaimer/
+
+  data/
+    photos.json
+    biography.ts
+    timeline.ts
+    projects.ts
+    events.ts
+    news.ts
+    contact.ts
+
+  locales/
+    en.json
+    mr.json
+    hi.json
+
+  hooks/
+    useSmoothScroll.ts
+    useReducedMotion.ts
+    useDeviceQuality.ts
+    useScrollProgress.ts
+    usePWA.ts
+
+  styles/
+    tokens.css
+    typography.css
+    global.css
+    responsive.css
+
+  three/
+    HeroEnvironment.tsx
+    Architecture.tsx
+    MapScene.tsx
+    TimelineScene.tsx
+    InfrastructureScene.tsx
+    CulturalScene.tsx
+    SceneManager.tsx
+
+public/
+  images/
+    original/
+    optimised/
+    portraits/
+    gallery/
+
+  fonts/
+  icons/
+  manifest.webmanifest
+  robots.txt
+
+Keep all important content editable without modifying
+animation logic.
+
+========================================================
+43. FINAL QUALITY ASSURANCE
+========================================================
+
+Once the website is implemented, perform a comprehensive
+visual and functional audit.
+
+Do not stop after the initial code generation.
+
+DESKTOP TESTING
+
+Test:
+
+• 1280 × 720
+• 1366 × 768
+• 1440 × 900
+• 1536 × 864
+• 1920 × 1080
+• 2560 × 1440
+• Ultra-wide screens
+
+MOBILE TESTING
+
+Test:
+
+• Small Android devices.
+• Standard Android devices.
+• iPhone SE.
+• Standard iPhone.
+• iPhone Pro Max.
+• Tablets.
+• Landscape orientation.
+• Installed PWA mode.
+
+LANGUAGE TESTING
+
+Check every page in:
+
+• English
+• Marathi
+• Hindi
+
+VISUAL CHECKLIST
+
+• No clipped headings.
+• No overlapping text.
+• No broken Marathi matras.
+• No stretched images.
+• No cropped faces.
+• No missing photographs.
+• No inconsistent margins.
+• No inconsistent fonts.
+• No unreadable text.
+• No unwanted blank sections.
+• No accidental horizontal scrolling.
+• No mismatched card heights.
+• No cut-off buttons.
+• No overlapping mobile navigation.
+• No layout shifts after font loading.
+
+ANIMATION CHECKLIST
+
+• No scroll jumping.
+• No animation flickering.
+• No stuck pinned sections.
+• No excessive scroll delay.
+• No black WebGL screens.
+• No broken reverse scrolling.
+• No uncontrolled camera movement.
+• No animation conflicts.
+• No flashing transitions.
+• No memory leaks after route changes.
+
+FUNCTIONAL CHECKLIST
+
+• All navigation links work.
+• All buttons have meaningful functionality.
+• All routes work on direct refresh.
+• All 56 photo IDs are accounted for.
+• The dedicated 4K hero portrait loads correctly.
+• Gallery filters work.
+• Image viewer works.
+• Language switching works.
+• Mobile menu works.
+• Back navigation works.
+• PWA installation is configured.
+• Offline fallback works.
+• Forms validate correctly.
+• Missing backend integrations are clearly identified.
+• No broken external links.
+• No TypeScript errors.
+• No production build errors.
+• No unhandled runtime exceptions.
+
+Run the production build.
+
+Fix any errors.
+
+Use browser screenshots and automated testing where
+available.
+
+Review the complete website visually.
+
+Correct every issue discovered before considering the
+implementation complete.
+
+========================================================
+44. FINAL DELIVERY REQUIREMENTS
+========================================================
+
+Provide:
+
+1. Complete working source code.
+2. Fully responsive desktop website.
+3. Dedicated native-style mobile interface.
+4. Installable PWA configuration.
+5. Complete English language version.
+6. Complete Marathi language version.
+7. Complete Hindi language version.
+8. All 56 supplied photographs integrated.
+9. Dedicated 4K hero portrait integration.
+10. Working gallery and photo viewer.
+11. Genuine Three.js environments.
+12. Scroll-controlled cinematic transitions.
+13. Complete navigation system.
+14. Editable central content files.
+15. Optimised photographic assets.
+16. SEO configuration.
+17. Deployment configuration for Vercel.
+18. README with installation instructions.
+19. Asset usage report.
+20. Quality assurance report.
+21. List of information awaiting verification.
+22. List of backend integrations awaiting credentials.
+
+Do not claim that an untested feature has passed.
+
+Report any remaining limitations honestly.
+
+FINAL CREATIVE INSTRUCTION
+
+Approach this project with the visual discipline of a
+premium international digital design studio.
+
+The website should have the refinement of a luxury
+editorial publication, the depth of a genuine interactive
+3D experience and the usability of a modern native mobile
+application.
+
+Every section should feel carefully composed.
+
+Every animation should have a purpose.
+
+Every photograph should have an appropriate placement.
+
+Every heading should follow the same design system.
+
+Every language should receive equal visual attention.
+
+Every mobile screen should feel intentionally designed.
+
+Prioritise elegance, authenticity, smoothness, readability,
+performance and technical stability.
+
+Begin building the complete website now.

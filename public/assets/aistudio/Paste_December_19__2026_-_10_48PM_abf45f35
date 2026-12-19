@@ -1,0 +1,2526 @@
+PROJECT NAME
+Rajan Balkrishna Naik — A Journey of Public Service
+
+ROLE AND OBJECTIVE
+
+Act as a senior creative director, award-winning UI/UX designer, political website architect, multilingual content strategist, Three.js developer, motion graphics specialist and senior full-stack engineer.
+
+Upgrade my EXISTING Rajan Naik website into a highly polished, cinematic, information-rich and interactive digital public profile.
+
+The existing website already contains a premium visual identity, original photography, cinematic backgrounds, multilingual support and mobile PWA functionality.
+
+Your responsibility is to integrate all the supplied verified information into the existing website while significantly improving storytelling, motion graphics, interactive experiences, development tracking and content presentation.
+
+==================================================
+01. MANDATORY EXISTING WEBSITE PRESERVATION
+==================================================
+
+Before making any changes, inspect the complete existing project.
+
+Understand its:
+
+• Folder structure
+• Existing components
+• Navigation system
+• Routing
+• Animation architecture
+• Translation system
+• Existing photograph library
+• Hero images
+• Typography
+• Colour palette
+• Mobile layouts
+• Service worker
+• PWA configuration
+• Existing functional features
+
+Preserve all working functionality.
+
+Do not rebuild the entire application from scratch.
+
+Do not delete existing photographs, pages, components, translations or functional features unnecessarily.
+
+Maintain the existing premium visual direction.
+
+Improve weak sections and extend the existing design system.
+
+Do not replace authentic photographs with AI-generated substitutes.
+
+Retain these supplied assets:
+
+Rajan_Naik_Hero_4K.png
+Rajan_Naik_Podium_4K.jpg
+Rajan_Naik_Speech_4K.jpg
+All 56 original photographs
+
+The original photographs should be used as documentary material.
+
+AI-enhanced and composited images should be treated as illustrative website assets.
+
+Do not represent an AI-generated composite as an authentic photograph of a specific event.
+
+==================================================
+02. OVERALL CREATIVE DIRECTION
+==================================================
+
+The website should combine:
+
+• Premium cinematic documentary storytelling
+• Sophisticated political archives
+• Apple-inspired scroll choreography
+• Luxury editorial typography
+• Maharashtra's architectural heritage
+• Interactive constituency information
+• Native mobile application quality
+• Modern public service functionality
+
+The visual experience should feel elegant, mature, authentic, calm, confident and exceptionally refined.
+
+Create visual continuity throughout the website.
+
+The visitor should feel that they are travelling through a carefully designed digital documentary.
+
+Avoid generic political website templates.
+
+Avoid excessive cards, unnecessary borders, oversized icons, childish illustrations, excessive glowing effects and randomly placed decorative elements.
+
+Every visual element must have a purpose.
+
+==================================================
+03. GLOBAL LUXURY DESIGN SYSTEM
+==================================================
+
+Maintain and standardise the following design tokens throughout the project.
+
+COLOUR SYSTEM
+
+Midnight Royal Navy       #071321
+Deep Imperial Navy        #0B1C30
+Obsidian                  #050A10
+Royal Saffron             #E87924
+Burnt Saffron             #B94F12
+Antique Gold              #C9A568
+Champagne Gold            #E8D3A3
+Warm Ivory                #FAF7F0
+Soft Porcelain            #F3EFE7
+Muted Slate               #9DA9B8
+Deep Emerald              #174936
+
+Use dark sophisticated cinematic environments for:
+
+• Homepage
+• Political journey
+• Public addresses
+• Interactive storytelling
+• Footer
+
+Use warm ivory editorial backgrounds for:
+
+• Biography
+• Development information
+• Legislative activities
+• News
+• Detailed articles
+
+Use controlled gold illumination, architectural linework, subtle film grain and natural shadows.
+
+Avoid excessive application of metallic gold.
+
+TYPOGRAPHY
+
+English display headings:
+Cormorant Garamond SemiBold
+
+English body:
+Manrope
+
+English numbers:
+Manrope SemiBold
+
+Marathi and Hindi display:
+Noto Serif Devanagari
+
+Marathi and Hindi body:
+Noto Sans Devanagari
+
+Create a central typography configuration.
+
+Use the same font families, weights, line heights and hierarchy across every route.
+
+Do not randomly introduce additional fonts.
+
+DESKTOP TYPOGRAPHY
+
+Hero name: 88–120px
+Section heading: 54–76px
+Subheading: 32–44px
+Card heading: 22–28px
+Body: 17–19px
+Navigation: 14–16px
+Small labels: 12–14px
+
+MOBILE TYPOGRAPHY
+
+Hero name: 44–58px
+Section heading: 32–42px
+Subheading: 24–30px
+Card heading: 20–24px
+Body: 16–18px
+Navigation: 12–14px
+
+Use responsive clamp() typography.
+
+Maintain generous vertical spacing for Devanagari characters.
+
+Avoid splitting Devanagari words or combining characters during animated text reveals.
+
+GLOBAL GRID
+
+Maximum content width: 1440px
+Desktop margins: 5–7vw
+Tablet margins: 32px
+Mobile margins: 20–24px
+Desktop section spacing: 112–160px
+Mobile section spacing: 64–88px
+Base spacing system: 8px
+
+Maintain consistent alignment across every section.
+
+==================================================
+04. VERIFIED PERSONAL INFORMATION
+==================================================
+
+Create a central structured profile data file.
+
+Use the following information.
+
+Full name:
+Rajan Balkrishna Naik
+
+Marathi:
+राजन बाळकृष्ण नाईक
+
+Hindi:
+राजन बालकृष्ण नाईक
+
+Popular name:
+Rajan Naik
+
+Political party:
+Bharatiya Janata Party
+
+Position:
+Member of the Maharashtra Legislative Assembly
+
+Assembly constituency:
+Nalasopara
+
+Constituency number:
+132
+
+District:
+Palghar
+
+State:
+Maharashtra
+
+Region:
+Vasai–Virar
+
+Education:
+Bachelor of Commerce
+
+Graduation year:
+1985
+
+Professional background:
+Construction, land development and petrol pump business.
+
+Previous organisational position:
+Former BJP Vasai–Virar District President
+
+Previous constituency responsibility:
+BJP Nalasopara Assembly Constituency Chief
+
+First documented Assembly candidature:
+2014
+
+Election victory:
+23 November 2024
+
+Votes secured:
+1,65,113
+
+Winning margin:
+36,875
+
+Primary opponent:
+Kshitij Hitendra Thakur
+
+Opponent's political party:
+Bahujan Vikas Aghadi
+
+Opponent's votes:
+1,28,238
+
+Father's name:
+Balkrishna Ganpat Naik
+
+Reported date of birth:
+11 December 1963
+
+The exact date of birth requires confirmation from the office before public display.
+
+Do not publish unsupported personal or family information.
+
+Do not invent childhood stories, political appointments, awards, quotations or achievements.
+
+Do not automatically claim the website is an officially authorised government or MLA platform without approval.
+
+==================================================
+05. THREE-LANGUAGE CONTENT ARCHITECTURE
+==================================================
+
+Implement complete multilingual functionality across the entire website.
+
+Supported languages:
+
+English — EN
+Marathi — मराठी
+Hindi — हिन्दी
+
+Create central translation files.
+
+src/locales/en.json
+src/locales/mr.json
+src/locales/hi.json
+
+Use the existing translation architecture if already implemented.
+
+Translate every element including:
+
+• Headlines
+• Navigation
+• Biography
+• Political timeline
+• Development projects
+• Project statuses
+• Statistics
+• Image captions
+• Form labels
+• Validation messages
+• Filters
+• Search
+• News articles
+• Buttons
+• Accessibility labels
+• Page titles
+• SEO descriptions
+• PWA messages
+• Offline screens
+• Error pages
+• Loading states
+• Legal information
+
+Use natural, professionally written Marathi and Hindi.
+
+Avoid literal machine-style translations.
+
+Ensure every language communicates the same facts and project status.
+
+Do not accidentally translate proper names incorrectly.
+
+Use these translations consistently.
+
+ENGLISH
+Rajan Naik
+Member of the Legislative Assembly
+Nalasopara
+Political Journey
+Development Tracker
+Public Engagement
+Legislative Activities
+Constituency
+Photo Gallery
+Public Office
+Contact
+
+MARATHI
+राजन नाईक
+विधानसभा सदस्य
+नालासोपारा
+राजकीय प्रवास
+विकासकामांचा आढावा
+जनसंपर्क
+विधिमंडळातील कामकाज
+मतदारसंघ
+छायाचित्र दालन
+जनसंपर्क कार्यालय
+संपर्क
+
+HINDI
+राजन नाईक
+विधानसभा सदस्य
+नालासोपारा
+राजनीतिक यात्रा
+विकास कार्यों की प्रगति
+जनसंपर्क
+विधानसभा में कार्य
+निर्वाचन क्षेत्र
+चित्र दीर्घा
+जनसंपर्क कार्यालय
+संपर्क
+
+Switching language must preserve:
+
+• Current route
+• Current section
+• Active project
+• Selected timeline milestone
+• Gallery position
+• Selected filters
+• Approximate scroll position
+
+Remember the chosen language across sessions.
+
+==================================================
+06. HOMEPAGE — CINEMATIC INTRODUCTION
+==================================================
+
+Preserve the existing 4K hero portrait.
+
+Create a sophisticated first impression using the supplied authentic visual identity.
+
+DESKTOP
+
+Use a full-height 100svh composition.
+
+Place the main portrait on the right.
+
+Place editorial typography on the left.
+
+Add an elegant atmospheric background containing:
+
+• Midnight navy depth
+• Soft saffron silk fabric
+• Maharashtra-inspired architectural linework
+• Vasai Fort-inspired silhouettes
+• Subtle coastal landscape details
+• Warm sunrise illumination
+• Fine champagne particles
+• Extremely subtle grain
+
+Use realistic three-dimensional lighting.
+
+Keep the face clearly visible.
+
+Never cover the eyes, face or hands with decorative graphics.
+
+HERO COPY
+
+ENGLISH
+
+Rajan Naik
+
+Member of the Legislative Assembly
+Nalasopara, Maharashtra
+
+Explore the Journey
+View Development Projects
+
+MARATHI
+
+राजन नाईक
+
+आमदार
+नालासोपारा विधानसभा मतदारसंघ, महाराष्ट्र
+
+राजकीय प्रवास पाहा
+विकासकामे पाहा
+
+HINDI
+
+राजन नाईक
+
+विधायक
+नालासोपारा विधानसभा क्षेत्र, महाराष्ट्र
+
+राजनीतिक यात्रा देखें
+विकास कार्य देखें
+
+Keep hero content minimal.
+
+Do not add fabricated slogans or quotations.
+
+Create an elegant scroll indicator that subtly responds to scrolling.
+
+==================================================
+07. CINEMATIC HOMEPAGE INTRODUCTION SEQUENCE
+==================================================
+
+Create a coordinated entrance animation using GSAP.
+
+0.00–0.35 seconds
+Background atmosphere becomes visible.
+
+0.15–0.90 seconds
+Architectural linework gradually draws into view.
+
+0.30–1.00 seconds
+The main portrait emerges with subtle depth.
+
+0.50–1.20 seconds
+The name reveals through a refined editorial mask.
+
+0.70–1.35 seconds
+The designation appears.
+
+0.90–1.55 seconds
+Primary buttons settle into place.
+
+1.20–2.00 seconds
+Fabric, lighting and particles enter their resting motion.
+
+Use an extremely subtle portrait scale transition from 1.035 to 1.
+
+Do not animate facial expressions or body movements.
+
+The visitor must be able to interact immediately.
+
+Avoid mandatory loading screens.
+
+==================================================
+08. HOMEPAGE — FACTS AND FIGURES
+==================================================
+
+Immediately after the main hero, create an elegant, horizontally aligned editorial statistics section.
+
+Display four meaningful data points.
+
+01
+1,65,113
+Votes Secured in 2024
+
+02
+36,875
+Winning Margin
+
+03
+132
+Assembly Constituency Number
+
+04
+2024
+Elected to the Maharashtra Assembly
+
+MARATHI
+
+मिळालेली मते
+विजयाचे मताधिक्य
+विधानसभा मतदारसंघ क्रमांक
+विधानसभेत निवड
+
+HINDI
+
+प्राप्त मत
+जीत का अंतर
+विधानसभा क्षेत्र क्रमांक
+विधानसभा में निर्वाचित
+
+Use large editorial numbers.
+
+Introduce thin antique-gold dividers.
+
+Use a gentle number reveal when the section enters the viewport.
+
+Animate numerical values only once.
+
+Maintain Indian number formatting.
+
+On mobile, use a clean two-column layout.
+
+Avoid dashboard-style statistic cards.
+
+==================================================
+09. ABOUT RAJAN NAIK — PREMIUM BIOGRAPHY
+==================================================
+
+Create a dedicated biography section and a complete biography page.
+
+The homepage should contain a concise introduction and a functional button to open the detailed biography.
+
+Use a warm ivory background.
+
+Create elegant editorial typography and architectural illustrations.
+
+Use an authentic photograph of Rajan Naik interacting with people.
+
+BIOGRAPHY — ENGLISH
+
+Rajan Balkrishna Naik is an Indian politician and businessman representing the Nalasopara Assembly constituency in Maharashtra’s Palghar district. A member of the Bharatiya Janata Party, he has been involved in the political and organisational affairs of the Vasai–Virar region.
+
+He completed his Bachelor of Commerce in 1985 in Vasai and subsequently pursued a professional career in construction, land development and fuel retail.
+
+His electoral journey includes his candidature in the 2014 Maharashtra Legislative Assembly election and his subsequent responsibilities as BJP’s Vasai–Virar district president and Nalasopara Assembly constituency chief.
+
+On 23 November 2024, he was elected to the Maharashtra Legislative Assembly with 1,65,113 votes and a winning margin of 36,875 votes.
+
+Since assuming office, he has raised matters concerning road connectivity, railway flyovers, healthcare infrastructure, electricity supply, residential redevelopment and regional urban planning.
+
+BIOGRAPHY — MARATHI
+
+राजन बाळकृष्ण नाईक हे महाराष्ट्रातील पालघर जिल्ह्यातील नालासोपारा विधानसभा मतदारसंघाचे आमदार आणि व्यावसायिक आहेत. भारतीय जनता पक्षाचे सदस्य म्हणून त्यांनी वसई-विरार परिसरातील राजकीय आणि संघटनात्मक कामकाजात सहभाग घेतला आहे.
+
+त्यांनी १९८५ मध्ये वसई येथे वाणिज्य शाखेची पदवी पूर्ण केली. त्यानंतर बांधकाम, जमीन विकास आणि इंधन विक्री क्षेत्रात त्यांनी व्यावसायिक कामकाज केले.
+
+२०१४ मध्ये त्यांनी महाराष्ट्र विधानसभा निवडणूक लढवली. त्यानंतर भारतीय जनता पक्षाचे वसई-विरार जिल्हाध्यक्ष आणि नालासोपारा विधानसभा क्षेत्रप्रमुख म्हणून त्यांनी जबाबदारी सांभाळली.
+
+२३ नोव्हेंबर २०२४ रोजी १,६५,११३ मते मिळवून ३६,८७५ मतांच्या मताधिक्याने ते महाराष्ट्र विधानसभेवर निवडून आले.
+
+आमदार म्हणून त्यांनी रस्ते, रेल्वे उड्डाणपूल, आरोग्य सुविधा, वीजपुरवठा, इमारतींचा पुनर्विकास आणि शहर नियोजनाशी संबंधित प्रश्न मांडले आहेत.
+
+BIOGRAPHY — HINDI
+
+राजन बालकृष्ण नाईक महाराष्ट्र के पालघर जिले की नालासोपारा विधानसभा सीट से निर्वाचित विधायक और व्यवसायी हैं। भारतीय जनता पार्टी के सदस्य के रूप में वे वसई-विरार क्षेत्र की राजनीतिक और संगठनात्मक गतिविधियों से जुड़े रहे हैं।
+
+उन्होंने वर्ष 1985 में वसई से वाणिज्य में स्नातक की उपाधि प्राप्त की। इसके बाद उन्होंने निर्माण, भूमि विकास और ईंधन विक्रय के क्षेत्र में व्यावसायिक कार्य किया।
+
+उन्होंने वर्ष 2014 में महाराष्ट्र विधानसभा चुनाव लड़ा। इसके बाद उन्होंने भारतीय जनता पार्टी के वसई-विरार जिलाध्यक्ष और नालासोपारा विधानसभा क्षेत्र प्रमुख की जिम्मेदारी संभाली।
+
+23 नवंबर 2024 को वे 1,65,113 मत प्राप्त करके 36,875 मतों के अंतर से महाराष्ट्र विधानसभा के लिए निर्वाचित हुए।
+
+विधायक के रूप में उन्होंने सड़क संपर्क, रेलवे ओवरब्रिज, स्वास्थ्य सुविधाओं, बिजली आपूर्ति, इमारतों के पुनर्विकास और शहरी नियोजन से संबंधित विषय उठाए हैं।
+
+BIOGRAPHY ANIMATION
+
+Reveal photographs through elegant vertical masks.
+
+Animate architectural linework behind content.
+
+Use gentle scroll-linked parallax.
+
+Reveal paragraphs in small groups.
+
+Keep the biography fully readable when JavaScript animations are disabled.
+
+==================================================
+10. SIGNATURE SECTION — CINEMATIC POLITICAL JOURNEY
+==================================================
+
+This must become one of the most visually impressive experiences on the entire website.
+
+Create a dedicated route:
+
+/journey
+
+Create a premium scroll-controlled documentary timeline using GSAP ScrollTrigger and Three.js.
+
+The visitor should progress through Rajan Naik's educational, professional, organisational and electoral journey.
+
+Use a continuous three-dimensional timeline.
+
+VISUAL ENVIRONMENT
+
+• Deep midnight navy background
+• Fine atmospheric particles
+• Subtle 3D architectural silhouettes
+• Slowly moving gold timeline
+• Large translucent year typography
+• Authentic archival photographs
+• Warm cinematic highlights
+• Soft film grain
+• Subtle page depth
+• Animated location markers
+
+A thin champagne-gold line should travel through the scene as users scroll.
+
+Each timeline milestone should illuminate when it becomes active.
+
+Use the same timeline component for desktop and mobile, with responsive layouts.
+
+DESKTOP LAYOUT
+
+Left side:
+Large year, chapter title and description.
+
+Right side:
+Large photograph, illustration or verified document.
+
+Background:
+A large low-opacity year and architectural environment.
+
+Alternate the composition carefully between chapters.
+
+Use selective sticky sections for important milestones.
+
+Do not pin every chapter.
+
+MOBILE LAYOUT
+
+Use a vertical timeline.
+
+Place the active year above the photograph.
+
+Place the description below the photograph.
+
+Use a thin animated vertical progress line.
+
+Keep content accessible through normal native scrolling.
+
+Add a compact chapter selector.
+
+Allow users to jump directly to individual years.
+
+Do not force visitors through long animations.
+
+==================================================
+11. POLITICAL JOURNEY — COMPLETE CHAPTERS
+==================================================
+
+CHAPTER 01 — 1979
+
+EN:
+Educational Foundations
+
+MR:
+शिक्षणाचा पाया
+
+HI:
+शिक्षा की नींव
+
+Completed secondary education at Bhaurav Vartak Vidyamandir, Nale, Vasai.
+
+Use an elegant school-inspired architectural illustration if authentic photographs are unavailable.
+
+Do not fabricate a childhood photograph.
+
+--------------------------------------------
+
+CHAPTER 02 — 1981
+
+EN:
+Higher Secondary Education
+
+MR:
+उच्च माध्यमिक शिक्षण
+
+HI:
+उच्च माध्यमिक शिक्षा
+
+Completed higher secondary education in Vasai.
+
+--------------------------------------------
+
+CHAPTER 03 — 1985
+
+EN:
+Graduation in Commerce
+
+MR:
+वाणिज्य शाखेतील पदवी
+
+HI:
+वाणिज्य में स्नातक
+
+Completed a Bachelor of Commerce degree in Vasai.
+
+Avoid publishing an unconfirmed college name because historical affidavits contain different abbreviations.
+
+--------------------------------------------
+
+CHAPTER 04 — PROFESSIONAL BACKGROUND
+
+EN:
+Professional Life
+
+MR:
+व्यावसायिक वाटचाल
+
+HI:
+व्यावसायिक जीवन
+
+Present his documented professional background in construction, land development and petrol pump operations.
+
+Do not assign an invented starting year to these businesses.
+
+Use architectural drawings, construction-inspired geometry and subtle commercial illustrations.
+
+--------------------------------------------
+
+CHAPTER 05 — 2014
+
+EN:
+The First Documented Assembly Contest
+
+MR:
+विधानसभा निवडणुकीतील उमेदवारी
+
+HI:
+विधानसभा चुनाव में उम्मीदवारी
+
+Rajan Naik contested the Nalasopara Assembly election as a Bharatiya Janata Party candidate.
+
+Election results:
+
+Rajan Naik — BJP
+54,499 votes
+
+Kshitij Hitendra Thakur — BVA
+1,13,566 votes
+
+Result:
+Runner-up
+
+Margin:
+59,067 votes
+
+Create an elegant, factual election comparison visualisation.
+
+Use proportional bars with carefully animated values.
+
+Avoid photographs from later elections being presented as 2014 archival photographs.
+
+--------------------------------------------
+
+CHAPTER 06 — 2021
+
+EN:
+District Organisational Responsibilities
+
+MR:
+जिल्हास्तरीय संघटनात्मक जबाबदारी
+
+HI:
+जिला संगठन की जिम्मेदारी
+
+By 2021, Rajan Naik was documented as serving as BJP's Vasai–Virar District President.
+
+Present this as a documented position during 2021.
+
+Do not claim 2021 was his exact appointment date.
+
+--------------------------------------------
+
+CHAPTER 07 — JULY 2023
+
+EN:
+District Leadership Transition
+
+MR:
+जिल्हा नेतृत्वातील बदल
+
+HI:
+जिला नेतृत्व में परिवर्तन
+
+On 19 July 2023, Mahendra Patil was appointed BJP Vasai–Virar District President, succeeding Rajan Naik.
+
+Naik continued his involvement in regional political and development matters.
+
+--------------------------------------------
+
+CHAPTER 08 — 2024
+
+EN:
+Nalasopara Assembly Candidature
+
+MR:
+नालासोपारा विधानसभा उमेदवारी
+
+HI:
+नालासोपारा विधानसभा उम्मीदवारी
+
+Present his documented organisational responsibility as Nalasopara Assembly constituency chief and his nomination as the BJP candidate.
+
+--------------------------------------------
+
+CHAPTER 09 — 23 NOVEMBER 2024
+
+EN:
+Elected to the Maharashtra Legislative Assembly
+
+MR:
+महाराष्ट्र विधानसभेवर निवड
+
+HI:
+महाराष्ट्र विधानसभा के लिए निर्वाचित
+
+Create a premium milestone presentation.
+
+Display:
+
+1,65,113 votes secured
+36,875 winning margin
+132 — Nalasopara Assembly Constituency
+
+Provide the complete election result in an expandable panel.
+
+Rajan Balkrishna Naik — BJP — 1,65,113
+Kshitij Hitendra Thakur — BVA — 1,28,238
+Vinod Shankar More — MNS — 16,949
+Sandeep Amarnath Pandey — INC — 16,355
+
+Total votes recorded: 3,50,182
+NOTA: 3,137
+
+Use the official Form 20 as the source.
+
+Use restrained cinematic lighting and an editorial photograph.
+
+Do not use fireworks, exaggerated confetti or invented victory footage.
+
+--------------------------------------------
+
+CHAPTER 10 — DECEMBER 2024
+
+EN:
+Raising Regional Connectivity Issues
+
+MR:
+प्रादेशिक वाहतूक प्रश्नांची मांडणी
+
+HI:
+क्षेत्रीय यातायात के मुद्दे
+
+Present the Assembly demand for four railway flyovers.
+
+Link this milestone to the development tracker.
+
+--------------------------------------------
+
+CHAPTER 11 — SEPTEMBER 2025
+
+EN:
+Healthcare Infrastructure at Achhole
+
+MR:
+आचोळे येथील आरोग्य सुविधा
+
+HI:
+आचोले में स्वास्थ्य सुविधाएँ
+
+Present the Maharashtra Cabinet's approval concerning land for a proposed multispeciality hospital.
+
+Clearly display the status as land transfer approved.
+
+--------------------------------------------
+
+CHAPTER 12 — DECEMBER 2025
+
+EN:
+Regional Infrastructure Review
+
+MR:
+प्रादेशिक पायाभूत सुविधांचा आढावा
+
+HI:
+क्षेत्रीय बुनियादी ढाँचे की समीक्षा
+
+Present the MMRDA infrastructure inspection and road connectivity matters.
+
+--------------------------------------------
+
+CHAPTER 13 — MARCH 2026
+
+EN:
+Planning for Vasai–Virar
+
+MR:
+वसई-विरारचे शहर नियोजन
+
+HI:
+वसई-विरार का शहरी नियोजन
+
+Present the calling-attention notice concerning the revised development plan for the region.
+
+--------------------------------------------
+
+CHAPTER 14 — AUGUST 2026
+
+EN:
+Roads and Electricity Infrastructure
+
+MR:
+रस्ते आणि वीज पायाभूत सुविधा
+
+HI:
+सड़क और बिजली अवसंरचना
+
+Present the documented road safety intervention and reported electricity infrastructure updates.
+
+--------------------------------------------
+
+CHAPTER 15 — SEPTEMBER 2026
+
+EN:
+Residential Redevelopment Concerns
+
+MR:
+इमारतींच्या पुनर्विकासाचे प्रश्न
+
+HI:
+भवन पुनर्विकास से जुड़े विषय
+
+Present the representation submitted to the Chief Minister regarding restrictions affecting over 80 redevelopment projects.
+
+--------------------------------------------
+
+All timeline chapters must have professionally written descriptions in English, Marathi and Hindi.
+
+Each chapter must support:
+
+• Date or year
+• Localised title
+• Localised description
+• Verified photograph where available
+• Source link
+• Related development project
+• Previous and next chapter
+• Direct shareable URL
+
+==================================================
+12. INTERACTIVE ELECTORAL HISTORY
+==================================================
+
+Create a refined interactive election history section within the journey page.
+
+Title:
+
+EN:
+Nalasopara Assembly Elections
+
+MR:
+नालासोपारा विधानसभा निवडणुका
+
+HI:
+नालासोपारा विधानसभा चुनाव
+
+Create an interactive comparison between 2014 and 2024.
+
+2014
+
+Rajan Naik:
+54,499
+
+Kshitij Hitendra Thakur:
+1,13,566
+
+2024
+
+Rajan Naik:
+1,65,113
+
+Kshitij Hitendra Thakur:
+1,28,238
+
+Create:
+
+• Animated proportional bars
+• Year selector
+• Accessible numerical table
+• Vote count comparison
+• Election result summary
+• Official source links
+
+Include a factual explanatory note that the electorate changed significantly between these elections.
+
+Do not imply identical electorate sizes or calculate misleading electoral trends.
+
+Keep the presentation neutral and informative.
+
+==================================================
+13. SIGNATURE FEATURE — INTERACTIVE DEVELOPMENT TRACKER
+==================================================
+
+Create a dedicated fully functional development tracker.
+
+Route:
+
+/development
+
+This should be one of the most useful and sophisticated features of the website.
+
+Design a premium public information experience combining:
+
+• Interactive geographic exploration
+• Architectural visualisations
+• Project information
+• Status tracking
+• Documentary photography
+• Source documents
+• Progress history
+• Category filters
+• Multilingual search
+
+HOMEPAGE PREVIEW
+
+Show a curated preview of selected initiatives.
+
+Include an interactive miniature map or architectural illustration.
+
+Display a maximum of four featured projects.
+
+Provide a button:
+
+EN:
+Explore All Development Projects
+
+MR:
+सर्व विकासकामे पाहा
+
+HI:
+सभी विकास कार्य देखें
+
+==================================================
+14. DEVELOPMENT TRACKER — VISUAL INTERFACE
+==================================================
+
+DESKTOP
+
+Use a sophisticated split-screen layout.
+
+Left 58%:
+Interactive geographic view.
+
+Right 42%:
+Scrollable project information panel.
+
+Top:
+Search, category filters and status filters.
+
+Create an elegant geographic environment using available verified geographical data.
+
+Use MapLibre GL or another compatible mapping solution.
+
+Where possible, introduce subtle 3D building extrusions and terrain.
+
+Use premium map styling:
+
+• Warm ivory land
+• Soft navy water
+• Champagne road lines
+• Restrained saffron markers
+• Elegant district labels
+• Subtle shadows
+
+Do not invent exact geographic coordinates.
+
+Do not misrepresent the actual Assembly constituency boundary.
+
+Use verified coordinates and boundary data.
+
+When exact project locations are unavailable, display the project in the accessible list and an approximate locality only when clearly labelled.
+
+An illustrative 3D environment may be used when reliable mapping data is unavailable.
+
+Label illustrative maps appropriately.
+
+MAP INTERACTIONS
+
+When a visitor selects a project:
+
+• Highlight its marker
+• Gently move the map camera
+• Reveal the project information
+• Display its status
+• Display the latest documented update
+• Show supporting photographs
+• Show available sources
+• Update the URL
+
+Provide reset view and list-view controls.
+
+Do not request location permission automatically.
+
+MOBILE
+
+Create two primary tabs:
+
+Map
+Projects
+
+Use a native-app-style interactive bottom sheet.
+
+Allow the visitor to:
+
+• Swipe between projects
+• Expand project details
+• Close the panel
+• Filter projects
+• Search by locality
+• Open source documents
+• Share project links
+
+Ensure the map does not interfere with normal page scrolling.
+
+==================================================
+15. VERIFIED DEVELOPMENT PROJECT DATABASE
+==================================================
+
+Create the following initial development records.
+
+Every project must be available in English, Marathi and Hindi.
+
+Use separate structured data for each translation.
+
+PROJECT 01
+
+ID:
+achhole-multispeciality-hospital
+
+Title:
+Proposed Achhole Multispeciality Hospital
+
+Marathi:
+आचोळे प्रस्तावित बहुविशेषोपचार रुग्णालय
+
+Hindi:
+आचोले प्रस्तावित मल्टीस्पेशलिटी अस्पताल
+
+Category:
+Healthcare
+
+Location:
+Achhole, Vasai–Virar
+
+Documented date:
+23 September 2025
+
+Status:
+Land Transfer Approved
+
+Description:
+
+Rajan Naik requested that government land be made available to the municipal corporation for establishing a multispeciality hospital. The Maharashtra Cabinet approved the land-related proposal.
+
+Do not describe the hospital as completed, inaugurated or operational without additional evidence.
+
+--------------------------------------------
+
+PROJECT 02
+
+ID:
+virat-nagar-flyover
+
+Title:
+Virat Nagar Railway Flyover
+
+Category:
+Transport and Connectivity
+
+Location:
+Virat Nagar, Virar
+
+Initial intervention:
+December 2024
+
+Latest supplied update:
+December 2025
+
+Status:
+Administrative Approval Reported
+
+Description:
+
+The proposed railway flyover was raised as part of a wider demand for improved east-west connectivity. Administrative approval was subsequently reported.
+
+--------------------------------------------
+
+PROJECT 03
+
+ID:
+oswal-nagari-flyover
+
+Title:
+Oswal Nagari Railway Flyover
+
+Category:
+Transport and Connectivity
+
+Location:
+Oswal Nagari, Nalasopara
+
+Status:
+Administrative Approval Reported
+
+Latest supplied update:
+December 2025
+
+--------------------------------------------
+
+PROJECT 04
+
+ID:
+alkapuri-flyover
+
+Title:
+Alkapuri Railway Flyover
+
+Category:
+Transport and Connectivity
+
+Location:
+Alkapuri, Nalasopara
+
+Status:
+Proposed
+
+Date:
+December 2024
+
+--------------------------------------------
+
+PROJECT 05
+
+ID:
+umelman-flyover
+
+Title:
+Umelman Railway Flyover
+
+Category:
+Transport and Connectivity
+
+Location:
+Umelman, Vasai
+
+Status:
+Proposed
+
+Date:
+December 2024
+
+--------------------------------------------
+
+PROJECT 06
+
+ID:
+pelhar-nalasopara-road
+
+Title:
+Pelhar–Nalasopara Road Improvement
+
+Category:
+Road Infrastructure
+
+Location:
+Pelhar–Nalasopara
+
+Date:
+December 2025
+
+Status:
+Inspection and Approval Reported
+
+Description:
+
+Present the reported road concreting proposal and infrastructure inspection involving MMRDA and municipal officials.
+
+--------------------------------------------
+
+PROJECT 07
+
+ID:
+virar-phata-road
+
+Title:
+Virar Phata–Virar City Road
+
+Category:
+Road Infrastructure
+
+Location:
+Virar
+
+Date:
+December 2025
+
+Status:
+Inspection and Approval Reported
+
+--------------------------------------------
+
+PROJECT 08
+
+ID:
+achhole-diwanman-commercial-development
+
+Title:
+Proposed Commercial and Employment Hub
+
+Category:
+Employment and Economic Development
+
+Location:
+Achhole and Diwanman
+
+Approximate proposed area:
+1,500 acres
+
+Date:
+December 2025
+
+Status:
+Proposed
+
+Description:
+
+Rajan Naik advocated commercial development inspired by Mumbai's Bandra Kurla Complex to support local employment opportunities.
+
+Clearly identify this as a proposal.
+
+Any architectural renderings must be labelled as conceptual illustrations.
+
+Do not present the proposal as a sanctioned or completed commercial district.
+
+--------------------------------------------
+
+PROJECT 09
+
+ID:
+vasai-virar-development-plan
+
+Title:
+Revised Vasai–Virar Development Plan
+
+Category:
+Urban Planning
+
+Date:
+18 March 2026
+
+Status:
+Planning Work Confirmed by Government
+
+Description:
+
+Rajan Naik raised a calling-attention notice concerning the revised development plan for Vasai–Virar.
+
+The government confirmed that preliminary stages had been completed and a designated team was working on the plan.
+
+The planning process began before the intervention.
+
+Do not attribute the entire planning programme to a single individual.
+
+--------------------------------------------
+
+PROJECT 10
+
+ID:
+kaman-ehv-substation
+
+Title:
+Kaman EHV Electricity Substation
+
+Category:
+Electricity
+
+Location:
+Kaman
+
+Date:
+August 2026
+
+Status:
+Advanced Stage Reported
+
+Description:
+
+Rajan Naik stated during a public meeting that the substation work had reached its final phase.
+
+Display the statement as reported progress.
+
+Do not mark the facility operational until confirmed.
+
+--------------------------------------------
+
+PROJECT 11
+
+ID:
+chikhaldongri-substation
+
+Title:
+Chikhaldongri Electricity Substation
+
+Category:
+Electricity
+
+Location:
+Chikhaldongri
+
+Date:
+August 2026
+
+Status:
+Relocation Reported
+
+Description:
+
+A change in the proposed substation location was reported due to the Coastal Road project.
+
+--------------------------------------------
+
+PROJECT 12
+
+ID:
+residential-redevelopment
+
+Title:
+Residential Redevelopment Representation
+
+Category:
+Housing and Redevelopment
+
+Date:
+15 September 2026
+
+Status:
+Representation Submitted
+
+Description:
+
+Rajan Naik submitted a representation to the Chief Minister regarding restrictions affecting more than 80 redevelopment projects.
+
+Do not mark these projects as resolved.
+
+--------------------------------------------
+
+PROJECT 13
+
+ID:
+monsoon-road-repairs
+
+Title:
+Monsoon Road Safety and Pothole Repairs
+
+Category:
+Road Safety
+
+Date:
+17 August 2026
+
+Status:
+Public Intervention
+
+Description:
+
+Rajan Naik and Palghar MP Dr. Hemant Savara participated in a public intervention seeking urgent road repairs following heavy rainfall.
+
+Do not represent the intervention as completed repair work.
+
+==================================================
+16. DEVELOPMENT STATUS SYSTEM
+==================================================
+
+Create consistent multilingual project status labels.
+
+ENGLISH | MARATHI | HINDI
+
+Proposed
+प्रस्तावित
+प्रस्तावित
+
+Under Review
+विचाराधीन
+विचाराधीन
+
+Representation Submitted
+निवेदन सादर
+ज्ञापन प्रस्तुत
+
+Administrative Approval Reported
+प्रशासकीय मंजुरी मिळाल्याचे वृत्त
+प्रशासनिक स्वीकृति की सूचना
+
+Land Transfer Approved
+जमीन हस्तांतरणास मंजुरी
+भूमि हस्तांतरण को स्वीकृति
+
+Planning Underway
+नियोजन सुरू
+नियोजन जारी
+
+In Progress
+काम प्रगतीपथावर
+कार्य प्रगति पर
+
+Reported Progress
+नोंदवलेली प्रगती
+सूचित प्रगति
+
+Completed
+पूर्ण
+पूर्ण
+
+Operational
+कार्यान्वित
+संचालित
+
+Public Intervention
+सार्वजनिक स्तरावर पाठपुरावा
+सार्वजनिक स्तर पर पहल
+
+Use restrained status colours.
+
+Proposed — Slate
+Under Review — Muted Gold
+Approved — Blue
+In Progress — Saffron
+Completed — Emerald
+
+Never use colour alone to communicate project status.
+
+Do not create fake percentage progress bars.
+
+Only show numerical completion percentages when supported by reliable documentation.
+
+Do not invent:
+
+• Project budgets
+• Sanction amounts
+• Contractors
+• Completion dates
+• Groundbreaking dates
+• Beneficiary numbers
+• Government orders
+• Progress percentages
+• Work order numbers
+
+Show a localised information-unavailable message where required.
+
+==================================================
+17. DEVELOPMENT PROJECT DETAIL PAGE
+==================================================
+
+Every project must have a dedicated shareable route.
+
+Example:
+
+/development/achhole-multispeciality-hospital
+
+Each detail page should contain:
+
+01. Project title
+02. Location
+03. Category
+04. Current documented status
+05. Latest verified update
+06. Project description
+07. Public need addressed
+08. Rajan Naik's documented role
+09. Responsible government agency
+10. Chronological progress history
+11. Related photographs
+12. Source documents
+13. Related projects
+14. Share button
+15. Back to tracker
+
+Only display information that is available.
+
+Create a premium animated progress timeline.
+
+Each project milestone should have a date, description, source and evidence category.
+
+Allow the visitor to distinguish between:
+
+• Government decision
+• Legislative intervention
+• Media report
+• Public statement
+• Proposal
+• Completion certificate
+
+Display a subtle last-updated label.
+
+Do not use today's date as the project update date unless new evidence has actually been added.
+
+==================================================
+18. DEVELOPMENT TRACKER DATA ARCHITECTURE
+==================================================
+
+Create a central typed project data structure similar to:
+
+type Locale = "en" | "mr" | "hi";
+
+type LocalisedText = Record<Locale, string>;
+
+interface DevelopmentProject {
+  id: string;
+  slug: string;
+  title: LocalisedText;
+  description: LocalisedText;
+  category: string;
+  locality: LocalisedText;
+  status: string;
+  evidenceType: string;
+  latitude: number | null;
+  longitude: number | null;
+  locationAccuracy: "exact" | "approximate" | "unknown";
+  proposedDate: string | null;
+  lastVerifiedDate: string | null;
+  budget: number | null;
+  completionPercentage: number | null;
+  responsibleAgency: LocalisedText | null;
+  representativeRole: LocalisedText;
+  images: string[];
+  milestones: ProjectMilestone[];
+  sources: ProjectSource[];
+  featured: boolean;
+}
+
+interface ProjectMilestone {
+  date: string;
+  title: LocalisedText;
+  description: LocalisedText;
+  evidenceType: string;
+  sourceUrl: string | null;
+}
+
+interface ProjectSource {
+  title: LocalisedText;
+  publisher: string;
+  url: string;
+  publicationDate: string;
+}
+
+Use the existing database if available.
+
+Otherwise implement a typed local content repository with a clean interface for future database integration.
+
+The tracker must work with the supplied data immediately.
+
+Do not require a paid API or unnecessary backend connection for basic project browsing.
+
+Calculate all totals dynamically.
+
+Separate physical construction projects from public representations, planning initiatives and advocacy.
+
+Do not combine these into misleading completed-project counts.
+
+==================================================
+19. LEGISLATIVE ACTIVITIES
+==================================================
+
+Create a dedicated route:
+
+/assembly
+
+Section title:
+
+EN:
+Inside the Legislative Assembly
+
+MR:
+विधानसभेतील कामकाज
+
+HI:
+विधानसभा में कार्य
+
+Create a premium editorial section inspired by Maharashtra legislative architecture.
+
+Use original architectural line drawings and subtle depth.
+
+Include documented legislative interventions.
+
+INTERVENTION 01
+
+December 2024
+
+Demand for four railway flyovers to improve connectivity in Vasai–Virar.
+
+INTERVENTION 02
+
+18 March 2026
+
+Calling-attention notice regarding the revised Vasai–Virar development plan and specialised planning resources.
+
+Each entry should include:
+
+• Session or date
+• Subject
+• Issue raised
+• Government response where documented
+• Current status
+• Related project
+• Source link
+• Supporting document or video where available
+
+Provide filters by year and subject.
+
+Do not invent Assembly attendance, questions asked, speeches delivered or legislative performance statistics.
+
+==================================================
+20. PUBLIC SPEAKING — CINEMATIC EXPERIENCE
+==================================================
+
+Use Rajan_Naik_Podium_4K.jpg as a cinematic full-width section.
+
+Keep the speaker positioned on the right.
+
+Use the negative space on the left for elegant typography.
+
+Section headings:
+
+EN:
+Public Addresses & Conversations
+
+MR:
+सार्वजनिक भाषणे आणि संवाद
+
+HI:
+सार्वजनिक संबोधन और संवाद
+
+Create a dark photographic gradient that transitions into the next section.
+
+Add subtle animated gold linework inspired by sound waves.
+
+Use a very slow photographic scale transition.
+
+Do not animate the person's face, lips or expression.
+
+Do not create fabricated speeches or synthetic quotations.
+
+Support verified video embeds, speech summaries and dated event information.
+
+==================================================
+21. SOCIAL, CULTURAL AND COMMUNITY ENGAGEMENT
+==================================================
+
+Create a dedicated route:
+
+/community
+
+Use the original supplied photographs.
+
+Organise the archive into:
+
+01. Ganesh Chaturthi
+02. Navratri and Durga Puja
+03. Raksha Bandhan
+04. National flag processions
+05. Community gatherings
+06. Blood donation activities
+07. Healthcare awareness
+08. Youth and sports
+09. Namo Yuva Run
+10. Umralla Unity Run
+11. Administrative meetings
+12. Constituency visits
+13. Public interactions
+14. Religious and cultural programmes
+
+Use visual evidence to classify photographs.
+
+Do not invent dates, organisers, participation counts or outcomes.
+
+Use a refined cinematic editorial composition.
+
+Create:
+
+• Layered photograph arrangements
+• Slow mask reveals
+• Subtle architectural background motifs
+• Gentle parallax
+• Image-to-gallery transitions
+• Interactive category collections
+
+Keep the photographs as the primary visual content.
+
+Avoid excessive decorations over religious imagery.
+
+==================================================
+22. COMPLETE 56-PHOTOGRAPH ARCHIVE
+==================================================
+
+Create a premium photography archive.
+
+Route:
+
+/gallery
+
+Include every one of the 56 original photographs.
+
+Create a central image manifest.
+
+Every photograph should include:
+
+• Unique ID
+• Original filename
+• Optimised source
+• Thumbnail source
+• Orientation
+• Focal position
+• Localised alternative text
+• Localised caption
+• Category
+• Verified date when available
+• Featured status
+• Related page
+• Documentary or illustrative classification
+
+Create an automated completeness check.
+
+Report:
+
+Total supplied original images
+Total successfully imported images
+Unique photographs displayed
+Duplicate images
+Missing images
+Unused images
+
+Do not claim 56 photographs are present unless all 56 are actually accessible.
+
+Do not duplicate photographs to artificially satisfy the count.
+
+GALLERY DESIGN
+
+Use a cinematic masonry layout.
+
+Preserve original aspect ratios wherever possible.
+
+Provide:
+
+• Smooth category transitions
+• Fullscreen lightbox
+• Swipe gestures
+• Keyboard navigation
+• Image counter
+• Pinch-to-zoom where supported
+• Previous and next photograph
+• Shareable gallery links
+• Accessible close button
+• Focus restoration after closing
+
+Avoid unnecessary downloading of all 4K photographs on initial load.
+
+==================================================
+23. PUBLIC RECORDS AND TRANSPARENCY
+==================================================
+
+Create a separate, understated Public Records page.
+
+Route:
+
+/public-records
+
+Present objective election information with clear source links.
+
+Include:
+
+• 2014 election affidavit
+• 2024 election affidavit
+• 2024 election expenditure affidavit
+• Official 2024 election result
+• Legislative representative profile
+
+Financial disclosures must be clearly dated.
+
+2014 declared assets:
+₹23,34,79,825
+
+2014 declared liabilities:
+₹3,55,42,043
+
+2024 declared assets:
+₹45,19,37,369
+
+2024 declared liabilities:
+₹17,62,47,684
+
+2024 declared election expenditure:
+₹18,54,848
+
+Explain that asset declarations cover the relevant affidavit categories and do not establish current personal net worth.
+
+The 2024 affidavit recorded ten pending cases and one conviction.
+
+If presenting this information, provide accurate historical context, the relevant affidavit link and a clear distinction between pending allegations and convictions.
+
+Do not imply pending cases establish guilt.
+
+Do not present historical declarations as the current legal or financial position.
+
+Avoid republishing personal bank details, private residential addresses, tax identifiers or unnecessary family information.
+
+==================================================
+24. NEWSROOM AND SOURCE MANAGEMENT
+==================================================
+
+Create:
+
+/news
+/news/:slug
+
+Build a sophisticated editorial newsroom.
+
+Use verified newspaper coverage and official government records.
+
+Every article must include:
+
+• Headline
+• Publication date
+• Category
+• Original summary
+• Relevant image
+• Publisher
+• Original source link
+• Localised content
+• Related projects
+• Related legislative activity
+
+Do not copy complete newspaper articles.
+
+Write concise original summaries.
+
+Do not create fake newspaper logos, fake headlines, fake government documents or fabricated press coverage.
+
+INITIAL REFERENCE SOURCES
+
+PRS Legislative Research
+https://prsindia.org/mlatrack/rajan-balkrishna-naik
+
+Palghar District Government
+https://palghar.gov.in/en/peoples-representative/
+
+2024 Election Affidavit
+https://myneta.info/Maharashtra2024/candidate.php?candidate_id=1161
+
+2014 Election Affidavit
+https://www.myneta.info/Maharashtra2014/candidate.php?candidate_id=940
+
+Election Expenditure
+https://www.myneta.info/Maharashtra2024/expense.php?candidate_id=1161
+
+Official Election Result
+https://cdn.s3waas.gov.in/s3a9a1d5317a33ae8cef33961c34144f84/uploads/2024/12/2024121975.pdf
+
+District Leadership Transition
+https://www.esakal.com/mumbai/todays-latest-marathi-news-mum23h35590-txt-palghar-today-20230719125728
+
+Railway Flyover Demand
+https://www.marathi.hindusthanpost.com/politics/rajan-naik-news/
+
+For remaining development references, locate and verify the corresponding articles using publisher, title and date.
+
+Times of India — 23 September 2025
+Cabinet nod for transfer of Vasai land to VVCMC for hospital
+
+Free Press Journal — 15 December 2025
+Palghar News: Vasai-Virar Set To Receive Development Boost As MMRDA Inspection Clears Key Projects
+
+PTI / ThePrint — 18 March 2026
+Work on for preparing revised development plan for Vasai-Virar region
+
+Free Press Journal — 15 August 2026
+Vasai-Virar Janata Darbar Sees Political Clash Over Water Tariffs, Power Supply And Development Issues
+
+Free Press Journal — 17 August 2026
+Vasai-Virar Pothole Crisis: BJP MP Hemant Savara, MLA Rajan Naik Hit Streets, Demand Urgent Road Repairs
+
+Loksatta — 15 September 2026
+Vasai–Virar redevelopment restrictions affecting more than 80 projects
+
+Do not fabricate article URLs.
+
+If external browsing is unavailable, preserve the supplied source metadata and mark unresolved links for editorial verification.
+
+==================================================
+25. PREMIUM GLOBAL MOTION GRAPHICS
+==================================================
+
+Create one unified cinematic motion system.
+
+Use GSAP ScrollTrigger for scroll-linked choreography.
+
+Use Three.js or React Three Fiber for real three-dimensional environments.
+
+Use Motion for interface transitions where compatible.
+
+Avoid multiple animation engines controlling the same property.
+
+GLOBAL BACKGROUND
+
+Create a persistent, adaptive environmental layer.
+
+Include:
+
+• Subtle rotating architectural geometry
+• Maharashtra-inspired stone arches
+• Realistic silk fabric movement
+• Atmospheric light
+• Fine gold particles
+• Coastal landscape silhouettes
+• Soft cinematic depth
+• Architectural blueprint lines
+
+The background should evolve based on the active section.
+
+HOME
+
+Midnight navy atmosphere, saffron fabric and softly illuminated heritage geometry.
+
+BIOGRAPHY
+
+Transition into ivory paper texture with embossed architectural linework.
+
+JOURNEY
+
+Dark documentary environment with animated gold timeline.
+
+DEVELOPMENT
+
+Light architectural planning environment with interactive geographic layers.
+
+ASSEMBLY
+
+Navy legislative interior-inspired geometry.
+
+COMMUNITY
+
+Warm cream surfaces and traditional decorative details.
+
+GALLERY
+
+Dark museum-inspired photographic environment.
+
+CONTACT
+
+Minimal midnight navy background with subtle geographic linework.
+
+Use a single coordinated background system.
+
+Avoid a separate heavy WebGL instance for every section.
+
+==================================================
+26. CINEMATIC SCROLL CHOREOGRAPHY
+==================================================
+
+Implement refined scroll-linked animation throughout the entire website.
+
+The motion must feel connected to the user's scroll.
+
+When scrolling forward:
+
+• Photographs gradually reveal
+• Text enters through elegant masks
+• Background architecture draws itself
+• Timeline progresses
+• Lighting changes gradually
+• Map markers become visible
+• Photographs move subtly in depth
+
+When scrolling backwards:
+
+• Scroll-linked sequences reverse smoothly
+• Previously visible text remains accessible
+• No sudden disappearing sections
+• No layout jumps
+
+Recommended movement:
+
+Background parallax: 5–12%
+Photographic movement: 2–5%
+Decorative geometry: 3–8%
+Maximum card tilt: 2 degrees
+
+Standard easing:
+cubic-bezier(0.22, 1, 0.36, 1)
+
+Text reveal:
+650–950ms
+
+Photography reveal:
+900–1300ms
+
+Button interaction:
+180–250ms
+
+Section transition:
+700–1100ms
+
+Route transition:
+350–550ms
+
+Do not use excessive bouncing.
+
+Do not use aggressive zoom transitions.
+
+Do not use a custom cursor that interferes with normal browsing.
+
+Do not create a floating vertical navigation bar on the right side.
+
+Do not force horizontal scrolling across entire sections.
+
+Preserve smooth native mobile scrolling.
+
+==================================================
+27. MOBILE PWA — PREMIUM APPLICATION EXPERIENCE
+==================================================
+
+The mobile version must feel like a professionally designed native application.
+
+Create a dedicated responsive mobile interface using the same brand identity and content.
+
+BOTTOM NAVIGATION
+
+Create five main tabs.
+
+ENGLISH
+
+Home
+Journey
+Work
+Gallery
+Connect
+
+MARATHI
+
+मुख्यपृष्ठ
+प्रवास
+विकास
+दालन
+संपर्क
+
+HINDI
+
+होम
+यात्रा
+विकास
+गैलरी
+संपर्क
+
+Use consistent premium outline icons.
+
+Highlight the active tab with saffron.
+
+Use a refined midnight navy navigation surface.
+
+Include safe-area inset support.
+
+Minimum tap target: 44px.
+
+The bottom navigation must never overlap buttons or text.
+
+MOBILE APP FEATURES
+
+• Compact sticky header
+• Language selector
+• Smooth screen transitions
+• Native-style project detail sheets
+• Swipeable image collections
+• Touch feedback
+• Proper browser back navigation
+• Preserved scroll position
+• Offline fallback
+• Installable PWA
+• Adaptive splash screen
+• Custom app icons
+• Update notification
+• Skeleton loading states
+• Share buttons
+
+MOBILE HERO
+
+Use the supplied portrait with a carefully designed progressive gradient.
+
+Keep the face fully visible.
+
+Use the lower portion of the screen for text and primary actions.
+
+Gradient opacity:
+
+Top: 10%
+Upper middle: 15%
+Middle: 25%
+Lower middle: 45%
+Lower portion: 65%
+Bottom: 90%
+
+Adjust individual gradients according to actual photo brightness.
+
+MOBILE JOURNEY
+
+Create an elegant timeline that scrolls vertically.
+
+MOBILE DEVELOPMENT
+
+Create map and list switching with interactive bottom sheets.
+
+MOBILE GALLERY
+
+Create a touch-first photographic experience.
+
+MOBILE LANGUAGE
+
+Allow language changes without resetting the active page.
+
+==================================================
+28. PUBLIC OFFICE AND CITIZEN CONNECT
+==================================================
+
+Create a professional public contact page.
+
+Route:
+
+/contact
+
+Include verified public representative information.
+
+Name:
+Rajan Balkrishna Naik
+
+Constituency:
+132 — Nalasopara
+
+District:
+Palghar
+
+Government-listed public contact:
+9225147335
+
+Source:
+https://palghar.gov.in/en/peoples-representative/
+
+Revalidate public details before production deployment.
+
+Do not assume an address is a public office unless confirmed.
+
+Create functional actions for:
+
+• Call
+• Directions where verified
+• Email where verified
+• WhatsApp where authorised
+• Submit enquiry where backend exists
+
+If the existing project includes a working grievance form, preserve it.
+
+Otherwise implement the interface with a clearly configured submission service.
+
+Never show a false success message.
+
+Protect personal information.
+
+Do not cache private enquiries or personal form submissions in the PWA.
+
+==================================================
+29. UPDATED WEBSITE NAVIGATION
+==================================================
+
+Organise the desktop navigation into a clean structure.
+
+Home
+About
+Journey
+Development
+Assembly
+Media
+Contact
+
+Media dropdown:
+
+• Newsroom
+• Photo Gallery
+• Videos
+• Community Activities
+
+About dropdown:
+
+• Biography
+• Constituency
+• Electoral History
+• Public Records
+
+Keep the language selector clearly visible.
+
+Use a minimal, refined navigation bar.
+
+The navigation should begin transparent over the hero and become a sophisticated midnight navy surface while scrolling.
+
+Create elegant underline animations and accessible keyboard navigation.
+
+==================================================
+30. SEO AND PERFORMANCE
+==================================================
+
+Create unique multilingual metadata for every page.
+
+DEFAULT ENGLISH TITLE
+
+Rajan Naik | MLA Nalasopara, Maharashtra
+
+DEFAULT ENGLISH DESCRIPTION
+
+Explore Rajan Naik's political journey, legislative activities, constituency development projects and public engagements across Nalasopara and Vasai–Virar.
+
+MARATHI TITLE
+
+राजन नाईक | आमदार, नालासोपारा
+
+HINDI TITLE
+
+राजन नाईक | विधायक, नालासोपारा
+
+Create:
+
+• Localised metadata
+• Open Graph images
+• Canonical URLs
+• Hreflang tags
+• Sitemap
+• Robots configuration
+• Accurate Person structured data
+• Breadcrumb structured data
+• Accessible semantic HTML
+
+Do not claim official government ownership without approval.
+
+Optimise performance using:
+
+• AVIF and WebP photographs
+• Responsive image sources
+• Lazy loading
+• Route-based code splitting
+• Font optimisation
+• WebGL performance adaptation
+• GPU-efficient transforms
+• Limited draw calls
+• Shared textures
+• Animation cleanup
+• Reduced-motion support
+• Static WebGL fallback
+
+Target:
+
+LCP below 2.5 seconds
+CLS below 0.1
+INP below 200 milliseconds
+
+Aim for smooth 60fps on capable devices.
+
+Use simplified effects on lower-powered devices.
+
+Do not sacrifice usability for decorative motion.
+
+==================================================
+31. FINAL QUALITY ASSURANCE
+==================================================
+
+Before completing this upgrade, conduct a comprehensive audit.
+
+Test screen widths:
+
+320px
+360px
+375px
+390px
+414px
+430px
+768px
+1024px
+1280px
+1440px
+1920px
+2560px
+3840px
+
+Test English, Marathi and Hindi.
+
+Verify:
+
+• Existing website functionality remains intact
+• All 56 original photographs are accounted for
+• All supplied hero images load correctly
+• All 15 journey chapters are available
+• All 13 initial development records are available
+• Every translated content key exists
+• No untranslated interface text
+• No broken project filters
+• No fabricated project percentages
+• No fabricated achievements
+• No missing project status labels
+• No horizontal overflow
+• No overlapping text
+• No cropped Devanagari characters
+• No inconsistent font families
+• No broken mobile navigation
+• No distorted photographs
+• No missing routes
+• No broken back navigation
+• No duplicate animation triggers
+• No WebGL memory leaks
+• No console errors
+• No inaccessible interactive controls
+• No false submission confirmations
+• No broken service worker
+• No incomplete placeholder sections
+
+Test the actual production build.
+
+Run available automated tests, type checking and build commands.
+
+Perform browser-based visual inspection if the environment supports it.
+
+Correct every issue identified.
+
+Maintain a list of information requiring office confirmation.
+
+==================================================
+32. FINAL IMPLEMENTATION INSTRUCTIONS
+==================================================
+
+Implement everything directly into my existing project.
+
+Do not simply describe the development process.
+
+Do not return only a plan.
+
+Create the actual working components, routes, multilingual content, graphics, animations, timelines, filters, project pages and responsive interfaces.
+
+Work in the following sequence:
+
+PHASE 1
+Inspect the existing project and preserve working functionality.
+
+PHASE 2
+Create the structured biography, timeline, project and translation data.
+
+PHASE 3
+Implement the cinematic political journey.
+
+PHASE 4
+Build the interactive development tracker.
+
+PHASE 5
+Integrate legislative activities, public records and photography.
+
+PHASE 6
+Upgrade the global motion graphics and background environments.
+
+PHASE 7
+Perfect the mobile PWA experience.
+
+PHASE 8
+Conduct multilingual, responsive, performance and functional quality assurance.
+
+Continue through every phase.
+
+Do not stop after implementing only the homepage.
+
+When finished, provide a concise implementation report containing:
+
+• Components created
+• Existing components modified
+• Routes added
+• Photographs successfully included
+• Timeline chapters implemented
+• Development records implemented
+• Translation completeness
+• Build results
+• Tests performed
+• Remaining verification requirements
+
+Never claim that a feature works or that a test passed without actually checking it.
+
+The final website should feel like a meticulously crafted, cinematic, multilingual digital archive and public information platform for Rajan Naik.

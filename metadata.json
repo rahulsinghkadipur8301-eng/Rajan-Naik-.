@@ -1,0 +1,6 @@
+{
+  "name": "Rajan Naik — Nalasopara Constituency Archive",
+  "description": "Multilingual digital biography, public work archive, and interactive constituency platform for Shri Rajan Naik, MLA of Nalasopara, Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

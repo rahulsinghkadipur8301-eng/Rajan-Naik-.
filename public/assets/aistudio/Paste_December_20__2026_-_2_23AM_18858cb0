@@ -1,0 +1,2887 @@
+PROJECT NAME
+RAJAN NAIK — PREMIUM DIGITAL PUBLIC PORTFOLIO
+
+FINAL APPROVED WEBSITE DESIGN IMPLEMENTATION
+
+====================================================
+01. YOUR ROLE AND PRIMARY RESPONSIBILITY
+====================================================
+
+Act as a senior frontend architect, professional UI/UX
+designer, cinematic motion designer, Three.js specialist,
+responsive design engineer, accessibility expert and
+production-level React developer.
+
+Your responsibility is to implement the exact website
+design provided in the attached reference files.
+
+REFERENCE FILES
+
+1. Rajan_Naik_Compact.pdf
+2. Rajan_Naik_Compact.html
+3. Existing original photography assets
+4. Existing Rajan Naik website project
+
+The attached HTML and PDF represent the final approved
+visual direction.
+
+The HTML file contains an existing working implementation
+of the approved visual experience.
+
+Use the HTML implementation as your primary source of
+design, photography, content, animations and interaction
+behaviour.
+
+Use the PDF as the visual comparison reference.
+
+This is an implementation and refinement assignment.
+
+Do not independently redesign the approved website.
+
+Do not change the approved colour palette.
+
+Do not replace the approved layout.
+
+Do not introduce a different creative direction.
+
+Do not change the section order.
+
+Do not change the photography order.
+
+Do not change the approved Marathi slogan.
+
+Do not introduce unnecessary components.
+
+Do not remove existing functional features.
+
+Preserve every approved design decision while improving
+the internal architecture, responsiveness, performance
+and animation smoothness wherever necessary.
+
+The final website should visually match the reference
+HTML and PDF as closely as technically possible.
+
+====================================================
+02. FIRST STEP — INSPECT THE REFERENCE FILES
+====================================================
+
+Before writing or modifying code, carefully inspect the
+entire attached Rajan_Naik_Compact.pdf.
+
+Inspect all eleven pages individually.
+
+PAGE 01
+Homepage desktop and mobile.
+
+PAGE 02
+In the Neighbourhoods.
+
+PAGE 03
+Roads, Transport and Local Plans.
+
+PAGE 04
+Meetings with Officials.
+
+PAGE 05
+A Journey in Public Life.
+
+PAGE 06
+Health, Sport and Civic Life.
+
+PAGE 07
+Community Bonds.
+
+PAGE 08
+Faith and Festivals.
+
+PAGE 09
+Compact orange footer.
+
+PAGE 10
+Compact photograph viewer.
+
+PAGE 11
+Public request drafting interface.
+
+The PDF contains presentation framing around the
+website screenshots.
+
+Do not recreate the PDF presentation background,
+page numbers, presentation headings or comparison
+layout as website elements.
+
+Only recreate the website visible inside the reference
+screenshots.
+
+Next, inspect Rajan_Naik_Compact.html completely.
+
+Analyse its
+
+- HTML structure
+- CSS rules
+- JavaScript functions
+- Embedded photographs
+- Image order
+- Photography manifest
+- Hero image
+- Header
+- Background photographs
+- Background movement
+- Language selector
+- Marathi translations
+- Hindi translations
+- English translations
+- Section layouts
+- Responsive calculations
+- Animation timing
+- Photo viewer
+- Request drafting interface
+- Compact footer
+- Mobile navigation
+- Colour values
+- Typography
+- Element positioning
+
+Reuse the approved implementation wherever possible.
+
+If the project is React and TypeScript, carefully
+convert the reference implementation into reusable
+components while preserving its visual appearance.
+
+Extract embedded photography assets into appropriate
+local project files when possible.
+
+Do not replace original photographs with generated
+images, placeholder photographs or stock photography.
+
+====================================================
+03. FINAL DESIGN OBJECTIVE
+====================================================
+
+Create a professional, sophisticated, luxurious and
+cinematic multilingual public portfolio for Rajan Naik,
+representing Nalasopara.
+
+The website should feel like a combination of
+
+- Apple-inspired interaction design
+- Premium editorial storytelling
+- Sophisticated Indian visual identity
+- Modern photographic exhibition
+- High-quality public representative portfolio
+- Native mobile application experience
+
+The appearance should be elegant, clean, bright,
+professional and visually balanced.
+
+The experience should be easy to understand for
+residents of all ages.
+
+The website should communicate information through
+a balanced combination of photography and text.
+
+Maintain approximately
+
+60% photography
+40% written information
+
+The homepage should remain portrait-focused.
+
+The main sections should remain editorial and informative.
+
+The footer should remain compact and functional.
+
+====================================================
+04. EXACT WEBSITE STRUCTURE
+====================================================
+
+The website must contain
+
+01. Sticky desktop and mobile header.
+
+02. Full-screen cinematic homepage.
+
+03. Full-screen Section 01.
+
+04. Full-screen Section 02.
+
+05. Full-screen Section 03.
+
+06. Full-screen Section 04.
+
+07. Full-screen Section 05.
+
+08. Full-screen Section 06.
+
+09. Full-screen Section 07.
+
+10. Compact orange footer.
+
+11. Manogat introductory popup.
+
+12. Interactive compact photo viewer.
+
+13. Public request draft dialog.
+
+14. Mobile fixed bottom navigation.
+
+The homepage is separate from the seven main
+content sections.
+
+The footer is separate from the seven main
+content sections.
+
+Do not add an eighth main content section.
+
+Do not add an additional oversized gallery.
+
+Do not make the footer a full-screen section.
+
+Do not create a separate landing page before
+the approved homepage.
+
+====================================================
+05. EXACT COLOUR PALETTE
+====================================================
+
+The website must follow the approved premium white
+and BJP-inspired colour theme.
+
+The overall interface should retain approximately
+70% white and light-coloured surfaces.
+
+Use the following colours as the design tokens,
+subject to the exact approved reference CSS.
+
+PURE WHITE
+#FFFFFF
+
+LUXURY PEARL WHITE
+#FAF9F6
+
+SOFT IVORY
+#FFFCF7
+
+WARM WHITE
+#F8F7F4
+
+PRIMARY DARK TEXT
+#142F26
+
+SECONDARY TEXT
+#36473F
+
+PREMIUM FOREST GREEN
+#104D3E
+
+DEEP GREEN
+#093D30
+
+SAFFRON ORANGE
+#DF621D
+
+BURNT ORANGE
+#A94D1C
+
+DEEP COPPER
+#862E0B
+
+RICH COPPER ORANGE
+#B4410A
+
+PREMIUM SUNSET ORANGE
+#D66214
+
+CHAMPAGNE GOLD
+#AD813D
+
+WARM GOLD
+#D7A659
+
+LIGHT GOLD
+#FFE7BF
+
+Use pure white and pearl white for the main
+website environment.
+
+Use dark green for important interactive actions.
+
+Use saffron for highlights and selected typography.
+
+Use gold for elegant decorative lines and details.
+
+Use copper and orange for the footer.
+
+Avoid
+
+- Blue dashboard themes
+- Neon gradients
+- Large dark containers
+- Overly saturated orange backgrounds
+- Excessive green blocks
+- Random colour combinations
+- Excessive glassmorphism
+- Heavy black shadows
+- Generic colourful UI templates
+
+====================================================
+06. TYPOGRAPHY AND PREMIUM TEXT SYSTEM
+====================================================
+
+Preserve the typography appearance visible in the
+approved reference.
+
+Use the following font families.
+
+ENGLISH DISPLAY
+
+Playfair Display
+Georgia as a fallback
+
+ENGLISH BODY
+
+Inter
+Arial as a fallback
+
+MARATHI DISPLAY
+
+Noto Serif Devanagari
+
+MARATHI BODY
+
+Noto Sans Devanagari
+
+HINDI DISPLAY
+
+Noto Serif Devanagari
+
+HINDI BODY
+
+Noto Sans Devanagari
+
+Use locally hosted WOFF2 fonts where available.
+
+Avoid font-loading layout movement.
+
+Maintain one consistent typography hierarchy throughout
+the website.
+
+HERO NAME
+
+Desktop
+72px to 120px depending on available screen height.
+
+Mobile
+42px to 64px.
+
+SECTION HEADINGS
+
+Desktop
+34px to 58px.
+
+Mobile
+24px to 37px.
+
+SUBHEADINGS
+
+Desktop
+23px to 33px.
+
+Mobile
+19px to 24px.
+
+BODY DESCRIPTIONS
+
+Desktop
+16px to 21px.
+
+Mobile
+14px to 16px depending on available screen size.
+
+Use the exact measurements from the approved HTML
+whenever possible.
+
+Use consistent font weight.
+
+Use consistent text colours.
+
+Use consistent line-height.
+
+Use consistent paragraph spacing.
+
+Use appropriate Devanagari spacing.
+
+Do not apply negative letter spacing to Marathi
+or Hindi text.
+
+Never cut or clip Devanagari vowel marks.
+
+Do not animate individual Devanagari characters.
+
+Animate complete lines or paragraphs.
+
+====================================================
+07. PREMIUM STICKY HEADER
+====================================================
+
+Recreate the existing reference header.
+
+DESKTOP
+
+Height approximately 68px.
+
+White background.
+
+Very subtle bottom separator line.
+
+Left side
+
+- Approved small saffron lotus identity
+- Rajan Naik name
+
+Centre
+
+- Home
+- Work
+- Journey
+- Photos
+- Contact
+
+Right side
+
+- Language selector
+- Compact hamburger menu
+
+Display the active navigation item using a subtle
+saffron underline.
+
+Add a thin 2px saffron scroll-progress indicator.
+
+The progress indicator must accurately represent the
+actual scrolling progress.
+
+Do not introduce oversized logos.
+
+Do not introduce an oversized navigation container.
+
+Do not create a floating capsule navigation bar.
+
+MOBILE
+
+Header height approximately 54px.
+
+Left side
+
+Small saffron lotus mark and Rajan Naik identity.
+
+Right side
+
+Language selector and hamburger menu.
+
+Keep the header compact, elegant and functional.
+
+All navigation links must scroll to the correct
+destination.
+
+====================================================
+08. FULL-SCREEN HOMEPAGE
+====================================================
+
+Reproduce the homepage exactly as shown on Page 01
+of the approved PDF.
+
+The main homepage should contain the following
+elements in this exact order.
+
+1. Small constituency designation.
+2. Large name.
+3. Transparent central Namaste portrait.
+4. Fixed Marathi slogan.
+5. Read My Message button.
+6. Small downward navigation indicator.
+7. Small background motion pause control.
+
+Use the following exact foreground image.
+
+Smiling Namaste Portrait on Transparent Background.png
+
+If the image is embedded inside the approved HTML,
+extract and reuse that exact embedded image.
+
+Do not replace this portrait.
+
+Do not generate a different face.
+
+Do not modify the facial expression.
+
+Do not change the clothes.
+
+Do not change body posture.
+
+Do not remove the folded hands.
+
+The main portrait must remain perfectly centred.
+
+Use optical centre alignment according to the actual
+visible subject.
+
+The portrait must remain at 100% opacity.
+
+Use a subtle transparent fade at the lower edge of
+the portrait exactly like the reference.
+
+Behind the portrait, preserve the elegant warm
+architectural arch.
+
+Use soft gold lines, ivory tones and a very subtle
+green tint.
+
+The arch must remain behind the figure.
+
+Do not cover the face or folded hands.
+
+HOMEPAGE DESIGNATION
+
+MARATHI
+
+आमदार · नालासोपारा
+
+HINDI
+
+विधायक · नालासोपारा
+
+ENGLISH
+
+MLA · NALASOPARA
+
+HOMEPAGE NAME
+
+MARATHI
+
+राजन नाईक
+
+HINDI
+
+राजन नाईक
+
+ENGLISH
+
+Rajan Naik
+
+In English, preserve the elegant dark green Rajan
+and italic burnt-orange Naik treatment.
+
+In Marathi and Hindi, maintain high-quality
+Devanagari typography.
+
+====================================================
+09. MANDATORY FIXED MARATHI SLOGAN
+====================================================
+
+Use this exact slogan.
+
+जनतेचा नायक, राजन नाईक.
+
+This slogan is permanently fixed in Marathi.
+
+It must remain exactly the same when the visitor
+selects Marathi, Hindi or English.
+
+DO NOT TRANSLATE THIS SLOGAN.
+
+DO NOT CHANGE ITS SPELLING.
+
+DO NOT CHANGE ITS PUNCTUATION.
+
+DO NOT GENERATE ALTERNATIVE SLOGANS.
+
+DO NOT USE ROTATING SLOGANS.
+
+Typography treatment
+
+जनतेचा नायक,
+
+Use deep green or dark ink.
+
+राजन नाईक.
+
+Use premium burnt saffron.
+
+Use Noto Serif Devanagari.
+
+Use a medium-bold or semibold weight.
+
+Keep it elegant and readable.
+
+Implement the slogan outside the normal translation
+dictionary.
+
+Use a fixed component such as
+
+<div
+  className="hero-slogan notranslate"
+  lang="mr"
+  translate="no"
+>
+  जनतेचा नायक, <span>राजन नाईक.</span>
+</div>
+
+Preserve this slogan in every language.
+
+Do not introduce any additional promotional sentence
+below the slogan.
+
+====================================================
+10. HOMEPAGE BUTTONS
+====================================================
+
+The homepage must contain only one main action button.
+
+MARATHI
+
+मनोगत वाचा
+
+HINDI
+
+संदेश पढ़ें
+
+ENGLISH
+
+Read My Message
+
+Use a premium deep green rounded button.
+
+Include a subtle diagonal arrow.
+
+Use white typography.
+
+Use a soft realistic shadow.
+
+Use a minimal hover transition.
+
+Do not display the following buttons on the homepage.
+
+Track Local Work
+
+Contact the Office
+
+Do not introduce replacement CTA buttons.
+
+Keep the homepage clean and visually focused.
+
+Retain the small downward arrow on the bottom left.
+
+Retain the background pause and play control on the
+bottom right.
+
+====================================================
+11. CONTINUOUS MOVING PHOTOGRAPHY BACKGROUND
+====================================================
+
+The entire website must contain a continuously
+moving photographic background.
+
+Use all 56 actual photographs.
+
+The background must extend across
+
+- Homepage
+- All seven content sections
+- Compact footer
+
+Create one persistent background component.
+
+Do not recreate or reset the background when
+changing sections.
+
+Do not stop the background when scrolling.
+
+Do not restart it when changing the language.
+
+Use four horizontal photograph rows.
+
+Each row contains 14 original photographs.
+
+BACKGROUND ROW 01
+
+01, 05, 09, 13, 17, 21, 25,
+29, 33, 37, 41, 45, 49, 53
+
+BACKGROUND ROW 02
+
+02, 06, 10, 14, 18, 22, 26,
+30, 34, 38, 42, 46, 50, 54
+
+BACKGROUND ROW 03
+
+03, 07, 11, 15, 19, 23, 27,
+31, 35, 39, 43, 47, 51, 55
+
+BACKGROUND ROW 04
+
+04, 08, 12, 16, 20, 24, 28,
+32, 36, 40, 44, 48, 52, 56
+
+MOTION DIRECTION
+
+Row 01
+Right to left.
+
+Row 02
+Left to right.
+
+Row 03
+Right to left.
+
+Row 04
+Left to right.
+
+Preserve the smooth movement speed visible in the
+reference HTML.
+
+Approximate desktop loop durations
+
+Row 01 — 184 seconds.
+Row 02 — 211 seconds.
+Row 03 — 184 seconds.
+Row 04 — 211 seconds.
+
+Approximate mobile loop durations
+
+Row 01 — 235 seconds.
+Row 02 — 255 seconds.
+Row 03 — 235 seconds.
+Row 04 — 255 seconds.
+
+Use seamless infinite loops.
+
+Use linear movement.
+
+No bouncing.
+
+No sudden jumps.
+
+No temporary empty areas.
+
+No visible restart of the animation.
+
+PHOTOGRAPHY OPACITY
+
+Desktop background layer
+74% opacity.
+
+Mobile background layer
+68% opacity.
+
+These values apply to the photography layer before
+the additional readability gradients.
+
+Maintain an elegant white radial gradient behind
+the foreground portrait.
+
+The background photographs should remain more
+visible near the outer edges.
+
+Keep the central hero name, face and slogan clear.
+
+For content sections, apply additional translucent
+white reading surfaces exactly like the reference.
+
+Ensure text remains readable.
+
+Do not reduce the background photographs to extremely
+faint or invisible images.
+
+Use a subtle rotation of approximately -1.2 degrees
+for the overall moving photography wall.
+
+Use small gaps of approximately 6px between photos.
+
+Use appropriately optimized versions of the original
+photographs for the decorative background.
+
+====================================================
+12. FULL-SCREEN SECTION BEHAVIOUR
+====================================================
+
+This is one of the most important requirements.
+
+Every main content section must occupy exactly one
+available screen wherever the content can fit
+comfortably.
+
+The homepage must occupy one available screen.
+
+Section 01 must occupy one available screen.
+
+Section 02 must occupy one available screen.
+
+Section 03 must occupy one available screen.
+
+Section 04 must occupy one available screen.
+
+Section 05 must occupy one available screen.
+
+Section 06 must occupy one available screen.
+
+Section 07 must occupy one available screen.
+
+The footer must remain compact.
+
+Use dynamic viewport units.
+
+DESKTOP
+
+Available section height
+
+100dvh minus actual header height.
+
+MOBILE
+
+Available section height
+
+100dvh minus actual header height minus bottom
+navigation height and applicable safe areas.
+
+Use measurements equivalent to
+
+--header-height: 68px;
+--bottom-navigation-height: 0px;
+
+--section-height: calc(
+  100dvh
+  - var(--header-height)
+  - var(--bottom-navigation-height)
+);
+
+On mobile
+
+--header-height: 54px;
+
+--bottom-navigation-height:
+calc(62px + env(safe-area-inset-bottom));
+
+Create a main scrolling container using
+
+overflow-y: auto;
+scroll-snap-type: y mandatory;
+scroll-behavior: smooth;
+
+For each main screen use
+
+scroll-snap-align: start;
+scroll-snap-stop: always;
+
+For the footer use
+
+scroll-snap-align: end;
+height: auto;
+min-height: 0;
+
+The visitor should be able to move naturally from
+one complete section to the next.
+
+A section must not appear unnecessarily short.
+
+A section must not require excessive scrolling to
+see its normal content.
+
+Do not allow unnecessary portions of the next
+section to appear.
+
+Do not introduce artificial empty spacer screens.
+
+RESPONSIVE FITTING LOGIC
+
+Measure the actual available content height.
+
+If a section does not fit
+
+1. Reduce unnecessary spacing.
+2. Reduce decorative elements.
+3. Reduce image dimensions proportionally.
+4. Use compact typography tokens.
+5. Use the approved shorter descriptions on
+   exceptionally small screens.
+
+Do not remove any of the eight photographs.
+
+Do not stretch photographs.
+
+Do not crop important image content.
+
+Do not hide content with overflow hidden as a
+substitute for responsive layout.
+
+For accessibility zoom and exceptionally small
+viewports, allow natural overflow rather than
+making essential content unreadable.
+
+====================================================
+13. APPROVED EDITORIAL SECTION LAYOUT
+====================================================
+
+Follow the exact structure visible on Pages 02–08
+of the reference PDF.
+
+Every section contains
+
+01. Elegant two-digit section number.
+
+02. Large luxury serif section title.
+
+03. Thin decorative champagne-gold line.
+
+04. First editorial text block.
+
+05. First group of four photographs.
+
+06. Thin elegant divider.
+
+07. Second group of four photographs.
+
+08. Second editorial text block.
+
+09. Relevant compact information links when
+    already present in the reference.
+
+DESKTOP ARRANGEMENT
+
+First horizontal row
+
+Left 40%
+Subheading and informative description.
+
+Right 60%
+Four photography cards.
+
+Second horizontal row
+
+Left 60%
+Four photography cards.
+
+Right 40%
+Second subheading and informative description.
+
+This creates an alternating editorial rhythm.
+
+TEXT — IMAGES
+
+IMAGES — TEXT
+
+Preserve the visual balance throughout all seven
+sections.
+
+MOBILE ARRANGEMENT
+
+Section number and heading.
+
+First subheading.
+
+First short description.
+
+Four compact photography cards in a balanced row.
+
+Thin divider.
+
+Second subheading.
+
+Second short description.
+
+Four compact photography cards in a balanced row.
+
+Use responsive sizing based on the original image
+aspect ratios.
+
+All eight photographs must remain visible without
+requiring a carousel or gallery navigation.
+
+Clicking photographs is optional and allows
+enlargement.
+
+====================================================
+14. EXACT 56 PHOTOGRAPH PLACEMENT
+====================================================
+
+Use this exact placement.
+
+Preserve the photograph filenames and sequence.
+
+If the reference HTML contains embedded photographs,
+extract them according to their existing IDs.
+
+Do not change the following arrangement.
+
+----------------------------------------------------
+SECTION 01
+IN THE NEIGHBOURHOODS
+----------------------------------------------------
+
+ID
+neighbourhoods
+
+MARATHI TITLE
+
+नागरिकांच्या भेटीगाठी
+
+HINDI TITLE
+
+मोहल्लों में मुलाकातें
+
+ENGLISH TITLE
+
+In the Neighbourhoods
+
+FIRST SUBHEADING
+
+At the doorstep
+
+FIRST DESCRIPTION
+
+A greeting in a narrow lane, a conversation outside
+a building, a walk in the rain. These visits give
+residents a chance to describe everyday problems
+where they happen.
+
+FIRST PHOTO ROW
+
+15-biography.png
+42-street-greetings.webp
+53-residential-visit.webp
+55-rainy-day-visit.webp
+
+SECOND SUBHEADING
+
+After the rain
+
+SECOND DESCRIPTION
+
+Water across a street can change the route to work
+or school. The street photographs show what pedestrians
+have to navigate when the usual way through is flooded.
+
+SECOND PHOTO ROW
+
+16-waterlogged-street.png
+24-gathering-near-fire-engines.webp
+49-outdoor-welcome.webp
+14-welcome-portrait.png
+
+Use the exact Marathi and Hindi versions already
+present in the reference HTML.
+
+----------------------------------------------------
+SECTION 02
+ROADS, TRANSPORT AND LOCAL PLANS
+----------------------------------------------------
+
+ID
+planning
+
+MARATHI TITLE
+
+रस्ते, वाहतूक आणि स्थानिक नियोजन
+
+HINDI TITLE
+
+सड़कें, परिवहन और स्थानीय योजनाएँ
+
+ENGLISH TITLE
+
+Roads, Transport and Local Plans
+
+FIRST SUBHEADING
+
+From plans to the roadside
+
+FIRST DESCRIPTION
+
+A drawing shows where a road goes. A site visit
+shows how people use it. These photographs bring
+together a review of plans, a roadside inspection
+and a bus ceremony.
+
+FIRST PHOTO ROW
+
+09-construction-site-visit.webp
+13-reviewing-plans.png
+17-roadside-field-visit.png
+18-bus-ceremony.png
+
+SECOND SUBHEADING
+
+Local events and industry
+
+SECOND DESCRIPTION
+
+The second group follows Rajan Naik to a ribbon
+cutting, an industry gathering and a calendar
+presentation. The project topics below are listed
+separately from these events.
+
+SECOND PHOTO ROW
+
+05-ribbon-cutting.jpg
+12-industry-event.jpg
+19-leadership-visit.webp
+20-calendar-presentation.webp
+
+Preserve the compact local project information strip.
+
+Retain approved existing project information and
+its supporting sources.
+
+Do not invent completion status or financial figures.
+
+----------------------------------------------------
+SECTION 03
+MEETINGS WITH OFFICIALS
+----------------------------------------------------
+
+ID
+meetings
+
+MARATHI TITLE
+
+अधिकाऱ्यांशी संवाद
+
+HINDI TITLE
+
+अधिकारियों से संवाद
+
+ENGLISH TITLE
+
+Meetings with Officials
+
+FIRST SUBHEADING
+
+Across the table
+
+FIRST DESCRIPTION
+
+A roundtable brings several voices into the same room.
+The photographs move from a group discussion to a
+visit at a police office and a conversation during
+a public event.
+
+FIRST PHOTO ROW
+
+10-roundtable-discussion.png
+45-police-office-visit.webp
+29-conversation-at-a-police-event.webp
+50-document-presentation.webp
+
+SECOND SUBHEADING
+
+Putting a request in writing
+
+SECOND DESCRIPTION
+
+Two photographs capture the same document handover
+from different angles. A written submission gives
+the people raising an issue a record they can refer
+to when following up.
+
+SECOND PHOTO ROW
+
+54-second-view-of-the-presentation.webp
+07-office-welcome.webp
+38-shawl-and-bouquet.webp
+06-contact-page.webp
+
+Do not invent the contents of the submitted document.
+
+----------------------------------------------------
+SECTION 04
+A JOURNEY IN PUBLIC LIFE
+----------------------------------------------------
+
+ID
+journey
+
+MARATHI TITLE
+
+सार्वजनिक जीवनातील वाटचाल
+
+HINDI TITLE
+
+सार्वजनिक जीवन का सफ़र
+
+ENGLISH TITLE
+
+A Journey in Public Life
+
+FIRST SUBHEADING
+
+A view from the stage
+
+FIRST DESCRIPTION
+
+From behind the microphone, the audience fills
+the frame. The next photographs turn the camera
+around to show Rajan Naik speaking at the podium
+and in smaller meetings.
+
+FIRST PHOTO ROW
+
+28-view-from-the-stage.webp
+11-podium-and-audience.png
+01-meeting-address.webp
+08-party-meeting.webp
+
+SECOND SUBHEADING
+
+Workshops and the press
+
+SECOND DESCRIPTION
+
+A workshop and a press gathering bring the
+conversation to different audiences. The sequence
+closes with a folded-hands greeting from the stage.
+
+SECOND PHOTO ROW
+
+36-workshop-address.webp
+44-press-gathering.webp
+43-speaker-close-up.webp
+48-closing-portrait.webp
+
+Preserve the existing compact public-life information
+strip.
+
+Preserve verified historical information from the
+existing project.
+
+----------------------------------------------------
+SECTION 05
+HEALTH, SPORT AND CIVIC LIFE
+----------------------------------------------------
+
+ID
+health-sport
+
+MARATHI TITLE
+
+आरोग्य, क्रीडा आणि नागरिकांचा सहभाग
+
+HINDI TITLE
+
+स्वास्थ्य, खेल और नागरिक भागीदारी
+
+ENGLISH TITLE
+
+Health, Sport and Civic Life
+
+FIRST SUBHEADING
+
+Donors and runners
+
+FIRST DESCRIPTION
+
+Blood donors hold their certificates, a lamp is lit
+beside a display on mental wellbeing, and runners
+gather for a team photo. Each scene offers a
+different way to take part.
+
+FIRST PHOTO ROW
+
+34-blood-donation-certificates.webp
+40-lamp-lighting-and-wellbeing-display.webp
+47-namo-yuva-run-participants.webp
+51-umralla-unity-run-address.webp
+
+SECOND SUBHEADING
+
+Walking together
+
+SECOND DESCRIPTION
+
+Along the procession route, residents carry the
+tricolour alongside uniformed participants. The
+wider views show the scale of the gathering, while
+the portraits pick out individual walkers.
+
+SECOND PHOTO ROW
+
+22-march-participants.jpg
+35-procession-with-tricolours.webp
+26-street-procession.jpg
+37-march-with-uniformed-participants.webp
+
+----------------------------------------------------
+SECTION 06
+COMMUNITY BONDS
+----------------------------------------------------
+
+ID
+community
+
+MARATHI TITLE
+
+आपुलकीची नाती
+
+HINDI TITLE
+
+अपनापन और रिश्ते
+
+ENGLISH TITLE
+
+Community Bonds
+
+FIRST SUBHEADING
+
+A wrist full of rakhis
+
+FIRST DESCRIPTION
+
+One photograph catches the moment a rakhi is tied.
+In another, a whole row of colourful threads circles
+Rajan Naik’s wrist, each one a reminder of a
+separate greeting.
+
+FIRST PHOTO ROW
+
+23-tying-a-rakhi.webp
+32-tilak-ceremony.webp
+21-seated-portrait-with-rakhis.webp
+25-namaste-with-rakhis.webp
+
+SECOND SUBHEADING
+
+A welcome close to home
+
+SECOND DESCRIPTION
+
+Two women exchange a tilak at a doorway. Later,
+an evening crowd gathers in the street. These small
+gestures of welcome connect the quieter portraits
+with the larger gatherings.
+
+SECOND PHOTO ROW
+
+39-neighbourhood-ceremony.webp
+41-evening-welcome.webp
+46-group-portrait-with-a-child.webp
+27-group-gathering.webp
+
+----------------------------------------------------
+SECTION 07
+FAITH AND FESTIVALS
+----------------------------------------------------
+
+ID
+festivals
+
+MARATHI TITLE
+
+श्रद्धा आणि उत्सव
+
+HINDI TITLE
+
+आस्था और उत्सव
+
+ENGLISH TITLE
+
+Faith and Festivals
+
+FIRST SUBHEADING
+
+Visits and offerings
+
+FIRST DESCRIPTION
+
+The first photographs follow greetings at a temple
+and a gathering. The view then comes closer to a
+household Ganpati shrine, with flowers and offerings
+arranged before the idol.
+
+FIRST PHOTO ROW
+
+03-temple-greeting.webp
+02-ceremonial-presentation.webp
+04-seated-at-a-gathering.webp
+30-offerings.webp
+
+SECOND SUBHEADING
+
+From home to the pandal
+
+SECOND DESCRIPTION
+
+The scene widens from folded hands in prayer to a
+floral shrine and a Durga Puja pandal. Look closely
+at the garlands, lighting and handmade details in
+each setting.
+
+SECOND PHOTO ROW
+
+31-prayer.webp
+33-ganpati-display.webp
+52-floral-shrine.webp
+56-durga-pandal.webp
+
+====================================================
+15. PHOTOGRAPHY MANIFEST
+====================================================
+
+Use the following mapping as the single source
+of truth.
+
+const sectionPhotoIds = {
+  neighbourhoods: [15, 42, 53, 55, 16, 24, 49, 14],
+
+  planning: [9, 13, 17, 18, 5, 12, 19, 20],
+
+  meetings: [10, 45, 29, 50, 54, 7, 38, 6],
+
+  journey: [28, 11, 1, 8, 36, 44, 43, 48],
+
+  healthSport: [34, 40, 47, 51, 22, 35, 26, 37],
+
+  community: [23, 32, 21, 25, 39, 41, 46, 27],
+
+  festivals: [3, 2, 4, 30, 31, 33, 52, 56]
+};
+
+Total sections = 7.
+
+Total photographs per section = 8.
+
+Total foreground photographs = 56.
+
+All 56 IDs must be unique in the foreground.
+
+The background independently reuses these photographs.
+
+The transparent Namaste portrait is an additional
+independent asset.
+
+====================================================
+16. PREMIUM PHOTO CARD DESIGN
+====================================================
+
+Preserve the compact photograph dimensions shown in
+the reference.
+
+Each photo should feel like a professionally printed
+photograph displayed in a luxury editorial publication.
+
+Use
+
+- Natural photograph aspect ratio
+- White border approximately 2px to 3px
+- Border radius approximately 8px to 12px
+- Soft realistic shadow
+- Delicate interior highlight
+- Subtle depth
+- Carefully controlled gaps
+
+Do not turn the images into oversized cards.
+
+Do not force images into square ratios.
+
+Do not stretch the photographs.
+
+Do not artificially modify faces.
+
+Do not crop out important subjects.
+
+Calculate the dimensions using the original photograph
+aspect ratios.
+
+For a justified image row use
+
+rowHeight =
+(containerWidth - totalGaps) /
+sumOfImageAspectRatios
+
+Allocate image widths proportionally.
+
+Preserve all four images in each normal editorial row.
+
+Adapt to the available dimensions.
+
+All images should remain visible before being clicked.
+
+====================================================
+17. CINEMATIC SCROLL AND ENTRANCE ANIMATIONS
+====================================================
+
+Implement a polished animation system using compatible
+existing technologies.
+
+Recommended
+
+GSAP
+ScrollTrigger
+IntersectionObserver
+CSS transforms
+React animation hooks
+Three.js for decorative graphics
+
+Use one coordinated motion system.
+
+Preserve native scrolling and the full-screen
+snap experience.
+
+Use premium easing equivalent to
+
+cubic-bezier(0.22, 1, 0.36, 1)
+
+HOMEPAGE ENTRANCE
+
+After the Manogat popup closes
+
+0ms
+Background photography becomes visible.
+
+100ms
+Designation fades into position.
+
+200ms
+Name reveals with a subtle upward movement.
+
+350ms
+Portrait fades and scales from 0.975 to 1.
+
+550ms
+Marathi slogan appears smoothly.
+
+700ms
+Read My Message button appears.
+
+850ms
+Scroll and pause controls appear.
+
+Do not distort the portrait.
+
+Do not animate the person's facial features.
+
+SECTION ENTRANCE
+
+When the visitor enters a section
+
+1. Section number gradually appears.
+
+2. Gold separator line draws across the available
+   horizontal space.
+
+3. Heading rises approximately 14px into position.
+
+4. First text block fades into view.
+
+5. First photograph row appears in sequence.
+
+6. Second photograph row appears from the opposite
+   direction.
+
+7. Second text block settles into position.
+
+Maintain smooth transitions between all sections.
+
+Use a controlled stagger.
+
+Do not make visitors wait excessively for information.
+
+All information must remain accessible even if
+animations fail.
+
+PHOTOGRAPH CARD ENTRANCE
+
+Starting state
+
+opacity: 0;
+translateY: 20px;
+translateX: 24px;
+rotateY: -10deg;
+scale: 0.94;
+
+Final state
+
+opacity: 1;
+translateY: 0;
+translateX: 0;
+rotateY: 0deg;
+scale: 1;
+
+Duration approximately 650ms to 750ms.
+
+Stagger approximately 45ms to 65ms.
+
+Use perspective around 900px.
+
+Reverse the horizontal starting direction for
+alternating rows.
+
+Use the scroll container as the correct observation
+root.
+
+Avoid triggering every section animation immediately
+when the homepage loads.
+
+Prevent blank photography areas during rapid scrolling.
+
+====================================================
+18. THREE-DIMENSIONAL MOUSE HOVER EFFECTS
+====================================================
+
+Every interactive foreground photograph should have
+a refined mouse-responsive hover effect.
+
+Use the pointer position relative to the image.
+
+Calculate horizontal and vertical pointer displacement.
+
+Apply subtle three-dimensional tilt.
+
+Maximum RotateX
+Approximately 5 degrees.
+
+Maximum RotateY
+Approximately 5 degrees.
+
+TranslateY
+-9px.
+
+Scale
+1.045 to 1.05.
+
+Perspective
+900px.
+
+Increase shadow depth slightly.
+
+Transition the white border towards soft gold.
+
+Apply a very subtle contrast increase.
+
+The card should return smoothly to its initial
+position when the pointer leaves.
+
+Transition duration approximately 350ms to 450ms.
+
+Avoid excessive rotation.
+
+Avoid clipping neighbouring images.
+
+Use an appropriate stacking order for hovered cards.
+
+Do not change the image dimensions during hover.
+
+The homepage portrait may have subtle hover movement
+consistent with the existing reference.
+
+The decorative background photographs may receive
+subtle interactive highlights where visible.
+
+On touch devices, use a brief press animation and
+open the image viewer.
+
+Disable pointer tilt on devices without hover support.
+
+====================================================
+19. THREE.JS AND LUXURY MOTION GRAPHICS
+====================================================
+
+Preserve the same subtle background graphics visible
+in the reference.
+
+Use Three.js only where it improves the existing
+approved motion experience.
+
+Create a single optimized transparent decorative
+canvas.
+
+Use the existing SVG artwork as the visual reference
+and fallback.
+
+The graphics should include
+
+- Fine architectural contour lines
+- Champagne-gold curved lines
+- Subtle dimensional saffron ribbons
+- Soft green flowing lines
+- Controlled scroll-responsive depth
+
+HOMEPAGE
+
+Preserve the thin flowing saffron and green waves
+behind the central Namaste portrait.
+
+Keep them subtle.
+
+The portrait should remain the strongest element.
+
+CONTENT SECTIONS
+
+Use delicate dimensional line motifs around the
+outer corners.
+
+Change their positioning and orientation gradually
+as the user scrolls.
+
+Connect the motion to the actual scroll progress.
+
+Do not cover text.
+
+Do not cover important subjects in the photographs.
+
+Do not introduce unrelated 3D objects.
+
+Do not add rotating 3D party logos.
+
+Do not add large particles, neon effects or artificial
+fireworks.
+
+Do not let Three.js change the approved layout.
+
+Keep a lightweight SVG and CSS fallback for browsers
+without WebGL.
+
+Use adaptive performance controls.
+
+====================================================
+20. COMPACT PHOTO VIEWER
+====================================================
+
+Recreate Page 10 of the approved PDF.
+
+Every foreground photograph must be clickable.
+
+Clicking or tapping a photograph should open a
+compact centred photo viewer.
+
+THE PHOTO VIEWER MUST NOT OCCUPY THE ENTIRE SCREEN.
+
+Do not create a full-screen image viewer.
+
+Do not create a full-height black gallery interface.
+
+Use a centred floating modal.
+
+DESKTOP
+
+Maximum outer height
+
+72dvh.
+
+Preferred image maximum height
+
+54dvh.
+
+Maximum image width
+
+72vw or 870px, whichever is smaller.
+
+MOBILE
+
+Maximum outer height
+
+65dvh.
+
+Maximum image height
+
+46dvh.
+
+Maximum image width
+
+82vw.
+
+Let the viewer width follow the actual photograph
+dimensions wherever practical.
+
+Use object-fit contain.
+
+Preserve the complete photograph.
+
+Use the following appearance.
+
+Dark forest-green background.
+
+Rounded corners of approximately 20px.
+
+Thin translucent white border.
+
+Premium soft shadow.
+
+Small photograph title or section title at the top.
+
+Close button in the upper right.
+
+Photograph in the middle.
+
+Previous and next controls at the bottom.
+
+Photograph position counter.
+
+Example
+
+01 / 56
+
+BACKGROUND
+
+The website should remain visible behind the viewer.
+
+Use a dark translucent backdrop.
+
+Use approximately 10px background blur.
+
+VIEWER OPENING
+
+Fade the backdrop in.
+
+Scale the photograph from 0.975 to 1.
+
+Duration approximately 300ms.
+
+VIEWER NAVIGATION
+
+Support
+
+- Previous button
+- Next button
+- Left keyboard arrow
+- Right keyboard arrow
+- Escape
+- Mobile horizontal swipe
+- Click outside to close
+- Close button
+- Focus restoration
+
+Preserve the complete ordered 56-photo sequence.
+
+Opening a photograph must show the exact photograph
+selected.
+
+Do not restart from photograph number one unless the
+visitor uses the general gallery button.
+
+Keep the website at the same scroll position when
+the viewer closes.
+
+====================================================
+21. COMPACT LUXURY ORANGE FOOTER
+====================================================
+
+Recreate Page 09 of the reference PDF.
+
+THIS FOOTER MUST REMAIN COMPACT.
+
+The footer must not occupy a full screen.
+
+The footer must not have 100vh.
+
+The footer must not have a large empty background.
+
+The last content section should naturally transition
+into the footer.
+
+The footer should occupy approximately
+
+Desktop
+150px to 165px.
+
+Mobile
+150px to 185px depending on language and device.
+
+Allow natural expansion if accessibility settings
+require additional space.
+
+Use
+
+height: auto;
+min-height: 0;
+
+DESIGN
+
+Create a premium burnt-orange and copper background
+with a subtle warm gradient.
+
+Suggested background
+
+radial-gradient(
+  ellipse at 95% 0%,
+  rgba(255,163,71,0.85),
+  transparent 60%
+),
+
+linear-gradient(
+  122deg,
+  #862E0B,
+  #B4410A 58%,
+  #D66214
+)
+
+Use delicate curved gold contour detailing.
+
+Use ivory text.
+
+Use restrained, high-quality shadows.
+
+DESKTOP FOOTER FIRST ROW
+
+Left side
+
+Rajan Naik identity.
+
+MLA · Nalasopara designation.
+
+Right side
+
+Draft a Request button.
+
+Photo Gallery · 56 button.
+
+DESKTOP FOOTER SECOND ROW
+
+Read My Message.
+
+All Sections.
+
+Back to Top.
+
+Separate both rows with a translucent golden line.
+
+MOBILE FOOTER
+
+First line
+
+Name and designation.
+
+Second line
+
+Draft a Request and Photo Gallery buttons.
+
+Third line
+
+Read My Message.
+All Sections.
+Back to Top.
+
+Maintain comfortable touch areas.
+
+Ensure the fixed mobile bottom navigation does not
+cover any footer element.
+
+The All Sections button must open a compact menu
+containing all seven section links.
+
+Do not permanently display an oversized section
+directory inside the footer.
+
+====================================================
+22. PUBLIC REQUEST DRAFTING FEATURE
+====================================================
+
+Recreate Page 11 of the reference PDF.
+
+When the visitor selects Draft a Request, open a
+compact professional dialog.
+
+Use a soft ivory background.
+
+Use a dark green heading.
+
+Use comfortable rounded input fields.
+
+Include the following fields.
+
+1. Location or nearest landmark.
+
+2. When the issue began.
+
+3. Description of the issue and assistance required.
+
+4. Previous complaint reference number, if available.
+
+Include a functional download button.
+
+English
+
+Save as a text file.
+
+Marathi
+
+मसुदा जतन करा.
+
+Hindi
+
+मसौदा सहेजें.
+
+Generate the request document locally using UTF-8
+encoding.
+
+Preserve Marathi, Hindi and English characters.
+
+The visitor should be able to download the draft
+on their device.
+
+Clearly display a translated notice explaining that
+the draft is saved locally and does not submit a
+complaint to the office.
+
+Do not falsely show a complaint submission confirmation.
+
+Do not send personal information to external services
+without a configured and authorized integration.
+
+Preserve the visitor's draft while the current
+website session remains open.
+
+====================================================
+23. MANOGAT PDF INTRODUCTORY POPUP
+====================================================
+
+Preserve the existing Marathi Manogat introductory
+message.
+
+Use the approved asset
+
+Rajan_Naik_Manogat.pdf
+
+Alternatively use the exact embedded Manogat
+artwork from the supplied HTML.
+
+Do not rewrite or modify its original contents.
+
+The popup should automatically appear on the first
+homepage visit during the session.
+
+The website should be visible behind a soft blurred
+background.
+
+Use a premium centred white dialog.
+
+Desktop maximum width approximately 620px.
+
+Maximum height approximately 88dvh.
+
+Mobile width approximately 94vw.
+
+Preserve original document proportions.
+
+Add a clearly visible close button.
+
+Allow Escape key closing.
+
+Allow appropriate backdrop closing.
+
+When closed
+
+Restore normal scrolling.
+
+Restore keyboard focus.
+
+Begin or resume the homepage animation.
+
+Use sessionStorage to prevent repeated automatic
+opening during the same session.
+
+Do not automatically reopen when changing languages.
+
+Allow reopening through the Read My Message button.
+
+Do not confuse the Manogat dialog with the compact
+photograph viewer.
+
+Both have different purposes and dimensions.
+
+====================================================
+24. MARATHI DEFAULT AND THREE-LANGUAGE SUPPORT
+====================================================
+
+The website must fully support
+
+मराठी
+हिन्दी
+English
+
+Marathi must be the initial default language for
+new visitors.
+
+Preserve the selected language using localStorage.
+
+Allow explicit language selection through URL
+parameters.
+
+Examples
+
+?lang=mr
+
+?lang=hi
+
+?lang=en
+
+Priority order
+
+1. Valid explicit URL language.
+2. Previously saved language.
+3. Marathi as default.
+
+Do not automatically switch to English based on
+browser language.
+
+Use the complete approved translations embedded
+inside the reference HTML.
+
+Translate all of the following.
+
+- Homepage name and designation
+- Navigation
+- Section headings
+- Section subheadings
+- Section descriptions
+- Footer
+- Buttons
+- Photo viewer
+- Request dialog
+- Form labels
+- Accessibility labels
+- Menu
+- Error messages
+- Image descriptions
+
+EXCEPTION
+
+The following slogan must always remain in Marathi.
+
+जनतेचा नायक, राजन नाईक.
+
+Preserve the current section when changing languages.
+
+Do not refresh the complete website.
+
+Do not reset the background photography animation.
+
+Do not unexpectedly reopen the Manogat popup.
+
+====================================================
+25. GOOGLE TRANSLATE SUGGESTION PREVENTION
+====================================================
+
+The website already contains its own language system.
+
+Implement appropriate browser and search-engine
+translation opt-out signals.
+
+Place the following in the initial HTML document.
+
+<html
+  lang="mr"
+  translate="no"
+  class="notranslate"
+>
+
+Inside the document head include
+
+<meta charset="UTF-8">
+
+<meta
+  name="google"
+  content="notranslate"
+/>
+
+<meta
+  name="robots"
+  content="notranslate"
+/>
+
+Ensure these tags are included in the original
+production HTML.
+
+Do not wait for React hydration to add them.
+
+Maintain the no-translation attributes when the
+language changes.
+
+Update document.documentElement.lang appropriately
+between mr, hi and en.
+
+Preserve translate="no" on the page root.
+
+Keep translate="no" and lang="mr" permanently on
+the Marathi slogan.
+
+Do not install Google Translate widgets.
+
+Do not use automatic third-party translators.
+
+The website's own language selector must work
+independently.
+
+These signals should discourage automatic translation
+suggestions where supported.
+
+Do not claim guaranteed control over every browser,
+extension or user preference.
+
+====================================================
+26. PREMIUM MOBILE APPLICATION INTERFACE
+====================================================
+
+Precisely reproduce the mobile layouts visible in
+the approved PDF.
+
+The mobile website should feel like a native mobile
+application.
+
+Keep the mobile interface compact and polished.
+
+MOBILE TOP HEADER
+
+Height approximately 54px.
+
+Small approved saffron lotus mark.
+
+Name.
+
+Language selector.
+
+Hamburger menu.
+
+MOBILE BOTTOM NAVIGATION
+
+Create a persistent premium bottom navigation.
+
+Use five functional destinations.
+
+01. Home
+02. Work
+03. Journey
+04. Photos
+05. Contact
+
+MARATHI
+
+मुख्यपृष्ठ
+कामे
+वाटचाल
+छायाचित्रे
+संपर्क
+
+HINDI
+
+होम
+कार्य
+सफ़र
+तस्वीरें
+संपर्क
+
+Use the premium custom SVG line icons already
+present in the reference HTML.
+
+ICON 01
+
+Elegant architectural home outline.
+
+ICON 02
+
+Professional public-building or development icon.
+
+ICON 03
+
+Connected journey and milestones icon.
+
+ICON 04
+
+Layered photography frames icon.
+
+ICON 05
+
+Refined telephone handset icon.
+
+Do not use emojis.
+
+Do not use unrelated icons.
+
+Do not use heavy filled icons.
+
+Use consistent icon stroke widths.
+
+Icon size approximately 25px to 27px.
+
+Navigation height approximately 62px plus safe area.
+
+Use a soft warm white background.
+
+Active icon
+
+Deep green.
+
+Active icon detail
+
+Light champagne-gold fill.
+
+Active indicator
+
+Small saffron line above the selected icon.
+
+Inactive icon
+
+Muted green-grey.
+
+Include a subtle top border and soft shadow.
+
+Use smooth active-state transitions.
+
+Every item should have a comfortable touch target.
+
+Ensure the navigation integrates correctly with
+Android and iPhone safe areas.
+
+====================================================
+27. RESPONSIVE AND DEVICE-SPECIFIC OPTIMIZATION
+====================================================
+
+Test the website at the following dimensions.
+
+320 × 568
+
+360 × 740
+
+375 × 812
+
+390 × 844
+
+430 × 932
+
+768 × 1024
+
+844 × 390
+
+1024 × 768
+
+1280 × 720
+
+1366 × 768
+
+1440 × 900
+
+1920 × 1080
+
+2560 × 1440
+
+Test all three languages at representative sizes.
+
+Ensure
+
+- No horizontal page overflow.
+- No clipped headings.
+- No cut-off Marathi vowel marks.
+- No overlapping photographs.
+- No overlapping buttons.
+- No footer covering the navigation.
+- No oversized photo viewer.
+- No oversized footer.
+- No mandatory gallery interactions to see images.
+- No excessive unused spaces.
+- No accidental browser zoom from small input text.
+- No incorrect viewport height after rotation.
+
+Handle mobile browser address-bar expansion and
+collapse.
+
+Handle device orientation changes.
+
+Use visualViewport and ResizeObserver where appropriate.
+
+Avoid unnecessary rebuilding of the entire page
+when the device dimensions change.
+
+====================================================
+28. PERFORMANCE AND ASSET OPTIMIZATION
+====================================================
+
+The reference HTML may contain large embedded
+photography assets.
+
+For the production version, extract those assets
+into optimized local files where practical.
+
+Preserve visual quality.
+
+Use responsive image sizes.
+
+Suggested image widths
+
+240px
+320px
+480px
+640px
+960px
+1280px
+
+Use WebP or AVIF derivatives where appropriate.
+
+Keep original photography available for the
+enlarged viewer.
+
+Use lightweight derivatives for decorative
+background photography.
+
+Avoid decoding all full-resolution photographs at
+once on mobile.
+
+Use the original transparent hero portrait with an
+optimized alpha-preserving delivery format.
+
+Preload the main hero portrait.
+
+Use fetchpriority high where appropriate.
+
+Preload the adjacent content section intelligently.
+
+Use lazy loading for distant foreground photographs
+without causing blank spaces.
+
+Reserve dimensions using width, height and
+aspect-ratio.
+
+Ensure visible images are decoded and ready before
+the reveal completes whenever practical.
+
+Handle failed asset requests gracefully.
+
+Do not silently replace missing photographs with
+unrelated stock photos.
+
+Use optimized transform and opacity animations.
+
+Avoid excessive React rerenders.
+
+Avoid duplicate event listeners.
+
+Clean up unused animation instances.
+
+Pause unnecessary animation when the browser tab
+is hidden.
+
+Respect prefers-reduced-motion.
+
+Maintain the background pause control.
+
+====================================================
+29. PWA AND VERCEL COMPATIBILITY
+====================================================
+
+Preserve or implement the required PWA functionality
+without changing the approved visual appearance.
+
+Include
+
+- Valid web app manifest
+- Application name Rajan Naik
+- Short name Rajan Naik
+- Appropriate approved application icons
+- Standalone display
+- White theme colour
+- White background colour
+- Versioned service worker
+- Offline fallback
+- Controlled cache strategy
+- Proper application update handling
+
+Do not precache every original photograph.
+
+Do not allow stale cached versions to override
+updated website content.
+
+Ensure all local assets resolve correctly after
+production deployment.
+
+Ensure Vercel-compatible routing.
+
+Ensure direct URL language parameters work.
+
+Ensure navigation anchors work after refresh.
+
+Use case-sensitive file paths correctly.
+
+Ensure every asset exists in the production build.
+
+Do not add unnecessary backend services.
+
+Do not expose secrets or credentials.
+
+Do not publish the website externally without explicit
+deployment authorization.
+
+====================================================
+30. RECOMMENDED COMPONENT ARCHITECTURE
+====================================================
+
+Use the existing project framework whenever possible.
+
+Suggested React and TypeScript structure
+
+src/
+  components/
+    Header.tsx
+    MobileNavigation.tsx
+    LanguageSelector.tsx
+    Hero.tsx
+    FixedMarathiSlogan.tsx
+    MovingPhotoWall.tsx
+    BackgroundGraphics.tsx
+    EditorialSection.tsx
+    PhotoCard.tsx
+    PhotoRow.tsx
+    PhotoViewer.tsx
+    ManogatModal.tsx
+    CompactFooter.tsx
+    RequestDraftModal.tsx
+    SectionMenu.tsx
+    ScrollProgress.tsx
+
+  data/
+    photoManifest.ts
+    sectionContent.ts
+    translations.ts
+    projectInformation.ts
+
+  hooks/
+    useSectionFit.ts
+    useScrollProgress.ts
+    useCardMotion.ts
+    useLanguage.ts
+    useReducedMotion.ts
+    useViewportHeight.ts
+
+  styles/
+    tokens.css
+    global.css
+    typography.css
+    animations.css
+    responsive.css
+
+  assets/
+    photographs/
+    portraits/
+    graphics/
+    fonts/
+    documents/
+
+  public/
+    manifest.webmanifest
+    icons/
+
+Adapt the architecture to the existing application.
+
+Do not unnecessarily recreate working features.
+
+The reference HTML remains the visual and interaction
+source of truth.
+
+====================================================
+31. MANDATORY VISUAL COMPARISON
+====================================================
+
+After implementing the website, capture desktop
+and mobile screenshots.
+
+Compare each developed screen against the corresponding
+reference PDF page.
+
+Compare
+
+- Homepage portrait size
+- Homepage portrait positioning
+- Name positioning
+- Marathi slogan
+- Main button positioning
+- Background photography visibility
+- Header height
+- Mobile navigation height
+- Section height
+- Heading typography
+- Gold separator lines
+- Photograph card sizes
+- Photograph order
+- Paragraph alignment
+- Footer height
+- Footer gradient
+- Photo viewer dimensions
+- Request form layout
+
+Check the website at both 1440 × 900 desktop and
+390 × 844 mobile.
+
+Correct visible discrepancies.
+
+Where browser automation is available, use Playwright
+or compatible visual testing tools.
+
+Perform screenshot comparison with decorative motion
+temporarily paused.
+
+Restore normal motion after testing.
+
+====================================================
+32. FINAL AUTOMATED AND MANUAL TESTING
+====================================================
+
+Verify every requirement before completion.
+
+TEST 01
+
+Homepage displays the correct transparent portrait.
+
+TEST 02
+
+Exactly seven main content sections exist.
+
+TEST 03
+
+Each section contains eight foreground photographs.
+
+TEST 04
+
+All 56 unique foreground photograph IDs exist.
+
+TEST 05
+
+No foreground photograph is missing or duplicated.
+
+TEST 06
+
+All four photography background tracks move smoothly.
+
+TEST 07
+
+Background photography remains visible throughout
+the website.
+
+TEST 08
+
+All photographs reveal properly on scroll.
+
+TEST 09
+
+Every foreground photograph responds to mouse hover.
+
+TEST 10
+
+Every foreground photograph opens the correct viewer.
+
+TEST 11
+
+The viewer remains compact.
+
+TEST 12
+
+Previous and next photograph controls work.
+
+TEST 13
+
+Mobile swipe gestures work.
+
+TEST 14
+
+The footer remains compact.
+
+TEST 15
+
+The request form generates a valid downloadable
+UTF-8 document.
+
+TEST 16
+
+Marathi is the default language.
+
+TEST 17
+
+English and Hindi language switching work.
+
+TEST 18
+
+The Marathi slogan remains exactly
+
+जनतेचा नायक, राजन नाईक.
+
+in all three language settings.
+
+TEST 19
+
+Translation opt-out attributes exist in the
+production HTML.
+
+TEST 20
+
+The Manogat popup opens and closes correctly.
+
+TEST 21
+
+The mobile navigation remains accessible.
+
+TEST 22
+
+All seven editorial sections fit the available
+viewport under normal supported screen conditions.
+
+TEST 23
+
+The compact footer does not become a full-screen
+section.
+
+TEST 24
+
+No unnecessary homepage action buttons appear.
+
+TEST 25
+
+All navigation links lead to correct destinations.
+
+TEST 26
+
+The production build completes successfully.
+
+TEST 27
+
+No broken image requests.
+
+TEST 28
+
+No unexpected JavaScript console errors.
+
+TEST 29
+
+No horizontal overflow.
+
+TEST 30
+
+Reduced motion and keyboard accessibility work.
+
+Fix every discovered issue that can be addressed
+within the project.
+
+====================================================
+33. STRICTLY PROHIBITED DESIGN CHANGES
+====================================================
+
+Do not introduce a different homepage.
+
+Do not change the approved transparent portrait.
+
+Do not change the Marathi slogan.
+
+Do not add new promotional slogans.
+
+Do not change the website into a dark theme.
+
+Do not remove the moving photographic background.
+
+Do not reduce background visibility below the
+approved reference.
+
+Do not add oversized CTA buttons.
+
+Do not reintroduce Track Local Work on the homepage.
+
+Do not reintroduce Contact the Office on the homepage.
+
+Do not create additional promotional banners.
+
+Do not create giant image galleries.
+
+Do not change the seven-section structure.
+
+Do not make the photographs unnecessarily large.
+
+Do not hide photographs behind carousels.
+
+Do not make the footer full-screen.
+
+Do not make the photograph viewer full-screen.
+
+Do not introduce generic AI-generated illustrations.
+
+Do not replace photographs with AI-generated people.
+
+Do not add random 3D objects.
+
+Do not fabricate dates, statistics, achievements,
+endorsements, project completion records or contact
+information.
+
+Do not remove existing approved functionality.
+
+Do not claim unperformed tests.
+
+====================================================
+34. FINAL EXECUTION COMMAND
+====================================================
+
+Implement this entire website directly in the existing
+Google AI Studio project.
+
+Begin by reading the reference HTML and inspecting
+all eleven pages of the supplied PDF.
+
+Use the existing reference implementation as the
+foundation.
+
+Preserve the approved visual composition.
+
+Preserve the exact original photography.
+
+Preserve the exact Marathi slogan.
+
+Preserve the full-screen section experience.
+
+Preserve the compact orange footer.
+
+Preserve the compact photograph viewer.
+
+Preserve the multilingual interface.
+
+Preserve the mobile application-style navigation.
+
+Improve code quality, performance and motion
+smoothness without changing the approved design.
+
+Run the production build.
+
+Test every available interaction.
+
+Compare the result against the reference screenshots.
+
+Fix layout discrepancies.
+
+Fix broken image paths.
+
+Fix missing translations.
+
+Fix animation problems.
+
+Fix mobile overflow.
+
+Fix deployment compatibility issues.
+
+Complete the implementation before providing your
+final report.
+
+Your final report must include
+
+1. Files created and modified.
+2. Confirmation of the seven-section structure.
+3. Actual photograph count.
+4. Photography loading test results.
+5. Language test results.
+6. Responsive viewport test results.
+7. Footer and photograph viewer verification.
+8. Production build outcome.
+9. Remaining limitations, if any.
+
+Do not stop at providing suggestions.
+
+Do not ask whether to continue after each component.
+
+Do not create an alternative design concept.
+
+Build the approved website as accurately as possible.
+
+THE ATTACHED RAJAN_NAIK_COMPACT.HTML AND
+RAJAN_NAIK_COMPACT.PDF ARE THE FINAL VISUAL
+REFERENCES.
+
+START THE COMPLETE IMPLEMENTATION NOW.
