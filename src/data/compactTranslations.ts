@@ -17,6 +17,7 @@ export interface CompactDictionary {
   fullName: string;
   designation: string;
   heroCta: string;
+  heroPhrases: readonly [readonly [string, string], readonly [string, string], readonly [string, string]];
   nav: {
     home: string;
     work: string;
@@ -33,6 +34,8 @@ export interface CompactDictionary {
     scrollDown: string;
     pauseMotion: string;
     resumeMotion: string;
+    pauseSlideshow: string;
+    resumeSlideshow: string;
     openPhoto: string;
     closeDialog: string;
     prevPhoto: string;
@@ -61,12 +64,66 @@ export interface CompactDictionary {
     workshops: string;
     press: string;
   };
-  footer: {
-    draftRequest: string;
-    galleryCount: string;
+  connect: {
+    heading: string;
+    search: string;
+    follow: string;
+    joinHeading: string;
+    joinDescription: string;
+    joinButton: string;
+    feedbackButton: string;
+    quickLinksHeading: string;
+    feedbackHeading: string;
+    feedbackSummary: string;
+    contactHeading: string;
     readMessage: string;
+    galleryCount: string;
     allSections: string;
+    draftRequest: string;
     backToTop: string;
+    privacyPolicy: string;
+    verifiedPhoneLabel: string;
+    officialChannelsOnly: string;
+    footerCopyrightSuffix: string;
+  };
+  teamForm: {
+    joinTitle: string;
+    feedbackTitle: string;
+    fullNameLabel: string;
+    fullNamePlaceholder: string;
+    mobileLabel: string;
+    mobilePlaceholder: string;
+    contactLabel: string;
+    contactPlaceholder: string;
+    placeLabel: string;
+    placePlaceholder: string;
+    joinNoteLabel: string;
+    joinNotePlaceholder: string;
+    feedbackNoteLabel: string;
+    feedbackNotePlaceholder: string;
+    consentLabel: string;
+    joinNotice: string;
+    feedbackNotice: string;
+    joinMessagePrefix: string;
+    shareWhatsapp: string;
+    saveDraft: string;
+    preparingLabel: string;
+    savedToast: string;
+    whatsappReadyToast: string;
+    emptyWarning: string;
+    invalidNameWarning: string;
+    invalidMobileWarning: string;
+    invalidLocalityWarning: string;
+    invalidMessageWarning: string;
+    consentWarning: string;
+    errorGeneric: string;
+    close: string;
+  };
+  privacy: {
+    title: string;
+    updatedLabel: string;
+    close: string;
+    sections: readonly { heading: string; body: string }[];
   };
   viewer: {
     counterSeparator: string;
@@ -131,6 +188,12 @@ export interface CompactDictionary {
   };
 }
 
+/**
+ * Regex matching words highlighted in burnt saffron (#A83E08) per Rajan_Naik_Navy.html.
+ */
+export const HIGHLIGHT_WORD_PATTERN =
+  /(रोजच्या अडचणी|पाणी साचलं|नागरिकांना|शाळेला|सुरक्षितपणे|पाठपुरावा|रक्तदात्यांचा|रक्षाबंधनाचा|दुर्गापूजेच्या|राजन नाईक|Rajan Naik|residents|the bus stop|blood donors|स्थानीय लोगों|नागरिकों)/i;
+
 export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
   mr: {
     langName: 'मराठी',
@@ -141,6 +204,11 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
     fullName: 'राजन नाईक',
     designation: 'आमदार · नालासोपारा',
     heroCta: 'मनोगत वाचा',
+    heroPhrases: [
+      ['जनतेचे नेते', 'लोकांसाठी झटणारे'],
+      ['आपल्या मातीशी नातं', 'आपल्या माणसांची साथ'],
+      ['तुमच्या समस्या', 'आपली जबाबदारी'],
+    ],
     nav: {
       home: 'मुख्यपृष्ठ',
       work: 'कामे',
@@ -157,6 +225,8 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       scrollDown: 'पुढील विभागाकडे जा',
       pauseMotion: 'पार्श्वभूमी छायाचित्रांची हालचाल थांबवा',
       resumeMotion: 'पार्श्वभूमी छायाचित्रांची हालचाल पुन्हा सुरू करा',
+      pauseSlideshow: 'स्लाइड थांबवा',
+      resumeSlideshow: 'स्लाइड सुरू करा',
       openPhoto: 'छायाचित्र मोठे करून पहा',
       closeDialog: 'बंद करा',
       prevPhoto: 'मागील छायाचित्र',
@@ -167,9 +237,9 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
     drawer: {
       heading: 'राजन नाईक',
       sectionsHeading: 'सर्व ७ विभाग',
-      draftRequest: 'निवेदन लिहा',
+      draftRequest: 'अभिप्राय नोंदवा',
       readMessage: 'मनोगत वाचा',
-      galleryCount: 'छायाचित्रे · 56',
+      galleryCount: 'छायाचित्रे · 55',
       backToTop: 'सुरुवातीला जा',
     },
     sections: {
@@ -177,64 +247,64 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
         title: 'नागरिकांच्या भेटीगाठी',
         row1Heading: 'दारातला संवाद',
         row1Body:
-          'गल्लीतली भेट, इमारतीसमोरच्या गप्पा आणि पावसातली पाहणी. अशा भेटींमध्ये नागरिकांना आपल्या रोजच्या अडचणी प्रत्यक्ष जागेवर सांगता येतात.',
+          'गल्लीतली भेट आणि इमारतीसमोरच्या प्रत्यक्ष संवादातून नागरिकांना आपल्या रोजच्या अडचणी जागेवरच मांडता येतात. पाणी कुठे साचतं किंवा शाळेला जाणाऱ्या मुलांना कोणत्या वळणावर अडचण येते, हे प्रत्यक्ष पाहणीतून स्पष्ट होतं.',
         row2Heading: 'पावसानंतरचे रस्ते',
         row2Body:
-          'रस्त्यावर पाणी साचले की कामावर किंवा शाळेत जाण्यासाठी वाट बदलावी लागते. पादचाऱ्यांसमोरील ही अडचण या छायाचित्रांत दिसते.',
+          'रस्त्यावर पाणी साचलं की कामावर किंवा शाळेत जाण्याचा नेहमीचा मार्ग बदलतो. अतिवृष्टीतील पाहणी व आपत्कालीन प्रतिसादादरम्यान स्थानकापर्यंत जाणाऱ्या पादचाऱ्यांच्या अडचणी समजून घेतल्या जातात.',
       },
       planning: {
         title: 'रस्ते, वाहतूक आणि स्थानिक नियोजन',
         row1Heading: 'आराखड्यापासून रस्त्यापर्यंत',
         row1Body:
-          'आराखड्यात रस्ता दिसतो, तर प्रत्यक्ष भेटीत त्याचा वापर कसा होतो ते समजते. येथे आराखड्यांवरील चर्चा, रस्त्याची पाहणी आणि बससेवेचा कार्यक्रम दिसतो.',
+          'आराखड्यात रस्ता दिसतो, तर प्रत्यक्ष पाहणीत नागरिक त्याचा वापर कसा करतात हे समजतं. घरापासून बसथांब्यापर्यंतची पायवाट, सुरक्षित रस्ता ओलांडणं आणि सार्वजनिक सुविधांचा दर्जा हे सर्व एकत्र विचारात घेतलं जातं.',
         row2Heading: 'स्थानिक कार्यक्रम आणि उद्योग',
         row2Body:
-          'उद्घाटन, उद्योग क्षेत्रातील कार्यक्रम आणि दिनदर्शिकेचे प्रकाशन या प्रसंगी राजन नाईक सहभागी झाले. खाली स्थानिक प्रकल्पांचे विषय स्वतंत्रपणे दिले आहेत.',
+          'उद्योग क्षेत्रातील संवाद, स्थानिक कार्यक्रमातील सहभाग आणि समाजभेट यांतून परिसराच्या रोजगाराचे प्रश्न पुढे येतात. याच रस्त्यांवरून कामगार, ग्राहक आणि छोट्या व्यावसायिकांची दिवसभर ये-जा सुरू असते.',
       },
       meetings: {
         title: 'अधिकाऱ्यांशी संवाद',
         row1Heading: 'बैठकीतील चर्चा',
         row1Body:
-          'एका टेबलावर अनेकांना आपले म्हणणे मांडता येते. सामूहिक चर्चा, पोलीस कार्यालयाला भेट आणि सार्वजनिक कार्यक्रमातील संवाद या छायाचित्रांत दिसतो.',
+          'एका टेबलावर विविध विभाग आणि नागरिक एकत्र आले की समस्येचं नेमकं ठिकाण व वेळ स्पष्ट होते. पोलीस प्रशासन आणि इतर शासकीय कार्यालयांशी झालेल्या चर्चेतून पाठपुराव्याला दिशा मिळते.',
         row2Heading: 'लेखी निवेदन',
         row2Body:
-          'एकाच निवेदनाचे हस्तांतरण दोन वेगवेगळ्या कोनांतून पाहता येते. लेखी निवेदनामुळे पुढे पाठपुरावा करताना मूळ मागणीचा संदर्भ देता येतो.',
+          'लेखी निवेदनाच्या माध्यमातून मूळ मागणीची नोंद राहते. दिनांकासह प्रत आणि पोच क्रमांक जपून ठेवल्याने पुढील पाठपुराव्यावेळी नागरिकांना आणि कार्यालयाला नेमका संदर्भ देता येतो.',
       },
       journey: {
         title: 'सार्वजनिक जीवनातील वाटचाल',
         row1Heading: 'व्यासपीठावरून',
         row1Body:
-          'व्यासपीठावरून पाहिल्यावर समोर जमलेले श्रोते दिसतात. पुढील छायाचित्रांत राजन नाईक सभेत आणि लहान बैठकींमध्ये बोलताना दिसतात.',
+          'मोठ्या जाहीर सभांपासून लहान बैठकींपर्यंत प्रत्येक स्तरावर नागरिकांशी संवाद घडतो. समोर बसलेल्या श्रोत्यांचा प्रतिसाद आणि थेट प्रश्नोत्तरांमधून परिसरातील प्राधान्यक्रम ठरतात.',
         row2Heading: 'कार्यशाळा आणि माध्यमे',
         row2Body:
-          'कार्यशाळा आणि पत्रकार भेटीत वेगवेगळ्या गटांशी संवाद होतो. व्यासपीठावरून हात जोडून केलेल्या नमस्काराने या मालिकेची सांगता होते.',
+          'कार्यशाळा आणि पत्रकार भेटींद्वारे विविध विषयांवरील चर्चा अधिक व्यापक बनते. सभागृहाबाहेरच्या नागरिकांपर्यंतही स्थानिक मुद्दे स्पष्टपणे पोहोचवता येतात.',
       },
       'health-sport': {
         title: 'आरोग्य, क्रीडा आणि नागरिकांचा सहभाग',
         row1Heading: 'रक्तदाते आणि धावपटू',
         row1Body:
-          'रक्तदात्यांचा सन्मान, मानसिक आरोग्यावरील फलकासमोर दीपप्रज्वलन आणि धावपटूंचे समूहचित्र. प्रत्येक उपक्रमात सहभागाची वेगळी संधी मिळते.',
+          'रक्तदात्यांचा सन्मान, मानसिक आरोग्यासाठी जनजागृती आणि एकता धाव या उपक्रमांत तरुणांसह सर्व वयोगट सहभागी होतात. शारीरिक तंदुरुस्तीसोबतच मनाच्या आरोग्यालाही यात स्थान दिलं आहे.',
         row2Heading: 'एकत्र चालताना',
         row2Body:
-          'तिरंगा घेऊन नागरिक आणि गणवेशातील सहभागी एकत्र चालताना दिसतात. काही छायाचित्रांत संपूर्ण मिरवणूक, तर काहींत सहभागींचे चेहरे दिसतात.',
+          'तिरंगा रॅली आणि सामाजिक फेऱ्यांमध्ये नागरिक, ज्येष्ठ आणि गणवेशातील सहभागी खांद्याला खांदा लावून चालतात. या एकत्र येण्याने परिसरात आपलेपणाची भावना बळकट होते.',
       },
       community: {
         title: 'आपुलकीची नाती',
         row1Heading: 'मनगटावरच्या राख्या',
         row1Body:
-          'एका छायाचित्रात राखी बांधतानाचा क्षण दिसतो. दुसऱ्यात राजन नाईक यांच्या मनगटावर रंगीबेरंगी राख्यांची रांग दिसते. प्रत्येक राखी एका भेटीची आठवण आहे.',
-        row2Heading: 'घराच्या उंबरठ्यावर',
+          'रक्षाबंधनाच्या निमित्ताने नागरिकांशी जिव्हाळ्याची भेट होते. औक्षणाचं ताट, कुंकू आणि मनगटावर बांधलेल्या राख्यांतून अनेक कुटुंबांशी असलेला स्नेहबंध दिसतो.',
+        row2Heading: 'संध्याकाळचं स्वागत',
         row2Body:
-          'दारात दोन महिला एकमेकींना कुंकू लावताना दिसतात. दुसऱ्या छायाचित्रात संध्याकाळी रस्त्यावर लोक जमले आहेत. स्वागताचे हे वेगवेगळे क्षण एकत्र पाहता येतात.',
+          'संध्याकाळच्या भेटीगाठी, कुटुंबातील सदस्यांशी संवाद आणि लहान मुलांसोबतचे निवांत क्षण सार्वजनिक जीवनातला माणुसकीचा ओलावा जपतात.',
       },
       festivals: {
         title: 'श्रद्धा आणि उत्सव',
         row1Heading: 'भेटी आणि नैवेद्य',
         row1Body:
-          'मंदिरातील भेट आणि कार्यक्रमातील स्वागतानंतर घरच्या गणपतीची झलक दिसते. मूर्तीसमोर फुले आणि नैवेद्याची मांडणी केली आहे.',
+          'मंदिरातील दर्शन आणि घरच्या गणपतीच्या पूजनातून सांस्कृतिक परंपरेचा सन्मान केला जातो. फुलांच्या माळा, नैवेद्य आणि आरती यांत कुटुंबांची श्रद्धा एकत्र दिसते.',
         row2Heading: 'घरातून मंडपापर्यंत',
         row2Body:
-          'हात जोडून केलेली प्रार्थना, फुलांनी सजवलेले देवस्थान आणि दुर्गापूजेचा मंडप. प्रत्येक ठिकाणच्या माळा, प्रकाशयोजना आणि सजावटीत वेगळेपण दिसते.',
+          'घरगुती पूजनापासून सार्वजनिक दुर्गापूजा मंडपापर्यंत प्रत्येक उत्सवात सजावट, प्रकाशयोजना आणि नागरिकांचा सामूहिक उत्साह दिसून येतो.',
       },
     },
     section02Strip: {
@@ -249,18 +319,90 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       workshops: 'कार्यशाळा',
       press: 'पत्रकारांशी संवाद',
     },
-    footer: {
-      draftRequest: 'निवेदन लिहा',
-      galleryCount: 'छायाचित्रे · 56',
+    connect: {
+      heading: 'राजन नाईक यांच्याशी जोडलेले राहा',
+      search: 'शोधा',
+      follow: 'फॉलो करा',
+      joinHeading: '#Teamrajannaik मध्ये सहभागी व्हा',
+      joinDescription:
+        'नालासोपाऱ्यातील परंपरा आपल्याला एकत्र आणतात. तुमच्या कल्पना उद्याच्या घडामोडींना दिशा देऊ शकतात. प्रत्येक प्रभागातून चांगले भविष्य घडवण्यासाठी राजन नाईक यांच्यासोबत सामील व्हा.',
+      joinButton: 'आजच सहभागी व्हा',
+      feedbackButton: 'अभिप्राय फॉर्म उघडा',
+      quickLinksHeading: 'द्रुत दुवे',
+      feedbackHeading: 'तुमचा अभिप्राय',
+      feedbackSummary: 'समस्या कुठे आहे आणि नेमका काय बदल हवा आहे ते आम्हाला कळवा.',
+      contactHeading: 'राजन नाईक यांच्याशी संपर्क',
       readMessage: 'मनोगत वाचा',
-      allSections: 'सर्व विभाग',
+      galleryCount: 'छायाचित्रे · 55',
+      allSections: 'द्रुत दुवे',
+      draftRequest: 'अभिप्राय नोंदवा',
       backToTop: 'सुरुवातीला जा',
+      privacyPolicy: 'गोपनीयता धोरण',
+      verifiedPhoneLabel: 'सार्वजनिक संपर्क क्रमांक',
+      officialChannelsOnly: 'केवळ अधिकृत सामाजिक माध्यमे',
+      footerCopyrightSuffix: 'सर्व हक्क राखीव.',
+    },
+    teamForm: {
+      joinTitle: '#Teamrajannaik मध्ये सहभागी व्हा',
+      feedbackTitle: 'अभिप्राय नोंदवा',
+      fullNameLabel: 'पूर्ण नाव',
+      fullNamePlaceholder: 'तुमचे पूर्ण नाव लिहा',
+      mobileLabel: 'मोबाइल क्रमांक',
+      mobilePlaceholder: '१० अंकी मोबाइल क्रमांक',
+      contactLabel: 'संपर्क क्रमांक किंवा ईमेल',
+      contactPlaceholder: 'मोबाइल क्रमांक किंवा ईमेल (ऐच्छिक)',
+      placeLabel: 'परिसर किंवा जवळची खूण',
+      placePlaceholder: 'परिसर, रस्ता किंवा इमारतीचे नाव',
+      joinNoteLabel: 'अभिप्राय किंवा सूचना (ऐच्छिक)',
+      joinNotePlaceholder: 'तुमच्या सूचना येथे लिहा',
+      feedbackNoteLabel: 'तुमचा संदेश',
+      feedbackNotePlaceholder: 'समस्या कुठे आहे आणि काय बदल हवा आहे ते लिहा',
+      consentLabel: 'मी समजतो की हा फॉर्म सध्या सर्व्हरवर स्वयंचलित नोंदणी करत नाही आणि फक्त WhatsApp मसुदा किंवा स्थानिक .txt फाइल तयार करतो.',
+      joinNotice: 'सध्या कोणतीही स्वयंचलित ऑनलाइन नोंदणी उपलब्ध नाही. माहिती WhatsApp वरून पाठवा किंवा स्थानिक मसुदा जतन करा.',
+      feedbackNotice: 'सध्या कोणतीही सर्व्हर नोंदणी उपलब्ध नाही. तुमचा अभिप्राय फक्त WhatsApp वर शेअर होतो किंवा तुमच्या उपकरणावर फाइल म्हणून जतन होतो.',
+      joinMessagePrefix: 'मी #Teamrajannaik सोबत काम करू इच्छितो.',
+      shareWhatsapp: 'WhatsApp वर पाठवा',
+      saveDraft: 'मसुदा जतन करा',
+      preparingLabel: 'तयार होत आहे...',
+      savedToast: 'मसुदा फाइल म्हणून तुमच्या उपकरणावर जतन झाला आहे (ऑनलाइन सबमिट झालेले नाही).',
+      whatsappReadyToast: 'WhatsApp संदेश तयार केला आहे — पाठवण्यासाठी संपर्क निवडा.',
+      emptyWarning: 'कृपया आवश्यक माहिती भरा.',
+      invalidNameWarning: 'कृपया तुमचे पूर्ण नाव लिहा (किमान २ अक्षरे).',
+      invalidMobileWarning: 'कृपया वैध १० अंकी मोबाइल क्रमांक लिहा.',
+      invalidLocalityWarning: 'कृपया तुमचा परिसर किंवा जवळची खूण लिहा.',
+      invalidMessageWarning: 'कृपया तुमचा संदेश लिहा (किमान १० अक्षरे).',
+      consentWarning: 'कृपया पुढे जाण्यापूर्वी संमती चौकटीवर खूण करा.',
+      errorGeneric: 'मसुदा तयार करताना अडचण आली. कृपया पुन्हा प्रयत्न करा.',
+      close: 'बंद करा',
+    },
+    privacy: {
+      title: 'गोपनीयता धोरण',
+      updatedLabel: 'अद्यतनित · नालासोपारा मतदारसंघ पोर्टल',
+      close: 'बंद करा',
+      sections: [
+        {
+          heading: 'माहिती संकलन व स्थानिक मसुदे',
+          body: 'या संकेतस्थळावरील कोणताही फॉर्म सध्या बाह्य डेटाबेस किंवा सर्व्हरवर माहिती पाठवत नाही. तुम्ही तयार केलेले अभिप्राय किंवा सहभागी होण्याचे मसुदे केवळ तुमच्या उपकरणावर स्थानिक .txt फाइल म्हणून जतन होतात.',
+        },
+        {
+          heading: 'भाषा पसंती व स्थानिक साठवणूक',
+          body: 'तुमची निवडलेली भाषा (मराठी, हिन्दी किंवा English) आणि मनोगत पत्र पाहिल्याची नोंद फक्त तुमच्या ब्राउझरमध्ये जतन राहते. कोणतेही जाहिरात ट्रॅकर्स वापरले जात नाहीत.',
+        },
+        {
+          heading: 'WhatsApp आणि बाह्य दुवे',
+          body: 'WhatsApp, Instagram, Facebook किंवा X वरील दुवे निवडल्यास तुम्ही त्या बाह्य सेवांच्या गोपनीयता धोरणांच्या अधीन जाता.',
+        },
+        {
+          heading: 'संपर्क',
+          body: 'अधिकृत जनसंपर्कासाठी पालघर जिल्हा शासकीय निर्देशिकेतील सार्वजनिक संपर्क क्रमांक (9225147335) वापरता येतो.',
+        },
+      ],
     },
     viewer: {
       counterSeparator: '/',
     },
     request: {
-      title: 'निवेदन लिहा',
+      title: 'अभिप्राय नोंदवा',
       locationLabel: 'ठिकाण किंवा जवळची खूण',
       locationPlaceholder: 'उदा. परिसर, रस्ता किंवा इमारतीचे नाव',
       whenLabel: 'समस्या कधी सुरू झाली',
@@ -269,10 +411,10 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       issuePlaceholder: 'तुमची अडचण आणि आवश्यक मदत थोडक्यात लिहा',
       referenceLabel: 'आधीचा संदर्भ क्रमांक',
       referencePlaceholder: 'उपलब्ध असल्यास लिहा',
-      localNotice: 'मसुदा फक्त तुमच्या उपकरणावर राहील. जतन केल्याने तक्रार नोंदवली जात नाही.',
+      localNotice: 'हा मसुदा फक्त तुमच्या उपकरणावर राहील. जतन केल्याने ऑनलाइन तक्रार नोंदवली जात नाही.',
       saveButton: 'मसुदा जतन करा',
       savedFeedback: 'मसुदा फाइल म्हणून तुमच्या उपकरणावर जतन झाला आहे.',
-      fileHeader: 'निवेदन मसुदा — राजन नाईक, आमदार · नालासोपारा',
+      fileHeader: 'अभिप्राय मसुदा — राजन नाईक, आमदार · नालासोपारा',
       fileLocation: 'ठिकाण किंवा जवळची खूण',
       fileWhen: 'समस्या कधी सुरू झाली',
       fileIssue: 'समस्या आणि अपेक्षित मदत',
@@ -327,6 +469,11 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
     fullName: 'राजन नाईक',
     designation: 'विधायक · नालासोपारा',
     heroCta: 'संदेश पढ़ें',
+    heroPhrases: [
+      ['जनता के नेता', 'जनता के लिए समर्पित'],
+      ['अपनी मिट्टी से जुड़े', 'अपने लोगों के साथ'],
+      ['आपकी समस्याएँ', 'हमारी ज़िम्मेदारी'],
+    ],
     nav: {
       home: 'मुख्य पृष्ठ',
       work: 'कार्य',
@@ -343,6 +490,8 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       scrollDown: 'अगले अनुभाग पर जाएँ',
       pauseMotion: 'पृष्ठभूमि चित्रों की गति रोकें',
       resumeMotion: 'पृष्ठभूमि चित्रों की गति फिर शुरू करें',
+      pauseSlideshow: 'स्लाइड रोकें',
+      resumeSlideshow: 'स्लाइड शुरू करें',
       openPhoto: 'छायाचित्र बड़ा करके देखें',
       closeDialog: 'बंद करें',
       prevPhoto: 'पिछला छायाचित्र',
@@ -353,74 +502,74 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
     drawer: {
       heading: 'राजन नाईक',
       sectionsHeading: 'सभी ७ अनुभाग',
-      draftRequest: 'अनुरोध लिखें',
+      draftRequest: 'फ़ीडबैक साझा करें',
       readMessage: 'संदेश पढ़ें',
-      galleryCount: 'छायाचित्र · 56',
+      galleryCount: 'छायाचित्र · 55',
       backToTop: 'ऊपर जाएँ',
     },
     sections: {
       neighbourhoods: {
         title: 'मोहल्लों में मुलाकातें',
-        row1Heading: 'दरवाज़े पर संवाद',
+        row1Heading: 'घर के पास बातचीत',
         row1Body:
-          'सँकरी गली में अभिवादन, इमारत के बाहर बातचीत और बारिश में पैदल निरीक्षण। ऐसी मुलाकातों में निवासी अपनी रोज़मर्रा की समस्याएँ सीधे उसी स्थान पर बता पाते हैं।',
+          'गली और इमारत के बाहर प्रत्यक्ष संवाद में नागरिक अपनी रोज़ की परेशानियाँ उसी स्थान पर साझा कर पाते हैं। पानी कहाँ भरता है या स्कूल के रास्ते में बच्चों को कहाँ असुविधा होती है, यह मौके पर स्पष्ट हो जाता है।',
         row2Heading: 'बारिश के बाद की सड़कें',
         row2Body:
-          'सड़क पर पानी भरने से काम या स्कूल जाने का रास्ता बदलना पड़ता है। ये चित्र दिखाते हैं कि पैदल चलने वालों को किस परेशानी से गुज़रना पड़ता है।',
+          'सड़क पर पानी भरने से काम और स्कूल जाने का रास्ता बदल जाता है। मानसून निरीक्षण व आपातकालीन दौरों में स्टेशन जाने वाले पैदल यात्रियों की वास्तविक कठिनाइयाँ समझी जाती हैं।',
       },
       planning: {
         title: 'सड़कें, परिवहन और स्थानीय योजनाएँ',
-        row1Heading: 'नक़्शे से सड़क तक',
+        row1Heading: 'नक्शे से सड़क तक',
         row1Body:
-          'नक़्शा सड़क की दिशा दिखाता है, जबकि मौके का निरीक्षण बताता है कि लोग उसका उपयोग कैसे करते हैं। यहाँ योजनाओं की समीक्षा, सड़क निरीक्षण और बस सेवा कार्यक्रम शामिल हैं।',
+          'नक्शे पर सड़क का मार्ग दिखता है, जबकि मौके पर उसके वास्तविक उपयोग का पता चलता है। घर से बस स्टॉप तक सुरक्षित पैदल मार्ग और स्थानीय सुविधाओं का विकास साथ में देखा जाता है।',
         row2Heading: 'स्थानीय कार्यक्रम और उद्योग',
         row2Body:
-          'इन चित्रों में राजन नाईक एक उद्घाटन, उद्योग क्षेत्र के कार्यक्रम और कैलेंडर विमोचन में शामिल दिखते हैं। स्थानीय परियोजनाओं के विषय नीचे अलग से दिए गए हैं।',
+          'उद्योग क्षेत्र के कार्यक्रमों और सामुदायिक संवाद से क्षेत्र के रोजगार व आवश्यकताओं पर चर्चा होती है। इन्हीं सड़कों से सुबह कर्मचारी, ग्राहक और छोटे व्यवसायी पूरे दिन आवाजाही करते हैं।',
       },
       meetings: {
         title: 'अधिकारियों से संवाद',
-        row1Heading: 'मेज़ के उस पार',
+        row1Heading: 'बैठक में बातचीत',
         row1Body:
-          'एक साझा मेज़ पर कई आवाज़ें एक साथ सुनी जाती हैं। ये चित्र समूह चर्चा से लेकर पुलिस कार्यालय के दौरे और सार्वजनिक कार्यक्रम में हुए संवाद को दिखाते हैं।',
+          'एक मेज़ पर विभिन्न विभाग और नागरिक बैठते हैं तो समस्या का सही स्थान व समय स्पष्ट होता है। पुलिस कार्यालय और प्रशासनिक बैठकों से कार्रवाई की दिशा तय होती है।',
         row2Heading: 'लिखित निवेदन',
         row2Body:
-          'दो चित्र एक ही दस्तावेज़ सौंपने के क्षण को अलग कोणों से दिखाते हैं। लिखित निवेदन से आगे अनुवर्ती कार्रवाई करते समय मूल माँग का संदर्भ उपलब्ध रहता है।',
+          'लिखित निवेदन से मूल माँग का स्थायी रिकॉर्ड बनता है। दिनांक सहित प्रति और संदर्भ संख्या रखने से आगे की कार्यवाही में आसानी होती है।',
       },
       journey: {
         title: 'सार्वजनिक जीवन का सफ़र',
-        row1Heading: 'मंच से एक दृश्य',
+        row1Heading: 'मंच से नज़ारा',
         row1Body:
-          'माइक के पीछे से सामने बैठे श्रोता दिखते हैं। अगले चित्रों में राजन नाईक मंच पर और छोटी बैठकों में संबोधित करते हुए दिखाई देते हैं।',
+          'बड़ी जनसभाओं से लेकर छोटी बैठकों तक हर स्तर पर नागरिकों से सीधा संवाद होता है। श्रोताओं की भागीदारी और विचारों से क्षेत्र की प्राथमिकताएँ तय होती हैं।',
         row2Heading: 'कार्यशालाएँ और मीडिया',
         row2Body:
-          'एक कार्यशाला और प्रेस भेंट के माध्यम से अलग-अलग समूहों से संवाद होता है। मंच से हाथ जोड़कर किए गए अभिवादन पर यह श्रृंखला पूरी होती है।',
+          'कार्यशालाओं और प्रेस संवाद के माध्यम से अलग-अलग विषयों पर चर्चा व्यापक होती है, जिससे स्थानीय मुद्दे सभागार के बाहर भी पहुँचते हैं।',
       },
       'health-sport': {
         title: 'स्वास्थ्य, खेल और नागरिक भागीदारी',
         row1Heading: 'रक्तदाता और धावक',
         row1Body:
-          'रक्तदाताओं का सम्मान, मानसिक स्वास्थ्य संबंधी प्रदर्शनी के पास दीप प्रज्वलन और धावकों का समूह चित्र। हर आयोजन भागीदारी का अलग अवसर देता है।',
+          'रक्तदाताओं का सम्मान, मानसिक स्वास्थ्य जागरूकता और एकता दौड़ जैसे आयोजनों में सभी आयु वर्ग जुड़ते हैं। शारीरिक फिटनेस के साथ मानसिक संतुलन को भी महत्व दिया जाता है।',
         row2Heading: 'साथ चलते कदम',
         row2Body:
-          'तिरंगा लिए निवासी और वर्दीधारी प्रतिभागी साथ चलते दिखते हैं। बड़े दृश्य आयोजन का विस्तार दिखाते हैं, जबकि नज़दीकी चित्र लोगों के चेहरे उभारते हैं।',
+          'तिरंगा यात्रा और सामुदायिक पदयात्रा में नागरिक व वर्दीधारी प्रतिभागी साथ चलते हैं। यह एकजुटता क्षेत्र में आपसी भाईचारे को मज़बूत करती है।',
       },
       community: {
         title: 'अपनापन और रिश्ते',
         row1Heading: 'कलाइयों पर राखियाँ',
         row1Body:
-          'एक चित्र में राखी बाँधने का पल कैद है। दूसरे में राजन नाईक की कलाई पर रंग-बिरंगी राखियों की कतार है — हर राखी एक स्नेहपूर्ण भेंट की याद है।',
-        row2Heading: 'घर की चौखट पर',
+          'रक्षाबंधन के अवसर पर परिवारों से स्नेहपूर्ण भेंट होती है। पूजा की थाली, तिलक और कलाइयों पर बँधी राखियाँ क्षेत्र के आत्मीय संबंधों को दर्शाती हैं।',
+        row2Heading: 'शाम का स्वागत',
         row2Body:
-          'दरवाज़े पर दो महिलाएँ एक-दूसरे को तिलक लगाती दिखती हैं। अगले चित्र में शाम के समय सड़क पर लोग जुटे हैं। स्वागत के ये सहज पल जनसमूह से जुड़ते हैं।',
+          'शाम की मुलाकातों, परिवारों से बातचीत और बच्चों के साथ बिताए पलों में सार्वजनिक जीवन का मानवीय पक्ष झलकता है।',
       },
       festivals: {
         title: 'आस्था और उत्सव',
         row1Heading: 'दर्शन और अर्पण',
         row1Body:
-          'मंदिर भेंट और कार्यक्रम में स्वागत के बाद घर के गणपति की झलक दिखती है, जहाँ मूर्ति के सामने फूल और नैवेद्य सजाए गए हैं।',
+          'मंदिर दर्शन और घर के गणपति पूजन में सांस्कृतिक परंपराओं के प्रति सम्मान दिखता है। फूलों की मालाएँ, नैवेद्य और आरती में परिवारों की श्रद्धा जुड़ती है।',
         row2Heading: 'घर से पंडाल तक',
         row2Body:
-          'हाथ जोड़कर प्रार्थना से लेकर फूलों से सजे देवस्थान और दुर्गा पूजा पंडाल तक का विस्तार। हर स्थान की मालाओं, रोशनी और सजावट की बारीकियाँ अलग हैं।',
+          'घरेलू पूजन से लेकर सार्वजनिक दुर्गा पूजा पंडाल तक प्रत्येक उत्सव में सजावट, प्रकाश व्यवस्था और सामुदायिक उत्साह नज़र आता है।',
       },
     },
     section02Strip: {
@@ -435,18 +584,90 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       workshops: 'कार्यशालाएँ',
       press: 'प्रेस संवाद',
     },
-    footer: {
-      draftRequest: 'अनुरोध लिखें',
-      galleryCount: 'छायाचित्र · 56',
+    connect: {
+      heading: 'राजन नाईक से जुड़े रहें',
+      search: 'खोजें',
+      follow: 'फ़ॉलो करें',
+      joinHeading: '#Teamrajannaik से जुड़ें',
+      joinDescription:
+        'नालासोपारा की परंपराओं को साथ लेकर आने वाली पीढ़ी के लिए नए रास्ते बनाएँ। अपने मोहल्ले की ज़रूरतों और अपने विचारों के साथ राजन नाईक से जुड़ें।',
+      joinButton: 'अभी जुड़ें',
+      feedbackButton: 'फ़ीडबैक फ़ॉर्म खोलें',
+      quickLinksHeading: 'ज़रूरी लिंक',
+      feedbackHeading: 'आपकी राय',
+      feedbackSummary: 'समस्या कहाँ है और क्या बदलाव चाहिए, हमें बताएं।',
+      contactHeading: 'राजन नाईक से संपर्क',
       readMessage: 'संदेश पढ़ें',
-      allSections: 'सभी अनुभाग',
+      galleryCount: 'तस्वीरें · 55',
+      allSections: 'ज़रूरी लिंक',
+      draftRequest: 'फ़ीडबैक साझा करें',
       backToTop: 'ऊपर जाएँ',
+      privacyPolicy: 'गोपनीयता नीति',
+      verifiedPhoneLabel: 'सार्वजनिक संपर्क नंबर',
+      officialChannelsOnly: 'केवल आधिकारिक सोशल मीडिया खाते',
+      footerCopyrightSuffix: 'सर्वाधिकार सुरक्षित।',
+    },
+    teamForm: {
+      joinTitle: '#Teamrajannaik से जुड़ें',
+      feedbackTitle: 'फ़ीडबैक साझा करें',
+      fullNameLabel: 'पूरा नाम',
+      fullNamePlaceholder: 'अपना पूरा नाम लिखें',
+      mobileLabel: 'मोबाइल नंबर',
+      mobilePlaceholder: '10 अंकों का मोबाइल नंबर',
+      contactLabel: 'संपर्क नंबर या ईमेल',
+      contactPlaceholder: 'मोबाइल नंबर या ईमेल (वैकल्पिक)',
+      placeLabel: 'इलाका या पास की पहचान',
+      placePlaceholder: 'इलाका, सड़क या इमारत का नाम',
+      joinNoteLabel: 'राय या सुझाव (वैकल्पिक)',
+      joinNotePlaceholder: 'अपने सुझाव यहाँ लिखें',
+      feedbackNoteLabel: 'आपका संदेश',
+      feedbackNotePlaceholder: 'समस्या कहाँ है और क्या बदलाव चाहिए लिखें',
+      consentLabel: 'मैं समझता हूँ कि यह फ़ॉर्म अभी सर्वर पर स्वचालित रूप से जमा नहीं होता और केवल WhatsApp संदेश या स्थानीय .txt ड्राफ़्ट बनाता है।',
+      joinNotice: 'अभी स्वचालित ऑनलाइन पंजीकरण उपलब्ध नहीं है। विवरण WhatsApp से साझा करें या स्थानीय ड्राफ़्ट सेव करें।',
+      feedbackNotice: 'अभी सर्वर संग्रहण उपलब्ध नहीं है। आपका फ़ीडबैक WhatsApp से साझा होगा या आपके डिवाइस पर सेव होगा।',
+      joinMessagePrefix: 'मैं #Teamrajannaik के साथ काम करना चाहता हूँ।',
+      shareWhatsapp: 'WhatsApp पर भेजें',
+      saveDraft: 'ड्राफ़्ट सेव करें',
+      preparingLabel: 'तैयार हो रहा है...',
+      savedToast: 'मसौदा फ़ाइल आपके उपकरण पर सहेजी गई है (ऑनलाइन सबमिट नहीं हुआ है)।',
+      whatsappReadyToast: 'WhatsApp संदेश तैयार है — भेजने के लिए संपर्क चुनें।',
+      emptyWarning: 'कृपया आवश्यक जानकारी भरें।',
+      invalidNameWarning: 'कृपया अपना पूरा नाम लिखें (कम से कम 2 अक्षर)।',
+      invalidMobileWarning: 'कृपया वैध 10 अंकों का मोबाइल नंबर दर्ज करें।',
+      invalidLocalityWarning: 'कृपया अपना इलाका या पास की पहचान लिखें।',
+      invalidMessageWarning: 'कृपया अपना संदेश लिखें (कम से कम 10 अक्षर)।',
+      consentWarning: 'कृपया आगे बढ़ने से पहले सहमति बॉक्स चुनें।',
+      errorGeneric: 'ड्राफ़्ट तैयार करने में समस्या आई। कृपया पुनः प्रयास करें।',
+      close: 'बंद करें',
+    },
+    privacy: {
+      title: 'गोपनीयता नीति',
+      updatedLabel: 'अद्यतन · नालासोपारा निर्वाचन क्षेत्र पोर्टल',
+      close: 'बंद करें',
+      sections: [
+        {
+          heading: 'डेटा संग्रह और स्थानीय ड्राफ़्ट',
+          body: 'इस वेबसाइट का कोई भी फ़ॉर्म वर्तमान में बाहरी डेटाबेस या सर्वर पर डेटा नहीं भेजता। आपके द्वारा बनाए गए फ़ीडबैक या पंजीकरण ड्राफ़्ट केवल आपके डिवाइस पर स्थानीय .txt फ़ाइल के रूप में सहेजे जाते हैं।',
+        },
+        {
+          heading: 'भाषा वरीयता और लोकल स्टोरेज',
+          body: 'आपकी चुनी हुई भाषा (मराठी, हिन्दी या English) केवल आपके ब्राउज़र में सहेजी जाती है। कोई विज्ञापन ट्रैकर उपयोग नहीं किया जाता।',
+        },
+        {
+          heading: 'WhatsApp और बाहरी लिंक',
+          body: 'WhatsApp, Instagram, Facebook या X लिंक चुनने पर आप संबंधित बाहरी सेवाओं की गोपनीयता नीति के अधीन होंगे।',
+        },
+        {
+          heading: 'संपर्क',
+          body: 'आधिकारिक जनसंपर्क के लिए पालघर जिला प्रशासन की सूची में दर्ज सार्वजनिक फोन नंबर (9225147335) उपलब्ध है।',
+        },
+      ],
     },
     viewer: {
       counterSeparator: '/',
     },
     request: {
-      title: 'अनुरोध लिखें',
+      title: 'फ़ीडबैक साझा करें',
       locationLabel: 'स्थान या नज़दीकी पहचान',
       locationPlaceholder: 'उदा. क्षेत्र, सड़क या इमारत का नाम',
       whenLabel: 'समस्या कब शुरू हुई',
@@ -455,10 +676,10 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       issuePlaceholder: 'समस्या और आवश्यक सहायता संक्षेप में लिखें',
       referenceLabel: 'पिछला संदर्भ क्रमांक',
       referencePlaceholder: 'उपलब्ध हो तो लिखें',
-      localNotice: 'मसौदा केवल आपके उपकरण पर रहेगा। सहेजने से शिकायत दर्ज नहीं होती।',
+      localNotice: 'यह मसौदा केवल आपके उपकरण पर रहेगा। सहेजने से ऑनलाइन शिकायत दर्ज नहीं होती।',
       saveButton: 'मसौदा सहेजें',
       savedFeedback: 'मसौदा फ़ाइल आपके उपकरण पर सहेजी गई है।',
-      fileHeader: 'अनुरोध मसौदा — राजन नाईक, विधायक · नालासोपारा',
+      fileHeader: 'फ़ीडबैक मसौदा — राजन नाईक, विधायक · नालासोपारा',
       fileLocation: 'स्थान या नज़दीकी पहचान',
       fileWhen: 'समस्या कब शुरू हुई',
       fileIssue: 'समस्या और अपेक्षित सहायता',
@@ -513,6 +734,11 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
     fullName: 'Rajan Naik',
     designation: 'MLA · Nalasopara',
     heroCta: 'Read My Message',
+    heroPhrases: [
+      ['A people’s leader', 'Working for you'],
+      ['Local roots', 'Shared ambitions'],
+      ['Your concerns', 'Our responsibility'],
+    ],
     nav: {
       home: 'Home',
       work: 'Work',
@@ -529,6 +755,8 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       scrollDown: 'Scroll to the next section',
       pauseMotion: 'Pause background photo wall motion',
       resumeMotion: 'Resume background photo wall motion',
+      pauseSlideshow: 'Pause slideshow',
+      resumeSlideshow: 'Resume slideshow',
       openPhoto: 'Open photograph viewer',
       closeDialog: 'Close',
       prevPhoto: 'Previous photograph',
@@ -539,9 +767,9 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
     drawer: {
       heading: 'Rajan Naik',
       sectionsHeading: 'All 7 Sections',
-      draftRequest: 'Draft a Request',
+      draftRequest: 'Share Feedback',
       readMessage: 'Read My Message',
-      galleryCount: 'Photo Gallery · 56',
+      galleryCount: 'Photo Gallery · 55',
       backToTop: 'Back to Top',
     },
     sections: {
@@ -549,64 +777,64 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
         title: 'In the Neighbourhoods',
         row1Heading: 'At the doorstep',
         row1Body:
-          'A greeting in a narrow lane, a conversation outside a building, a walk in the rain. These visits give residents a chance to describe everyday problems where they happen.',
+          'Lane visits and conversations outside residential buildings let residents raise everyday concerns where they happen — from stretches where rainwater gathers to the paths children take to school.',
         row2Heading: 'After the rain',
         row2Body:
-          'Water across a street can change the route to work or school. The street photographs show what pedestrians have to navigate when the usual way through is flooded.',
+          'Standing water alters the daily route to work, school, and the railway station. Monsoon inspections and emergency-response visits keep attention on pedestrian safety and drainage bottlenecks.',
       },
       planning: {
         title: 'Roads, Transport and Local Plans',
         row1Heading: 'From plans to the roadside',
         row1Body:
-          'A drawing shows where a road goes. A site visit shows how people use it. These photographs bring together a review of plans, a roadside inspection and a bus ceremony.',
+          'A drawing sets the route, while site visits reveal how commuters actually move along it. The walk to the bus stop, safe crossings, and everyday civic infrastructure all matter alongside major road works.',
         row2Heading: 'Local events and industry',
         row2Body:
-          'The second group follows Rajan Naik to a ribbon cutting, an industry gathering and a calendar presentation. The project topics below are listed separately from these events.',
+          'Industry gatherings, leadership visits, and neighbourhood receptions connect local businesses with public planning. These same streets carry commuters, shoppers, and deliveries throughout the day.',
       },
       meetings: {
         title: 'Meetings with Officials',
         row1Heading: 'Across the table',
         row1Body:
-          'A roundtable brings several voices into the same room. The photographs move from a group discussion to a visit at a police office and a conversation during a public event.',
+          'Roundtable discussions and visits to police and municipal offices bring residents’ firsthand accounts into formal reviews. Clear locations and timings help focus follow-up work where it is needed most.',
         row2Heading: 'Putting a request in writing',
         row2Body:
-          'Two photographs capture the same document handover from different angles. A written submission gives the people raising an issue a record they can refer to when following up.',
+          'Written submissions create a clear record of what was raised. Keeping a dated copy and reference number makes every subsequent follow-up with the concerned office more direct.',
       },
       journey: {
         title: 'A Journey in Public Life',
         row1Heading: 'A view from the stage',
         row1Body:
-          'From behind the microphone, the audience fills the frame. The next photographs turn the camera around to show Rajan Naik speaking at the podium and in smaller meetings.',
+          'From wide public gatherings to smaller organisational meetings, direct dialogue shapes local priorities. Listening closely to raised concerns remains central to every stage address.',
         row2Heading: 'Workshops and the press',
         row2Body:
-          'A workshop and a press gathering bring the conversation to different audiences. The sequence closes with a folded-hands greeting from the stage.',
+          'Workshops encourage shared discussion across groups, while press interactions carry civic issues beyond the meeting hall to the wider Nalasopara community.',
       },
       'health-sport': {
         title: 'Health, Sport and Civic Life',
         row1Heading: 'Donors and runners',
         row1Body:
-          'Blood donors hold their certificates, a lamp is lit beside a display on mental wellbeing, and runners gather for a team photo. Each scene offers a different way to take part.',
+          'Blood donation recognition, mental wellbeing awareness, and community runs bring residents together across generations — pairing physical fitness with care for mental health.',
         row2Heading: 'Walking together',
         row2Body:
-          'Along the procession route, residents carry the tricolour alongside uniformed participants. The wider views show the scale of the gathering, while the portraits pick out individual walkers.',
+          'Tricolour processions and civic marches unite residents and uniformed participants along the streets of Nalasopara, strengthening shared pride and community spirit.',
       },
       community: {
         title: 'Community Bonds',
         row1Heading: 'A wrist full of rakhis',
         row1Body:
-          'One photograph catches the moment a rakhi is tied. In another, a whole row of colourful threads circles Rajan Naik’s wrist, each one a reminder of a separate greeting.',
-        row2Heading: 'A welcome close to home',
+          'Raksha Bandhan visits reflect lasting personal ties across neighbourhoods, marked by festive greetings, tilak, and colourful rakhis tied by families.',
+        row2Heading: 'An evening welcome',
         row2Body:
-          'Two women exchange a tilak at a doorway. Later, an evening crowd gathers in the street. These small gestures of welcome connect the quieter portraits with the larger gatherings.',
+          'Evening welcomes, family gatherings, and quiet moments alongside children capture the warmth and everyday closeness of local public life.',
       },
       festivals: {
         title: 'Faith and Festivals',
         row1Heading: 'Visits and offerings',
         row1Body:
-          'The first photographs follow greetings at a temple and a gathering. The view then comes closer to a household Ganpati shrine, with flowers and offerings arranged before the idol.',
+          'Temple visits, community gatherings, and household Ganpati shrines honour shared cultural traditions, framed by floral garlands, lamps, and traditional offerings.',
         row2Heading: 'From home to the pandal',
         row2Body:
-          'The scene widens from folded hands in prayer to a floral shrine and a Durga Puja pandal. Look closely at the garlands, lighting and handmade details in each setting.',
+          'From intimate home prayers to larger Durga Puja pandals, seasonal celebrations bring together devotion, craftsmanship, and neighbourhood participation.',
       },
     },
     section02Strip: {
@@ -621,18 +849,90 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       workshops: 'Workshops',
       press: 'Press',
     },
-    footer: {
-      draftRequest: 'Draft a Request',
-      galleryCount: 'Photo Gallery · 56',
-      readMessage: 'Read My Message',
-      allSections: 'All Sections',
-      backToTop: 'Back to Top',
+    connect: {
+      heading: 'Stay connected with Rajan Naik',
+      search: 'Search',
+      follow: 'Follow',
+      joinHeading: 'Join #Teamrajannaik',
+      joinDescription:
+        'Nalasopara’s traditions bring us together. Your ideas can shape what comes next. Join Rajan Naik in building a better future, one neighbourhood at a time.',
+      joinButton: 'Join Now',
+      feedbackButton: 'Open Feedback Form',
+      quickLinksHeading: 'Quick Links',
+      feedbackHeading: 'Your Feedback',
+      feedbackSummary: 'Tell us where an issue is and what change is needed.',
+      contactHeading: 'Contact Rajan Naik',
+      readMessage: 'Read my message',
+      galleryCount: 'Photo gallery · 55',
+      allSections: 'Quick Links',
+      draftRequest: 'Share Feedback',
+      backToTop: 'Back to top',
+      privacyPolicy: 'Privacy Policy',
+      verifiedPhoneLabel: 'Public contact',
+      officialChannelsOnly: 'Verified public channels only',
+      footerCopyrightSuffix: 'All rights reserved.',
+    },
+    teamForm: {
+      joinTitle: 'Join #Teamrajannaik',
+      feedbackTitle: 'Share Feedback',
+      fullNameLabel: 'Full name',
+      fullNamePlaceholder: 'Enter your full name',
+      mobileLabel: 'Mobile number',
+      mobilePlaceholder: '10-digit mobile number',
+      contactLabel: 'Contact number or email',
+      contactPlaceholder: 'Mobile number or email (optional)',
+      placeLabel: 'Locality or nearby landmark',
+      placePlaceholder: 'Area, road, or building name',
+      joinNoteLabel: 'Feedback or suggestions (optional)',
+      joinNotePlaceholder: 'Share any ideas or suggestions',
+      feedbackNoteLabel: 'Your message',
+      feedbackNotePlaceholder: 'Describe the issue and what change is needed',
+      consentLabel: 'I understand this form does not currently submit to a server and only prepares a WhatsApp message or local .txt draft.',
+      joinNotice: 'Automatic online registration is not configured yet. Share your details via WhatsApp or save a local draft.',
+      feedbackNotice: 'Server-side storage is not configured yet. Your feedback stays local as a .txt draft or opens in WhatsApp.',
+      joinMessagePrefix: 'I would like to join #Teamrajannaik.',
+      shareWhatsapp: 'Send via WhatsApp',
+      saveDraft: 'Save Draft',
+      preparingLabel: 'Preparing...',
+      savedToast: 'Your draft was saved locally on your device (not submitted to a server).',
+      whatsappReadyToast: 'WhatsApp message prepared — select a recipient to send.',
+      emptyWarning: 'Please complete the required fields.',
+      invalidNameWarning: 'Please enter your full name (at least 2 characters).',
+      invalidMobileWarning: 'Please enter a valid 10-digit mobile number.',
+      invalidLocalityWarning: 'Please enter your locality or nearby landmark.',
+      invalidMessageWarning: 'Please enter your message (at least 10 characters).',
+      consentWarning: 'Please tick the consent box before continuing.',
+      errorGeneric: 'Could not prepare the draft. Please try again.',
+      close: 'Close',
+    },
+    privacy: {
+      title: 'Privacy Policy',
+      updatedLabel: 'Nalasopara Constituency Portal',
+      close: 'Close',
+      sections: [
+        {
+          heading: 'Form entries & local drafts',
+          body: 'Forms on this site do not currently transmit or store personal information on an external server or database. Any feedback or volunteer draft is saved solely as a local UTF-8 .txt file on your device.',
+        },
+        {
+          heading: 'Language preference & browser storage',
+          body: 'Your selected language (Marathi, Hindi, or English) and whether you viewed the introductory letter are remembered locally in your browser. No advertising trackers are used.',
+        },
+        {
+          heading: 'WhatsApp & external links',
+          body: 'When you choose WhatsApp, Instagram, Facebook, or X, you leave this site and are covered by the privacy policies of those external platforms.',
+        },
+        {
+          heading: 'Public contact',
+          body: 'The constituency phone number displayed in the footer (9225147335) is sourced from the Palghar District public representative directory.',
+        },
+      ],
     },
     viewer: {
       counterSeparator: '/',
     },
     request: {
-      title: 'Draft a Request',
+      title: 'Share Feedback',
       locationLabel: 'Location or nearby landmark',
       locationPlaceholder: 'Area, road, or building name',
       whenLabel: 'When the issue began',
@@ -641,10 +941,10 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       issuePlaceholder: 'Describe the issue and assistance requested',
       referenceLabel: 'Previous reference number',
       referencePlaceholder: 'Add if available',
-      localNotice: 'This draft stays on your device. Saving it does not submit a complaint.',
+      localNotice: 'This draft stays on your device. Saving it does not submit an online complaint.',
       saveButton: 'Save as a text file',
       savedFeedback: 'Your draft was saved as a UTF-8 text file on your device.',
-      fileHeader: 'Request Draft — Rajan Naik, MLA · Nalasopara',
+      fileHeader: 'Feedback Draft — Rajan Naik, MLA · Nalasopara',
       fileLocation: 'Location or nearby landmark',
       fileWhen: 'When the issue began',
       fileIssue: 'Issue and help needed',
@@ -673,7 +973,7 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       meetingsTitle: 'Public Meetings & Journey',
       meetingsIntro: 'Available verified records of public life, meetings, and elections for Nalasopara constituency.',
       workshopsTitle: 'Workshops & Civic Participation',
-      workshopsIntro: 'Community workshops, health initiatives, and public discussions captured across the 56-photo archive.',
+      workshopsIntro: 'Community workshops, health initiatives, and public discussions captured across the 55-photo archive.',
       pressTitle: 'Press Interactions',
       pressIntro: 'Press gatherings and briefings documenting local infrastructure and civic issues.',
       openSectionPhotos: 'View photos in this section',

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
 import type { CompactLang } from '../../data/compactManifest';
 import type { CompactDictionary } from '../../data/compactTranslations';
@@ -10,96 +10,214 @@ interface CompactHeroProps {
   t: CompactDictionary;
   entered: boolean;
   motionPaused: boolean;
+  scrollOffsetPx?: number;
   onToggleMotion: () => void;
   onOpenManogat: () => void;
   onScrollNext: () => void;
+  onHoverWallPhoto?: (photoId: string | null) => void;
+  onClickWallPhoto?: (viewerIndex: number) => void;
+}
+
+function renderSplitPhrase(text: string, isRight: boolean, phraseKey: number, inline = false) {
+  const words = text.trim().split(/\s+/);
+  return (
+    <span
+      key={`${phraseKey}-${isRight ? 'east' : 'west'}-${inline ? 'm' : 'd'}`}
+      className={
+        inline
+          ? 'inline-flex flex-wrap items-center justify-center gap-x-1.5 leading-[1.24]'
+          : 'flex flex-col items-center gap-0.5 leading-[1.08]'
+      }
+      style={{
+        textShadow:
+          '0 3px 22px rgba(9, 21, 34, 0.98), 0 0 10px rgba(9, 21, 34, 0.88), 0 1px 3px rgba(0, 0, 0, 0.72)',
+      }}
+    >
+      {words.map((word, idx) => {
+        const isHighlight = idx === words.length - 1;
+        return (
+          <span
+            key={`${phraseKey}-${idx}-${word}`}
+            className={`rn-phrase-word rn-body font-bold tracking-normal ${
+              isHighlight ? 'text-[#FFD493]' : 'text-[#FFFFFF]'
+            }`}
+            style={{ animationDelay: `${(isRight ? 120 : 0) + idx * 90}ms` }}
+          >
+            {word}
+          </span>
+        );
+      })}
+    </span>
+  );
 }
 
 /**
- * Approved full-screen homepage matching PDF Page 01:
- * Designation -> Name -> Exact Namaste Portrait in golden radial arch ->
- * Fixed untranslated Marathi slogan -> Single deep-green "Read My Message" CTA.
- * Forbidden: Track Local Work, Contact the Office, extra buttons or stat banners.
+ * Full-screen homepage hero:
+ * - 88% moving photo wall behind Midnight Navy vignette (NO white glow, NO blur boxes)
+ * - Centered transparent Smiling Namaste portrait (~8% larger) with gradual bottom alpha mask
+ * - Subtle parallax offset linked to scroll without hijacking native scrolling
+ * - Animated side phrases flanking portrait on desktop and stacked cleanly in normal flow on mobile (zero overlap!)
+ * - Fixed untranslated Marathi slogan across all languages
+ * - Single primary Read My Message CTA
  */
 export const CompactHero: React.FC<CompactHeroProps> = ({
   lang,
   t,
   entered,
   motionPaused,
+  scrollOffsetPx = 0,
   onToggleMotion,
   onOpenManogat,
   onScrollNext,
+  onHoverWallPhoto,
+  onClickWallPhoto,
 }) => {
   const isEnglish = lang === 'en';
+  const [phraseIdx, setPhraseIdx] = useState(0);
+
+  useEffect(() => {
+    if (motionPaused) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setPhraseIdx((i) => (i + 1) % t.heroPhrases.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [motionPaused, t.heroPhrases.length]);
+
+  const currentPair = t.heroPhrases[phraseIdx] ?? t.heroPhrases[0];
+
+  // Subtle GPU-only parallax while hero is on screen
+  const clampedScroll = Math.max(0, Math.min(480, scrollOffsetPx));
+  const headingParallaxY = motionPaused ? 0 : clampedScroll * -0.1;
+  const portraitParallaxY = motionPaused ? 0 : clampedScroll * 0.06;
+
+  const findWallTileAtPoint = (clientX: number, clientY: number): HTMLElement | null => {
+    const tiles = document.querySelectorAll<HTMLElement>('.rn-wall-tile[data-wall-photo-id]');
+    for (const tile of tiles) {
+      const rect = tile.getBoundingClientRect();
+      if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
+        return tile;
+      }
+    }
+    return null;
+  };
+
+  const handleHeroPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (!onHoverWallPhoto || e.pointerType !== 'mouse') return;
+    const target = e.target as HTMLElement;
+    if (target.closest('button, a')) {
+      onHoverWallPhoto(null);
+      return;
+    }
+    const tile = findWallTileAtPoint(e.clientX, e.clientY);
+    onHoverWallPhoto(tile?.dataset.wallPhotoId ?? null);
+  };
+
+  const handleHeroClick = (e: React.MouseEvent<HTMLElement>) => {
+    if (!onClickWallPhoto) return;
+    const target = e.target as HTMLElement;
+    if (target.closest('button, a')) return;
+    const tile = findWallTileAtPoint(e.clientX, e.clientY);
+    if (tile?.dataset.viewerIndex) {
+      const idx = Number(tile.dataset.viewerIndex);
+      if (Number.isFinite(idx)) onClickWallPhoto(idx);
+    }
+  };
 
   return (
     <section
       id="home"
-      className="rn-screen flex flex-col items-center justify-center"
+      className="rn-hero-screen flex flex-col items-center justify-center"
       data-entered={entered ? 'true' : 'false'}
       data-testid="compact-hero"
+      onPointerMove={handleHeroPointerMove}
+      onPointerLeave={() => onHoverWallPhoto?.(null)}
+      onClick={handleHeroClick}
     >
-      {/* White radial scrim keeping the moving 4x14 photo wall vibrant at the edges */}
+      {/* Midnight Navy vignette keeping 88% moving photo wall rich and readable */}
       <div className="rn-hero-wash" aria-hidden="true" />
 
-      {/* Centered portrait composition */}
-      <div className="relative z-10 flex h-full w-full max-w-[1160px] flex-col items-center justify-between px-4 pb-6 pt-5 md:px-8 md:pb-8 md:pt-7">
-        {/* Top block: Designation + Name */}
-        <div className="flex flex-col items-center text-center">
+      <div className="relative z-10 flex w-full max-w-[1320px] flex-1 flex-col items-center justify-between px-4 pb-16 pt-5 md:px-10 md:pb-9 md:pt-7">
+        {/* Top block: Designation + Main Name */}
+        <div
+          className="flex flex-col items-center text-center will-change-transform"
+          style={{ transform: `translate3d(0, ${headingParallaxY.toFixed(1)}px, 0)` }}
+        >
           <div
             className="rn-enter-item flex items-center gap-3 md:gap-4"
             style={{ transitionDelay: '0ms' }}
           >
             <span
-              className="h-[1px] w-7 bg-gradient-to-r from-transparent to-[#AD813D] md:w-12"
+              className="h-[1px] w-7 bg-gradient-to-r from-transparent to-[#FFD493]/85 md:w-12"
               aria-hidden="true"
             />
             <p
-              className="rn-body text-[12px] font-semibold tracking-[0.14em] text-[#544023] md:text-[13.5px]"
-              style={{ textShadow: '0 1px 10px rgba(255,255,255,0.92)' }}
+              className="rn-body text-[12px] font-semibold tracking-[0.14em] text-[#FFF3DC] md:text-[13.5px]"
+              style={{ textShadow: '0 2px 10px rgba(9, 21, 34, 0.85)' }}
             >
               {t.designation}
             </p>
             <span
-              className="h-[1px] w-7 bg-gradient-to-l from-transparent to-[#AD813D] md:w-12"
+              className="h-[1px] w-7 bg-gradient-to-l from-transparent to-[#FFD493]/85 md:w-12"
               aria-hidden="true"
             />
           </div>
 
           <h1
-            className="rn-display rn-deva-safe rn-enter-item mt-1.5 text-center font-semibold text-[#142F26] md:mt-2"
+            className="rn-display rn-deva-safe rn-enter-item mt-1 text-center font-bold text-[#FFFFFF] md:mt-1.5"
             style={{
               fontSize: isEnglish
-                ? 'clamp(44px, 11vw, 64px)'
-                : 'clamp(44px, 11.4vw, 62px)',
-              textShadow: '0 2px 16px rgba(255,255,255,0.75)',
-              transitionDelay: '110ms',
+                ? 'clamp(40px, 10vw, 62px)'
+                : 'clamp(42px, 11vw, 62px)',
+              textShadow: '0 4px 20px rgba(9, 21, 34, 0.72)',
+              transitionDelay: '100ms',
             }}
           >
             {isEnglish ? (
-              <span className="inline-flex flex-wrap items-baseline justify-center gap-x-3.5 md:text-[clamp(68px,8.6vh,112px)]">
-                <span className="text-[#104D3E]">{t.firstName}</span>
-                <span className="italic font-semibold text-[#A94D1C]">{t.lastName}</span>
+              <span className="inline-flex flex-wrap items-baseline justify-center gap-x-3 md:text-[clamp(62px,7.8vh,104px)]">
+                <span className="text-[#FFFFFF]">{t.firstName}</span>
+                <span className="font-semibold italic text-[#FFD493]">{t.lastName}</span>
               </span>
             ) : (
-              <span className="text-[#142F26] md:text-[clamp(68px,8.8vh,114px)]">{t.fullName}</span>
+              <span className="text-[#FFFFFF] md:text-[clamp(64px,8.2vh,110px)]">{t.fullName}</span>
             )}
           </h1>
+
+          {/* Mobile-only animated phrase strip in normal flow so it NEVER overlaps the portrait */}
+          <div
+            className="rn-enter-item mt-2 flex min-h-[26px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14.5px] sm:text-[15.5px] md:hidden"
+            style={{ transitionDelay: '180ms' }}
+            aria-live="off"
+          >
+            {renderSplitPhrase(currentPair[0], false, phraseIdx, true)}
+            <span className="text-[#BE9258]" aria-hidden="true">·</span>
+            {renderSplitPhrase(currentPair[1], true, phraseIdx, true)}
+          </div>
         </div>
 
-        {/* Center block: Golden radial arch + exact transparent Namaste portrait */}
-        <div className="relative flex min-h-0 flex-1 w-full items-end justify-center pt-2">
+        {/* Center block: Desktop side phrases flanking larger Smiling Namaste cutout */}
+        <div className="relative flex min-h-0 w-full flex-1 items-end justify-center pt-2 md:pt-1">
+          {/* Desktop left phrase */}
           <div
-            className="rn-enter-arch relative flex h-full max-h-[50dvh] w-auto items-end justify-center md:max-h-[55dvh]"
+            className="rn-enter-item pointer-events-none hidden md:flex md:w-[240px] md:shrink-0 md:items-center md:justify-center md:self-center md:pb-8 lg:w-[280px]"
             style={{
-              aspectRatio: '3 / 3.45',
+              fontSize: 'clamp(22px, 2.5vw, 32px)',
               transitionDelay: '220ms',
             }}
+            aria-live="off"
           >
-            <div
-              className="rn-hero-arch pointer-events-none absolute inset-x-[-2%] bottom-[2%] top-[2%]"
-              aria-hidden="true"
-            />
+            {renderSplitPhrase(currentPair[0], false, phraseIdx)}
+          </div>
+
+          {/* Centered transparent Smiling Namaste portrait (~8% larger with smooth bottom fade) */}
+          <div
+            className="relative flex h-[44dvh] max-h-[420px] w-auto shrink-0 items-end justify-center sm:h-[48dvh] md:h-[58dvh] md:max-h-[590px] lg:h-[62dvh] lg:max-h-[640px] will-change-transform"
+            style={{ transform: `translate3d(0, ${portraitParallaxY.toFixed(1)}px, 0)` }}
+          >
             <img
               src={HERO_CUTOUT_PATH}
               alt={t.fullName}
@@ -108,24 +226,36 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
               fetchPriority="high"
               decoding="async"
               draggable={false}
-              className="rn-enter-portrait rn-hero-portrait-mask relative z-10 h-full w-auto max-w-none select-none object-contain object-bottom"
-              style={{ transitionDelay: '320ms' }}
+              className="rn-enter-portrait rn-hero-portrait-mask relative z-10 h-full w-auto max-w-[92vw] select-none object-contain object-bottom md:max-w-none"
+              style={{ transitionDelay: '200ms' }}
             />
+          </div>
+
+          {/* Desktop right phrase */}
+          <div
+            className="rn-enter-item pointer-events-none hidden md:flex md:w-[240px] md:shrink-0 md:items-center md:justify-center md:self-center md:pb-8 lg:w-[280px]"
+            style={{
+              fontSize: 'clamp(22px, 2.5vw, 32px)',
+              transitionDelay: '260ms',
+            }}
+            aria-live="off"
+          >
+            {renderSplitPhrase(currentPair[1], true, phraseIdx)}
           </div>
         </div>
 
-        {/* Bottom block: FIXED Marathi slogan + SINGLE primary CTA */}
-        <div className="relative z-20 flex flex-col items-center gap-3.5 pb-1 pt-2 md:gap-4 md:pb-2 md:pt-3">
-          <div className="rn-enter-item" style={{ transitionDelay: '480ms' }}>
-            <FixedMarathiSlogan className="text-[clamp(22px,6.1vw,30px)] md:text-[clamp(28px,3.6vh,40px)]" />
+        {/* Bottom block: FIXED untranslated Marathi slogan + Read My Message CTA */}
+        <div className="relative z-20 flex flex-col items-center gap-3 pb-1 pt-2 md:gap-4 md:pb-1 md:pt-2.5">
+          <div className="rn-enter-item text-center" style={{ transitionDelay: '360ms' }}>
+            <FixedMarathiSlogan className="text-[clamp(22px,6vw,30px)] md:text-[clamp(28px,3.6vh,40px)]" />
           </div>
 
-          <div className="rn-enter-item" style={{ transitionDelay: '620ms' }}>
+          <div className="rn-enter-item" style={{ transitionDelay: '460ms' }}>
             <button
               type="button"
               onClick={onOpenManogat}
               data-testid="hero-read-message-btn"
-              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#104D3E] px-6 py-2.5 text-[14px] font-medium text-white shadow-[0_10px_24px_rgba(16,77,62,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#093D30] hover:shadow-[0_14px_30px_rgba(9,61,48,0.34)] active:translate-y-0 md:min-h-[46px] md:px-7 md:text-[15px]"
+              className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#091B35] px-6 py-2.5 text-[14.5px] font-semibold text-[#FFFFFF] shadow-[0_12px_28px_rgba(9,21,34,0.44)] ring-1 ring-[#FFD493]/35 transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#A94308] hover:shadow-[0_14px_30px_rgba(169,67,8,0.42)] active:translate-y-0 md:min-h-[48px] md:px-7 md:text-[15px]"
             >
               <span>{t.heroCta}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -134,30 +264,30 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
         </div>
       </div>
 
-      {/* Bottom-left circular scroll arrow */}
+      {/* Bottom-left circular white scroll arrow (min 44px touch target) */}
       <button
         type="button"
         onClick={onScrollNext}
         aria-label={t.aria.scrollDown}
         data-testid="hero-scroll-down-btn"
-        className="rn-icon-circle fixed-none absolute bottom-4 left-4 z-20 h-10 w-10 md:bottom-6 md:left-10 md:h-11 md:w-11"
+        className="rn-icon-circle absolute bottom-4 left-4 z-20 h-11 w-11 md:bottom-6 md:left-10"
       >
-        <ArrowDown className="h-4 w-4" strokeWidth={1.9} />
+        <ArrowDown className="h-4 w-4" strokeWidth={2} />
       </button>
 
-      {/* Bottom-right circular motion pause/resume button */}
+      {/* Bottom-right circular white motion pause/resume button (min 44px touch target) */}
       <button
         type="button"
         onClick={onToggleMotion}
         aria-label={motionPaused ? t.aria.resumeMotion : t.aria.pauseMotion}
         aria-pressed={motionPaused}
         data-testid="hero-motion-toggle-btn"
-        className="rn-icon-circle absolute bottom-4 right-4 z-20 h-10 w-10 md:bottom-6 md:right-10 md:h-11 md:w-11"
+        className="rn-icon-circle absolute bottom-4 right-4 z-20 h-11 w-11 md:bottom-6 md:right-10"
       >
         {motionPaused ? (
-          <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={1.9} />
+          <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
         ) : (
-          <Pause className="h-4 w-4" strokeWidth={1.9} />
+          <Pause className="h-4 w-4" strokeWidth={2} />
         )}
       </button>
     </section>

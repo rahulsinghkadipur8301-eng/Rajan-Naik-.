@@ -25,7 +25,7 @@ export default defineConfig(() => {
           name: 'Rajan Naik',
           short_name: 'Rajan Naik',
           description:
-            'राजन नाईक, आमदार · नालासोपारा — स्थानिक विकास कामे, सार्वजनिक जीवनातील वाटचाल आणि ५६ मूळ छायाचित्रांचा डिजिटल संग्रह.',
+            'राजन नाईक, आमदार · नालासोपारा — स्थानिक विकास कामे, सार्वजनिक जीवनातील वाटचाल आणि ५५ मूळ छायाचित्रांचा डिजिटल संग्रह.',
           theme_color: '#FFFFFF',
           background_color: '#FFFFFF',
           display: 'standalone',
@@ -61,7 +61,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'rajan-naik-v3-compact',
+          cacheId: 'rajan-naik-v4-navy',
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,

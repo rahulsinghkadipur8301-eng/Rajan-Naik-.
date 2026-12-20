@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   COMPACT_PHOTO_BY_NUM,
   type CompactLang,
   type CompactPhotoItem,
   type CompactSectionDef,
 } from '../../data/compactManifest';
-import type { CompactDictionary } from '../../data/compactTranslations';
+import { HIGHLIGHT_WORD_PATTERN, type CompactDictionary } from '../../data/compactTranslations';
 import { PhotoRow } from './PhotoRow';
 
 export type InfoStripTopic =
@@ -17,68 +17,47 @@ interface EditorialSectionProps {
   lang: CompactLang;
   t: CompactDictionary;
   inView: boolean;
+  isActive: boolean;
+  globalPaused: boolean;
   onSelectPhoto: (photo: CompactPhotoItem, triggerEl: HTMLElement) => void;
   onOpenInfoTopic: (topic: InfoStripTopic) => void;
 }
 
-function useResponsivePhotoBounds() {
-  const [bounds, setBounds] = useState(() => {
-    if (typeof window === 'undefined') {
-      return { maxRowHeight: 205, gapPx: 10, isMobile: false };
+/**
+ * Wraps key editorial words in Burnt Saffron (#A94308).
+ */
+function renderHighlightedParagraph(text: string): React.ReactNode {
+  const parts = text.split(HIGHLIGHT_WORD_PATTERN);
+  return parts.map((part, idx) => {
+    if (!part) return null;
+    if (HIGHLIGHT_WORD_PATTERN.test(part)) {
+      return (
+        <strong key={idx} className="font-bold text-[#A94308]">
+          {part}
+        </strong>
+      );
     }
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const isMobile = vw < 768;
-    if (isMobile) {
-      return {
-        maxRowHeight: Math.max(82, Math.min(138, Math.round(vh * 0.165))),
-        gapPx: 6,
-        isMobile: true,
-      };
-    }
-    return {
-      maxRowHeight: Math.max(125, Math.min(242, Math.round((vh - 68) * 0.275))),
-      gapPx: 10,
-      isMobile: false,
-    };
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
   });
-
-  useEffect(() => {
-    const update = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const isMobile = vw < 768;
-      if (isMobile) {
-        setBounds({
-          maxRowHeight: Math.max(82, Math.min(138, Math.round(vh * 0.165))),
-          gapPx: 6,
-          isMobile: true,
-        });
-      } else {
-        setBounds({
-          maxRowHeight: Math.max(125, Math.min(242, Math.round((vh - 68) * 0.275))),
-          gapPx: 10,
-          isMobile: false,
-        });
-      }
-    };
-    window.addEventListener('resize', update, { passive: true });
-    return () => window.removeEventListener('resize', update);
-  }, []);
-
-  return bounds;
 }
 
+/**
+ * Editorial section with natural document flow on mobile (zero fixed heights, zero clipping, zero overlap):
+ * - Mobile order: Heading -> Subheading 1 -> Paragraph 1 -> Photo group 1 -> Subheading 2 -> Paragraph 2 -> Photo group 2 -> Bottom links
+ * - Desktop order: ~65% written content / ~35% foreground 2-photo slideshow alternating (Row 2 flips left/right)
+ * - ZERO white text cards, ZERO backdrop blur panels, sits directly over the 40% moving photo wall on #FCFAF6.
+ */
 export const EditorialSection: React.FC<EditorialSectionProps> = ({
   section,
   lang,
   t,
   inView,
+  isActive,
+  globalPaused,
   onSelectPhoto,
   onOpenInfoTopic,
 }) => {
   const copy = t.sections[section.id];
-  const { maxRowHeight, gapPx } = useResponsivePhotoBounds();
 
   const row1Photos = useMemo(
     () =>
@@ -104,119 +83,126 @@ export const EditorialSection: React.FC<EditorialSectionProps> = ({
       data-testid={`editorial-section-${section.number}`}
       aria-labelledby={`heading-${section.id}`}
     >
-      {/* Delicate white/ivory reading veil so moving background wall stays softly visible */}
-      <div className="rn-section-wash" aria-hidden="true" />
-
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1320px] flex-col justify-between px-4 py-4 md:px-10 md:py-7 lg:px-12">
-        {/* Section Title Header: Number + Serif Title + Drawing Gold Hairline */}
-        <header className="rn-reveal-copy shrink-0 pt-1 md:pt-3">
-          <div className="flex items-baseline gap-2.5 md:gap-3.5">
-            <span className="shrink-0 text-[16px] font-semibold tabular-nums text-[#DF621D] md:text-[21px]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-col gap-6 px-4 py-10 sm:px-6 md:gap-8 md:px-10 md:py-12 lg:gap-10 lg:px-12 lg:py-14">
+        {/* Section Header: Animated copper number + wrapping Navy heading + animated Gold hairline */}
+        <header className="min-w-0 w-full">
+          <div className="flex items-start gap-2.5 sm:items-center md:gap-4">
+            <span className="rn-display rn-reveal-num shrink-0 pt-0.5 text-[24px] font-semibold italic tabular-nums text-[#A94308] sm:pt-0 md:text-[34px] lg:text-[40px]">
               {section.number}
             </span>
             <h2
               id={`heading-${section.id}`}
-              className="rn-display rn-deva-safe font-medium text-[#142F26]"
-              style={{
-                fontSize: 'clamp(22px, 5.8vw, 31px)',
-              }}
+              className="rn-display rn-deva-safe rn-text-over-wall rn-section-h2 rn-reveal-copy min-w-0 flex-1 font-bold text-[#091B35]"
             >
-              <span className="md:text-[clamp(30px,4.1vh,48px)]">{copy.title}</span>
+              {copy.title}
             </h2>
+            <span
+              className="rn-reveal-line hidden h-[1.5px] min-w-[64px] max-w-[260px] flex-1 bg-gradient-to-r from-[#BE9258] via-[#EF791B]/45 to-transparent lg:block"
+              aria-hidden="true"
+            />
           </div>
           <div
-            className="rn-reveal-line mt-1.5 h-[1px] w-full bg-gradient-to-r from-[#AD813D]/60 via-[#D7A659]/35 to-transparent md:mt-2.5 md:max-w-[54%]"
+            className="rn-reveal-line mt-2.5 h-[1.5px] w-full bg-gradient-to-r from-[#BE9258]/85 via-[#EF791B]/35 to-transparent lg:hidden"
             aria-hidden="true"
           />
         </header>
 
-        {/* Two Alternating Editorial Story Rows */}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-evenly gap-3 py-1 md:gap-4 md:py-3">
-          {/* ROW 1 — Desktop: 40% text left / 60% 4 photos right */}
-          <div className="grid min-w-0 grid-cols-1 items-center gap-2.5 md:grid-cols-12 md:gap-7">
-            <div className="rn-reveal-copy min-w-0 md:col-span-5 md:pr-4" style={{ transitionDelay: '60ms' }}>
-              <h3 className="rn-display rn-deva-safe text-[17.5px] font-semibold text-[#142F26] md:text-[clamp(21px,2.5vh,28px)]">
+        {/* Two Alternating Story Rows — natural vertical stack on mobile, 65/35 grid on desktop */}
+        <div className="flex w-full min-w-0 flex-col gap-8 md:gap-10 lg:gap-11">
+          {/* ROW 1: Text left (65%) / Photo group 1 right (35%) */}
+          <div className="grid w-full min-w-0 grid-cols-1 items-center gap-4 md:gap-7 lg:grid-cols-[62fr_38fr] lg:gap-10">
+            <div className="rn-reveal-copy min-w-0" style={{ transitionDelay: '70ms' }}>
+              <h3 className="rn-h3 rn-deva-safe rn-text-over-wall rn-section-h3 font-bold text-[#172E50]">
                 {copy.row1Heading}
               </h3>
-              <p className="rn-body mt-1 text-[13px] text-[#36473F] md:mt-2 md:text-[clamp(14.5px,1.8vh,18px)]">
-                {copy.row1Body}
+              <p className="rn-body rn-text-over-wall rn-section-p mt-2 font-medium text-[#111827] md:mt-3">
+                {renderHighlightedParagraph(copy.row1Body)}
               </p>
             </div>
-            <div className="min-w-0 w-full md:col-span-7">
+            <div className="rn-reveal-photo w-full min-w-0" style={{ transitionDelay: '130ms' }}>
               <PhotoRow
                 photos={row1Photos}
                 lang={lang}
-                rowSide="right"
                 openLabel={t.aria.openPhoto}
-                maxRowHeight={maxRowHeight}
-                gapPx={gapPx}
+                prevLabel={t.aria.prevPhoto}
+                nextLabel={t.aria.nextPhoto}
+                pauseSlideshowLabel={t.aria.pauseSlideshow}
+                resumeSlideshowLabel={t.aria.resumeSlideshow}
+                active={isActive || inView}
+                globalPaused={globalPaused}
                 onSelectPhoto={onSelectPhoto}
               />
             </div>
           </div>
 
-          {/* Hairline divider */}
+          {/* Subtle champagne-gold hairline separator */}
           <div
-            className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#AD813D]/26 to-transparent"
+            className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#BE9258]/40 to-transparent"
             aria-hidden="true"
           />
 
-          {/* ROW 2 — Desktop: 60% 4 photos left / 40% text right (stacked text-first on mobile per PDF!) */}
-          <div className="grid min-w-0 grid-cols-1 items-center gap-2.5 md:grid-cols-12 md:gap-7">
-            <div className="order-2 min-w-0 w-full md:order-1 md:col-span-7">
+          {/* ROW 2: Photo group 2 left (35%) / Text right (65%) on desktop; Text -> Photos on mobile */}
+          <div className="grid w-full min-w-0 grid-cols-1 items-center gap-4 md:gap-7 lg:grid-cols-[38fr_62fr] lg:gap-10">
+            <div
+              className="rn-reveal-photo order-2 w-full min-w-0 lg:order-1"
+              style={{ transitionDelay: '150ms' }}
+            >
               <PhotoRow
                 photos={row2Photos}
                 lang={lang}
-                rowSide="left"
                 openLabel={t.aria.openPhoto}
-                maxRowHeight={maxRowHeight}
-                gapPx={gapPx}
+                prevLabel={t.aria.prevPhoto}
+                nextLabel={t.aria.nextPhoto}
+                pauseSlideshowLabel={t.aria.pauseSlideshow}
+                resumeSlideshowLabel={t.aria.resumeSlideshow}
+                active={isActive || inView}
+                globalPaused={globalPaused}
                 onSelectPhoto={onSelectPhoto}
               />
             </div>
             <div
-              className="rn-reveal-copy order-1 min-w-0 md:order-2 md:col-span-5 md:pl-4"
-              style={{ transitionDelay: '120ms' }}
+              className="rn-reveal-copy order-1 min-w-0 lg:order-2"
+              style={{ transitionDelay: '110ms' }}
             >
-              <h3 className="rn-display rn-deva-safe text-[17.5px] font-semibold text-[#142F26] md:text-[clamp(21px,2.5vh,28px)]">
+              <h3 className="rn-h3 rn-deva-safe rn-text-over-wall rn-section-h3 font-bold text-[#172E50]">
                 {copy.row2Heading}
               </h3>
-              <p className="rn-body mt-1 text-[13px] text-[#36473F] md:mt-2 md:text-[clamp(14.5px,1.8vh,18px)]">
-                {copy.row2Body}
+              <p className="rn-body rn-text-over-wall rn-section-p mt-2 font-medium text-[#111827] md:mt-3">
+                {renderHighlightedParagraph(copy.row2Body)}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Optional subtle bottom strip on Section 02 & Section 04 matching PDF Pages 03 & 05 */}
+        {/* Optional bottom project / public-life links — always in normal flow below BOTH photo groups */}
         {section.hasBottomStrip === 'projects' && (
           <div
-            className="rn-reveal-copy shrink-0 border-t border-[#AD813D]/25 pt-2 md:pt-3"
-            style={{ transitionDelay: '220ms' }}
+            className="rn-reveal-copy rn-text-over-wall w-full border-t border-[#BE9258]/35 pt-4"
+            style={{ transitionDelay: '180ms' }}
           >
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] md:gap-x-4 md:text-[13px]">
-              <span className="font-semibold text-[#142F26]">{t.section02Strip.label}</span>
-              <span className="text-[#AD813D]/60" aria-hidden="true">|</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14.5px] md:text-[15.5px]">
+              <span className="font-bold text-[#091B35]">{t.section02Strip.label}</span>
+              <span className="hidden text-[#BE9258] sm:inline" aria-hidden="true">|</span>
               <button
                 type="button"
                 onClick={() => onOpenInfoTopic({ kind: 'project', key: 'achhole' })}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[#36473F] underline-offset-4 transition-colors hover:text-[#A94D1C] hover:underline"
+                className="inline-flex min-h-[38px] cursor-pointer items-center border-0 bg-transparent p-0 font-semibold text-[#172E50] underline decoration-[#BE9258]/55 underline-offset-4 transition-colors hover:text-[#A94308] hover:decoration-[#EF791B]"
               >
                 {t.section02Strip.achhole}
               </button>
-              <span className="text-[#AD813D]/60" aria-hidden="true">|</span>
+              <span className="hidden text-[#BE9258] sm:inline" aria-hidden="true">|</span>
               <button
                 type="button"
                 onClick={() => onOpenInfoTopic({ kind: 'project', key: 'flyovers' })}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[#36473F] underline-offset-4 transition-colors hover:text-[#A94D1C] hover:underline"
+                className="inline-flex min-h-[38px] cursor-pointer items-center border-0 bg-transparent p-0 font-semibold text-[#172E50] underline decoration-[#BE9258]/55 underline-offset-4 transition-colors hover:text-[#A94308] hover:decoration-[#EF791B]"
               >
                 {t.section02Strip.flyovers}
               </button>
-              <span className="text-[#AD813D]/60" aria-hidden="true">|</span>
+              <span className="hidden text-[#BE9258] sm:inline" aria-hidden="true">|</span>
               <button
                 type="button"
                 onClick={() => onOpenInfoTopic({ kind: 'project', key: 'dp' })}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[#36473F] underline-offset-4 transition-colors hover:text-[#A94D1C] hover:underline"
+                className="inline-flex min-h-[38px] cursor-pointer items-center border-0 bg-transparent p-0 font-semibold text-[#172E50] underline decoration-[#BE9258]/55 underline-offset-4 transition-colors hover:text-[#A94308] hover:decoration-[#EF791B]"
               >
                 {t.section02Strip.dp}
               </button>
@@ -226,32 +212,32 @@ export const EditorialSection: React.FC<EditorialSectionProps> = ({
 
         {section.hasBottomStrip === 'public-life' && (
           <div
-            className="rn-reveal-copy shrink-0 border-t border-[#AD813D]/25 pt-2 md:pt-3"
-            style={{ transitionDelay: '220ms' }}
+            className="rn-reveal-copy rn-text-over-wall w-full border-t border-[#BE9258]/35 pt-4"
+            style={{ transitionDelay: '180ms' }}
           >
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] md:gap-x-4 md:text-[13px]">
-              <span className="font-semibold text-[#142F26]">{t.section04Strip.label}</span>
-              <span className="text-[#AD813D]/60" aria-hidden="true">|</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14.5px] md:text-[15.5px]">
+              <span className="font-bold text-[#091B35]">{t.section04Strip.label}</span>
+              <span className="hidden text-[#BE9258] sm:inline" aria-hidden="true">|</span>
               <button
                 type="button"
                 onClick={() => onOpenInfoTopic({ kind: 'public-life', key: 'meetings' })}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[#36473F] underline-offset-4 transition-colors hover:text-[#A94D1C] hover:underline"
+                className="inline-flex min-h-[38px] cursor-pointer items-center border-0 bg-transparent p-0 font-semibold text-[#172E50] underline decoration-[#BE9258]/55 underline-offset-4 transition-colors hover:text-[#A94308] hover:decoration-[#EF791B]"
               >
                 {t.section04Strip.meetings}
               </button>
-              <span className="text-[#AD813D]/60" aria-hidden="true">|</span>
+              <span className="hidden text-[#BE9258] sm:inline" aria-hidden="true">|</span>
               <button
                 type="button"
                 onClick={() => onOpenInfoTopic({ kind: 'public-life', key: 'workshops' })}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[#36473F] underline-offset-4 transition-colors hover:text-[#A94D1C] hover:underline"
+                className="inline-flex min-h-[38px] cursor-pointer items-center border-0 bg-transparent p-0 font-semibold text-[#172E50] underline decoration-[#BE9258]/55 underline-offset-4 transition-colors hover:text-[#A94308] hover:decoration-[#EF791B]"
               >
                 {t.section04Strip.workshops}
               </button>
-              <span className="text-[#AD813D]/60" aria-hidden="true">|</span>
+              <span className="hidden text-[#BE9258] sm:inline" aria-hidden="true">|</span>
               <button
                 type="button"
                 onClick={() => onOpenInfoTopic({ kind: 'public-life', key: 'press' })}
-                className="cursor-pointer border-0 bg-transparent p-0 text-[#36473F] underline-offset-4 transition-colors hover:text-[#A94D1C] hover:underline"
+                className="inline-flex min-h-[38px] cursor-pointer items-center border-0 bg-transparent p-0 font-semibold text-[#172E50] underline decoration-[#BE9258]/55 underline-offset-4 transition-colors hover:text-[#A94308] hover:decoration-[#EF791B]"
               >
                 {t.section04Strip.press}
               </button>

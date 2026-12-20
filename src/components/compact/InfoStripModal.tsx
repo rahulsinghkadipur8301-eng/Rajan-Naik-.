@@ -65,7 +65,7 @@ export const InfoStripModal: React.FC<InfoStripModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[185] flex items-center justify-center bg-[#0B1C17]/48 p-4 backdrop-blur-[9px]"
+      className="fixed inset-0 z-[185] flex items-center justify-center bg-[#091522]/60 p-4 backdrop-blur-[9px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -73,20 +73,20 @@ export const InfoStripModal: React.FC<InfoStripModalProps> = ({
       data-testid="info-strip-modal"
     >
       <div
-        className="rn-modal-in relative flex max-h-[82dvh] w-full max-w-[540px] flex-col overflow-hidden rounded-[20px] border border-[#AD813D]/26 bg-[#FAF9F6] text-[#142F26] shadow-[0_26px_64px_rgba(0,0,0,0.34)]"
+        className="rn-modal-in relative flex max-h-[82dvh] w-full max-w-[540px] flex-col overflow-hidden rounded-[20px] border border-[#BE9258]/36 bg-[#FCFAF6] text-[#091B35] shadow-[0_26px_64px_rgba(9,21,34,0.42)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-[#AD813D]/22 bg-white px-5 py-4">
-          <h2 id="info-strip-title" className="rn-display rn-deva-safe text-[20px] font-semibold md:text-[23px]">
+        <div className="flex items-center justify-between gap-3 border-b border-[#BE9258]/28 bg-white px-5 py-4">
+          <h2 id="info-strip-title" className="rn-display rn-deva-safe text-[20px] font-bold text-[#091B35] md:text-[23px]">
             {heading}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.infoModal.close}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#142F26]/12 bg-[#FAF9F6] text-[#142F26] hover:bg-[#EFECE4]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#091B35]/14 bg-[#FAF8F4] text-[#091B35] hover:border-[#EF791B]/55"
           >
-            <X className="h-4 w-4" strokeWidth={1.9} />
+            <X className="h-4 w-4" strokeWidth={2} />
           </button>
         </div>
 
@@ -99,32 +99,32 @@ export const InfoStripModal: React.FC<InfoStripModalProps> = ({
                 return (
                   <article
                     key={p.id}
-                    className="rounded-xl border border-[#AD813D]/22 bg-white p-4 shadow-[0_4px_14px_rgba(20,47,38,0.05)]"
+                    className="rounded-xl border border-[#BE9258]/28 bg-white p-4 shadow-[0_4px_14px_rgba(9,27,53,0.06)]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="rn-display text-[16.5px] font-semibold text-[#142F26]">
+                      <h3 className="rn-display text-[17px] font-semibold text-[#091B35]">
                         {p.title[lang]}
                       </h3>
-                      <span className="rounded-full border border-[#104D3E]/25 bg-[#104D3E]/6 px-2.5 py-0.5 text-[11px] font-medium text-[#104D3E]">
+                      <span className="rounded-full border border-[#BE9258]/45 bg-[#FCFAF6] px-2.5 py-0.5 text-[11px] font-semibold text-[#A94308]">
                         {statusLabel}
                       </span>
                     </div>
-                    <p className="rn-body mt-2 text-[13.5px] text-[#36473F]">
+                    <p className="rn-body mt-2 text-[14px] text-[#111827]">
                       {p.description[lang]}
                     </p>
-                    <dl className="mt-3 grid grid-cols-1 gap-1.5 border-t border-[#AD813D]/18 pt-2.5 text-[12px] text-[#36473F] sm:grid-cols-2">
+                    <dl className="mt-3 grid grid-cols-1 gap-1.5 border-t border-[#BE9258]/22 pt-2.5 text-[12.5px] text-[#172E50] sm:grid-cols-2">
                       <div>
-                        <dt className="font-semibold text-[#142F26]">{t.infoModal.localityLabel}</dt>
+                        <dt className="font-semibold text-[#091B35]">{t.infoModal.localityLabel}</dt>
                         <dd>{p.locality[lang]}</dd>
                       </div>
                       {p.responsibleAgency && (
                         <div>
-                          <dt className="font-semibold text-[#142F26]">{t.infoModal.agencyLabel}</dt>
+                          <dt className="font-semibold text-[#091B35]">{t.infoModal.agencyLabel}</dt>
                           <dd>{p.responsibleAgency[lang]}</dd>
                         </div>
                       )}
                       <div>
-                        <dt className="font-semibold text-[#142F26]">{t.infoModal.lastVerifiedLabel}</dt>
+                        <dt className="font-semibold text-[#091B35]">{t.infoModal.lastVerifiedLabel}</dt>
                         <dd className="tabular-nums">{p.lastVerifiedDate}</dd>
                       </div>
                       {firstSource?.url && (
@@ -133,7 +133,7 @@ export const InfoStripModal: React.FC<InfoStripModalProps> = ({
                             href={firstSource.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-[#A94D1C] underline-offset-4 hover:underline"
+                            className="inline-flex items-center gap-1 font-semibold text-[#A94308] underline-offset-4 hover:underline"
                           >
                             <span>{t.infoModal.sourceLink}</span>
                             <ExternalLink className="h-3 w-3" />
@@ -144,11 +144,11 @@ export const InfoStripModal: React.FC<InfoStripModalProps> = ({
                   </article>
                 );
               })}
-              <p className="rn-body text-[11.5px] text-[#36473F]/80">{t.infoModal.verifiedNote}</p>
+              <p className="rn-body text-[12px] text-[#172E50]/85">{t.infoModal.verifiedNote}</p>
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="rn-body text-[13.5px] text-[#36473F]">
+              <p className="rn-body text-[14px] text-[#111827]">
                 {topic.key === 'meetings'
                   ? t.infoModal.meetingsIntro
                   : topic.key === 'workshops'
@@ -156,13 +156,13 @@ export const InfoStripModal: React.FC<InfoStripModalProps> = ({
                     : t.infoModal.pressIntro}
               </p>
 
-              <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[#AD813D]/22 bg-white p-3.5">
+              <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[#BE9258]/28 bg-white p-3.5">
                 {HOME_STATS.map((st) => (
                   <div key={st.index}>
-                    <p className="text-[16px] font-semibold tabular-nums text-[#104D3E]">
+                    <p className="text-[16.5px] font-bold tabular-nums text-[#091B35]">
                       {st.display}
                     </p>
-                    <p className="rn-body text-[11.5px] text-[#36473F]">{st.label[lang]}</p>
+                    <p className="rn-body text-[12px] text-[#172E50]">{st.label[lang]}</p>
                   </div>
                 ))}
               </div>
@@ -171,28 +171,28 @@ export const InfoStripModal: React.FC<InfoStripModalProps> = ({
                 {JOURNEY_CHAPTERS.slice(0, 6).map((ch) => (
                   <div
                     key={ch.id}
-                    className="rounded-lg border border-[#AD813D]/18 bg-white px-3.5 py-2.5"
+                    className="rounded-lg border border-[#BE9258]/22 bg-white px-3.5 py-2.5"
                   >
                     <div className="flex items-baseline gap-2">
-                      <span className="text-[11.5px] font-semibold tabular-nums text-[#DF621D]">
+                      <span className="text-[12px] font-semibold tabular-nums text-[#EF791B]">
                         {ch.dateLabel[lang]}
                       </span>
-                      <span className="rn-body text-[13.5px] font-semibold text-[#142F26]">
+                      <span className="rn-body text-[14px] font-semibold text-[#091B35]">
                         {ch.title[lang]}
                       </span>
                     </div>
-                    <p className="rn-body mt-0.5 text-[12.5px] text-[#36473F]">
+                    <p className="rn-body mt-0.5 text-[13px] text-[#111827]">
                       {ch.description[lang]}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <p className="rn-body text-[12px] text-[#36473F]">
+              <p className="rn-body text-[12.5px] text-[#172E50]">
                 {t.infoModal.officePhoneLabel}:{' '}
                 <a
                   href={`tel:${RAJAN_NAIK_PROFILE.publicPhone}`}
-                  className="font-semibold tabular-nums text-[#104D3E] underline-offset-4 hover:underline"
+                  className="font-semibold tabular-nums text-[#091B35] underline-offset-4 hover:text-[#A94308] hover:underline"
                 >
                   {RAJAN_NAIK_PROFILE.publicPhone}
                 </a>

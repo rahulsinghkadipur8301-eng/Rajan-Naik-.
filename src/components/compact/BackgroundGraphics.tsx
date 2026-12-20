@@ -8,9 +8,10 @@ interface BackgroundGraphicsProps {
 }
 
 /**
- * Lightweight transparent Three.js ambient ribbons (flowing horizontal green & saffron waves
- * echoing PDF Page 01 behind the Namaste portrait) plus delicate corner gold contours.
- * Gracefully falls back to crisp inline SVG if WebGL is unavailable or reduced motion is preferred.
+ * Lightweight transparent Three.js ambient silk curves using ONLY
+ * Midnight Navy (#10243B / #3B4A5F), Premium Saffron (#EA741B / #DF8532),
+ * and Champagne Gold (#B88746) — ZERO green.
+ * Paired with rotating thin ellipse corner motifs matching Rajan_Naik_Navy reference.
  */
 export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
   scrollProgress,
@@ -61,7 +62,6 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
     camera.position.z = 1;
 
-    // Create 18 delicate horizontal ribbon lines (green + saffron/gold harmonic flow)
     const segments = 96;
     const waveGroup = new THREE.Group();
     const lines: {
@@ -71,14 +71,23 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
       freq: number;
       phase: number;
       speed: number;
-      colorType: 'green' | 'saffron' | 'gold';
     }[] = [];
 
-    const totalLines = 18;
+    const totalLines = 16;
+    const palette = [0x091b35, 0x172e50, 0xbe9258, 0xef791b, 0xa94308];
+
     for (let i = 0; i < totalLines; i++) {
       const ratio = i / (totalLines - 1);
-      const isGreen = i < 9;
-      const colorHex = isGreen ? 0x104d3e : i % 3 === 0 ? 0xd7a659 : 0xdf621d;
+      const isNavy = i < 7;
+      const colorHex = isNavy
+        ? i % 2 === 0
+          ? palette[0]
+          : palette[1]
+        : i % 3 === 0
+          ? palette[2]
+          : i % 2 === 0
+            ? palette[3]
+            : palette[4];
       const positions = new Float32Array((segments + 1) * 3);
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -86,19 +95,18 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
       const material = new THREE.LineBasicMaterial({
         color: colorHex,
         transparent: true,
-        opacity: isGreen ? 0.22 - Math.abs(ratio - 0.25) * 0.14 : 0.24 - Math.abs(ratio - 0.72) * 0.14,
+        opacity: isNavy ? 0.18 - Math.abs(ratio - 0.25) * 0.09 : 0.22 - Math.abs(ratio - 0.72) * 0.11,
       });
 
       const line = new THREE.Line(geometry, material);
       waveGroup.add(line);
       lines.push({
         line,
-        baseY: -0.24 + (ratio - 0.5) * 0.28,
-        amp: 0.045 + (i % 5) * 0.011,
-        freq: 2.2 + (i % 4) * 0.45,
-        phase: i * 0.28,
-        speed: isGreen ? 0.34 : 0.28,
-        colorType: isGreen ? 'green' : i % 3 === 0 ? 'gold' : 'saffron',
+        baseY: -0.22 + (ratio - 0.5) * 0.28,
+        amp: 0.042 + (i % 5) * 0.01,
+        freq: 2.0 + (i % 4) * 0.42,
+        phase: i * 0.3,
+        speed: isNavy ? 0.32 : 0.26,
       });
     }
     scene.add(waveGroup);
@@ -108,24 +116,25 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
         const cfg = lines[i];
         const attr = cfg.line.geometry.getAttribute('position') as THREE.BufferAttribute;
         const arr = attr.array as Float32Array;
-        const drift = progress * 0.5;
+        const drift = progress * 0.48;
         for (let s = 0; s <= segments; s++) {
           const u = s / segments;
           const x = -1.08 + u * 2.16;
           const env = Math.sin(u * Math.PI);
           const y =
             cfg.baseY +
-            Math.sin(u * cfg.freq * Math.PI + t * cfg.speed + cfg.phase + drift) * cfg.amp * (0.45 + 0.55 * env) +
-            Math.cos(u * 1.4 * Math.PI - t * 0.22 + cfg.phase * 0.6) * 0.028;
+            Math.sin(u * cfg.freq * Math.PI + t * cfg.speed + cfg.phase + drift) *
+              cfg.amp *
+              (0.45 + 0.55 * env) +
+            Math.cos(u * 1.35 * Math.PI - t * 0.2 + cfg.phase * 0.55) * 0.025;
           arr[s * 3] = x;
           arr[s * 3 + 1] = y;
           arr[s * 3 + 2] = 0;
         }
         attr.needsUpdate = true;
       }
-      // Subtly shift vertical position & opacity as user scrolls past the hero
-      waveGroup.position.y = -progress * 0.14;
-      const targetScale = stateRef.current.heroActive ? 1 : 0.85;
+      waveGroup.position.y = -progress * 0.12;
+      const targetScale = stateRef.current.heroActive ? 0.85 : 1;
       waveGroup.scale.y += (targetScale - waveGroup.scale.y) * 0.06;
     };
 
@@ -150,7 +159,6 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
     };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
 
-    // Draw initial frame
     updateWaveGeometry(0, stateRef.current.scrollProgress);
     renderer.render(scene, camera);
 
@@ -163,7 +171,6 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
       time += dt;
-
       updateWaveGeometry(time, stateRef.current.scrollProgress);
       renderer.render(scene, camera);
     };
@@ -190,29 +197,28 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
       className="pointer-events-none fixed inset-0 z-[4] overflow-hidden"
       aria-hidden="true"
       style={{
-        opacity: heroActive ? 0.92 : 0.34,
+        opacity: heroActive ? 0.24 : 0.42,
         transition: 'opacity 500ms ease',
       }}
     >
-      {/* Subtle static gold corner contours */}
+      {/* Delicate rotating thin ellipse corner motifs (Navy/Copper/Gold) */}
       <svg
-        className="absolute right-0 top-[68px] h-[220px] w-[220px] opacity-35"
-        viewBox="0 0 220 220"
+        className={`absolute -left-24 top-[18%] h-[320px] w-[320px] opacity-30 ${paused ? '' : 'rn-motif-spin'}`}
+        viewBox="0 0 320 320"
         fill="none"
-        style={{ transform: `translate3d(0, ${Math.round(scrollProgress * -18)}px, 0)` }}
       >
-        <path
-          d="M220 20C140 34 74 96 42 190"
-          stroke="#D7A659"
-          strokeWidth="0.9"
-          strokeDasharray="2 3"
-        />
-        <path
-          d="M220 58C158 72 108 118 82 198"
-          stroke="#D7A659"
-          strokeWidth="0.7"
-          opacity="0.65"
-        />
+        <ellipse cx="160" cy="160" rx="140" ry="74" stroke="#BE9258" strokeWidth="0.9" transform="rotate(-24 160 160)" />
+        <ellipse cx="160" cy="160" rx="122" ry="62" stroke="#EF791B" strokeWidth="0.7" transform="rotate(-8 160 160)" />
+        <ellipse cx="160" cy="160" rx="108" ry="52" stroke="#091B35" strokeWidth="0.6" transform="rotate(14 160 160)" opacity="0.45" />
+      </svg>
+
+      <svg
+        className={`absolute -right-24 bottom-[10%] h-[300px] w-[300px] opacity-24 ${paused ? '' : 'rn-motif-spin-reverse'}`}
+        viewBox="0 0 300 300"
+        fill="none"
+      >
+        <ellipse cx="150" cy="150" rx="132" ry="66" stroke="#BE9258" strokeWidth="0.85" transform="rotate(28 150 150)" />
+        <ellipse cx="150" cy="150" rx="112" ry="54" stroke="#EF791B" strokeWidth="0.65" transform="rotate(10 150 150)" />
       </svg>
 
       {useFallback ? (
@@ -223,8 +229,8 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
           fill="none"
         >
           {Array.from({ length: 12 }).map((_, idx) => {
-            const y = 470 + idx * 11;
-            const stroke = idx < 6 ? '#104D3E' : '#DF621D';
+            const y = 460 + idx * 12;
+            const stroke = idx < 5 ? '#091B35' : idx % 2 === 0 ? '#BE9258' : '#EF791B';
             return (
               <path
                 key={idx}

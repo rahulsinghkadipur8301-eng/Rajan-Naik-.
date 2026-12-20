@@ -21,7 +21,13 @@ import {
   RequestDraftModal,
   type RequestDraftState,
 } from './components/compact/RequestDraftModal';
+import {
+  TeamJoinModal,
+  type TeamFormState,
+  type TeamModalMode,
+} from './components/compact/TeamJoinModal';
 import { InfoStripModal } from './components/compact/InfoStripModal';
+import { PrivacyPolicyModal } from './components/compact/PrivacyPolicyModal';
 import { MobileBottomNav } from './components/compact/MobileBottomNav';
 import { ManogatPopup } from './components/modals/ManogatPopup';
 
@@ -58,17 +64,19 @@ export default function App() {
 
   const [motionPaused, setMotionPaused] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrollOffsetPx, setScrollOffsetPx] = useState(0);
   const [activeScreenId, setActiveScreenId] = useState<string>('home');
   const [inViewSections, setInViewSections] = useState<Record<string, boolean>>({});
+  const [hoveredWallPhotoId, setHoveredWallPhotoId] = useState<string | null>(null);
 
   // Manogat welcome popup (auto-opens once per session; does NOT reopen on language switch)
   const [manogatOpen, setManogatOpen] = useState(false);
   const [heroEntered, setHeroEntered] = useState(false);
 
-  // Compact photo viewer
+  // Compact photo viewer (55 approved photos; ID 39 excluded)
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
 
-  // Request draft dialog (session-preserved state)
+  // Feedback draft dialog (session-preserved state)
   const [requestOpen, setRequestOpen] = useState(false);
   const [draft, setDraft] = useState<RequestDraftState>({
     location: '',
@@ -77,10 +85,23 @@ export default function App() {
     reference: '',
   });
 
+  // Join #Teamrajannaik / Feedback modal (session-preserved state)
+  const [teamModalMode, setTeamModalMode] = useState<TeamModalMode | null>(null);
+  const [teamForm, setTeamForm] = useState<TeamFormState>({
+    fullName: '',
+    mobile: '',
+    contact: '',
+    place: '',
+    note: '',
+    consent: false,
+  });
+
   // Info strip modal (verified Section 02 projects & Section 04 public life summary)
   const [infoTopic, setInfoTopic] = useState<InfoStripTopic | null>(null);
 
-  // Check session storage once on mount for automatic Manogat letter welcome
+  // Privacy Policy modal
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+
   useEffect(() => {
     let seen = false;
     try {
@@ -127,58 +148,58 @@ export default function App() {
     setHeroEntered(true);
   }, []);
 
-  // Track scroll progress inside the snap container
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const updateProgress = () => {
-      const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
-      setScrollProgress(Math.max(0, Math.min(1, scroller.scrollTop / maxScroll)));
+    const sectionIds = ['home', ...COMPACT_SECTIONS.map((s) => s.id), 'contact'];
+    let raf = 0;
 
-      // Footer proximity detection for Contact active state
-      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 90) {
+    const updateScrollState = () => {
+      raf = 0;
+      const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+      const top = scroller.scrollTop;
+      setScrollProgress(Math.max(0, Math.min(1, top / maxScroll)));
+      setScrollOffsetPx(top);
+
+      if (top + scroller.clientHeight >= scroller.scrollHeight - 80) {
         setActiveScreenId('contact');
+        return;
       }
+
+      // Robust midpoint active-section detection that works for tall natural-height mobile sections
+      const probeY = top + scroller.clientHeight * 0.36;
+      let matched = 'home';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.offsetTop <= probeY) {
+          matched = id;
+        }
+      }
+      setActiveScreenId(matched);
     };
 
-    updateProgress();
-    scroller.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress, { passive: true });
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
-      scroller.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      if (raf) window.cancelAnimationFrame(raf);
+      scroller.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, []);
 
-  // Track active section and reveal states via IntersectionObserver rooted in #portfolio-scroller
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
 
-    const ids = ['home', ...COMPACT_SECTIONS.map((s) => s.id), 'contact'];
-    const nodes = ids
-      .map((id) => document.getElementById(id))
-      .filter((n): n is HTMLElement => Boolean(n));
-
-    const activeObs = new IntersectionObserver(
-      (entries) => {
-        let bestId: string | null = null;
-        let bestRatio = 0;
-        for (const entry of entries) {
-          if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
-            bestRatio = entry.intersectionRatio;
-            bestId = entry.target.id;
-          }
-        }
-        if (bestId && bestRatio >= 0.45) {
-          setActiveScreenId(bestId);
-        }
-      },
-      {
-        root: scroller,
-        threshold: [0.25, 0.45, 0.65, 0.85],
-      },
+    const nodes = COMPACT_SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (n): n is HTMLElement => Boolean(n),
     );
 
     const revealObs = new IntersectionObserver(
@@ -197,19 +218,15 @@ export default function App() {
       },
       {
         root: scroller,
-        threshold: 0.12,
+        threshold: 0.08,
       },
     );
 
     for (const node of nodes) {
-      activeObs.observe(node);
-      if (node.id !== 'home' && node.id !== 'contact') {
-        revealObs.observe(node);
-      }
+      revealObs.observe(node);
     }
 
     return () => {
-      activeObs.disconnect();
       revealObs.disconnect();
     };
   }, []);
@@ -259,27 +276,38 @@ export default function App() {
     });
   }, []);
 
-  const anyModalOpen = manogatOpen || viewerIndex !== null || requestOpen || infoTopic !== null;
+  const anyModalOpen =
+    manogatOpen ||
+    viewerIndex !== null ||
+    requestOpen ||
+    teamModalMode !== null ||
+    infoTopic !== null ||
+    privacyOpen;
+
   const activeNav = screenIdToNavTarget(activeScreenId);
   const heroActive = activeScreenId === 'home';
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-white text-[#142F26]">
+    <div className="relative h-full w-full overflow-hidden bg-[#FCFAF6] text-[#091B35]">
       <a
         href="#neighbourhoods"
         onClick={(e) => {
           e.preventDefault();
           scrollToElementId('neighbourhoods');
         }}
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[250] focus:rounded-full focus:bg-[#104D3E] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[250] focus:rounded-full focus:bg-[#091B35] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
         {t.aria.skipToContent}
       </a>
 
-      {/* Single persistent continuous 4 × 14 moving photo wall */}
-      <MovingPhotoWall paused={motionPaused || anyModalOpen} />
+      {/* Persistent 4-row continuous 55-photo moving wall (94% hero / 40% editorial sections) */}
+      <MovingPhotoWall
+        paused={motionPaused || anyModalOpen}
+        heroActive={heroActive}
+        hoveredPhotoId={heroActive ? hoveredWallPhotoId : null}
+      />
 
-      {/* Lightweight transparent Three.js ambient ribbons + gold contours */}
+      {/* Lightweight transparent Navy/Saffron/Gold Three.js ambient silk waves + corner motifs */}
       <BackgroundGraphics
         scrollProgress={scrollProgress}
         heroActive={heroActive}
@@ -302,23 +330,22 @@ export default function App() {
       />
 
       {/* Main vertical snap scroll container */}
-      <main
-        id="portfolio-scroller"
-        ref={scrollerRef}
-        className="rn-scroller"
-      >
-        {/* Full-screen centered homepage */}
+      <main id="portfolio-scroller" ref={scrollerRef} className="rn-scroller">
+        {/* Full-screen Navy homepage hero */}
         <CompactHero
           lang={lang}
           t={t}
           entered={heroEntered}
           motionPaused={motionPaused}
+          scrollOffsetPx={scrollOffsetPx}
           onToggleMotion={() => setMotionPaused((v) => !v)}
           onOpenManogat={() => setManogatOpen(true)}
           onScrollNext={() => scrollToElementId('neighbourhoods')}
+          onHoverWallPhoto={setHoveredWallPhotoId}
+          onClickWallPhoto={(idx) => setViewerIndex(idx)}
         />
 
-        {/* Exactly 7 full-screen editorial sections (8 unique photos each = 56 total) */}
+        {/* Exactly 7 editorial sections (55 unique approved photos; ID 39 excluded) */}
         {COMPACT_SECTIONS.map((section) => (
           <EditorialSection
             key={section.id}
@@ -326,23 +353,28 @@ export default function App() {
             lang={lang}
             t={t}
             inView={Boolean(inViewSections[section.id])}
+            isActive={activeScreenId === section.id}
+            globalPaused={motionPaused || anyModalOpen}
             onSelectPhoto={handleSelectPhoto}
             onOpenInfoTopic={setInfoTopic}
           />
         ))}
 
-        {/* Compact burnt-orange/copper footer (auto-height, NOT full screen) */}
+        {/* 3-Band Social Strip + Join #Teamrajannaik Banner + #091522 Navy Footer */}
         <CompactFooter
           t={t}
+          onOpenJoin={() => setTeamModalMode('join')}
+          onOpenFeedback={() => setTeamModalMode('feedback')}
           onOpenRequest={() => setRequestOpen(true)}
           onOpenGallery={() => setViewerIndex(0)}
           onOpenManogat={() => setManogatOpen(true)}
+          onOpenPrivacy={() => setPrivacyOpen(true)}
           onNavigateSection={handleNavigateSection}
           onBackToTop={() => scrollToElementId('home')}
         />
       </main>
 
-      {/* Fixed mobile bottom navigation with 5 custom SVG line icons */}
+      {/* Fixed mobile bottom navigation with Lucide SVG icons */}
       <MobileBottomNav
         activeNav={activeNav}
         t={t}
@@ -356,7 +388,7 @@ export default function App() {
         labels={t.manogat}
       />
 
-      {/* Compact floating dark forest-green Photo Viewer */}
+      {/* Compact floating Midnight Navy Photo Viewer (01 / 55) */}
       <CompactPhotoViewer
         photos={ORDERED_COMPACT_PHOTOS}
         activeIndex={viewerIndex}
@@ -366,7 +398,16 @@ export default function App() {
         onClose={handleCloseViewer}
       />
 
-      {/* Compact ivory Request Draft dialog (UTF-8 .txt download) */}
+      {/* Join #Teamrajannaik / Feedback modal (WhatsApp + local .txt draft) */}
+      <TeamJoinModal
+        mode={teamModalMode}
+        t={t}
+        form={teamForm}
+        onChangeForm={setTeamForm}
+        onClose={() => setTeamModalMode(null)}
+      />
+
+      {/* Compact Share Feedback draft dialog (UTF-8 .txt download) */}
       <RequestDraftModal
         open={requestOpen}
         lang={lang}
@@ -382,6 +423,13 @@ export default function App() {
         lang={lang}
         t={t}
         onClose={() => setInfoTopic(null)}
+      />
+
+      {/* Multilingual Privacy Policy modal */}
+      <PrivacyPolicyModal
+        open={privacyOpen}
+        t={t}
+        onClose={() => setPrivacyOpen(false)}
       />
     </div>
   );

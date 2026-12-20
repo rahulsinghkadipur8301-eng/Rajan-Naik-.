@@ -348,14 +348,14 @@ export const ManogatPopup: React.FC<ManogatPopupProps> = ({ open, onClose, label
           }}
         >
           {error ? (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center text-[#142F26]">
+            <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center text-[#0B1C36]">
               <p className="rn-display text-2xl font-semibold">{txt.label}</p>
-              <p className="max-w-xs text-sm text-[#36473F]">{txt.fallbackText}</p>
+              <p className="max-w-xs text-sm text-[#1C3556]">{txt.fallbackText}</p>
               <a
                 href={PDF_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#104D3E] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#093D30]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#10243B] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#B84408]"
               >
                 <span>{txt.openOriginal}</span>
                 <ExternalLink className="h-4 w-4" />
@@ -411,7 +411,7 @@ export const ManogatPopup: React.FC<ManogatPopupProps> = ({ open, onClose, label
       {/* Discreet bottom zoom controls (daylight white glass matching redesigned shell) */}
       {!error && rendered && (
         <div
-          className="fixed bottom-2.5 left-1/2 z-[210] flex -translate-x-1/2 items-center rounded-full border border-[#E9E5DC] bg-white/95 text-[#192723] shadow-[0_8px_24px_rgba(25,39,35,0.16)] backdrop-blur-md transition-opacity duration-300"
+          className="fixed bottom-2.5 left-1/2 z-[210] flex -translate-x-1/2 items-center rounded-full border border-[#B88746]/30 bg-white/95 text-[#0B1C36] shadow-[0_8px_24px_rgba(11,28,54,0.18)] backdrop-blur-md transition-opacity duration-300"
           style={{
             opacity: visible ? 1 : 0,
             marginBottom: 'env(safe-area-inset-bottom)',
@@ -423,11 +423,11 @@ export const ManogatPopup: React.FC<ManogatPopupProps> = ({ open, onClose, label
             onClick={() => setZoom((z) => Math.max(1, Number((z - 0.25).toFixed(2))))}
             disabled={zoom <= 1}
             aria-label={txt.zoomOut}
-            className="flex h-9 w-9 items-center justify-center rounded-l-full text-[#192723] transition-colors hover:text-[#104D3E] disabled:opacity-35"
+            className="flex h-9 w-9 items-center justify-center rounded-l-full text-[#10243B] transition-colors hover:text-[#AC440B] disabled:opacity-35"
           >
             <Minus className="h-3.5 w-3.5" />
           </button>
-          <span className="min-w-[48px] text-center text-xs font-semibold tabular-nums text-[#485951]">
+          <span className="min-w-[48px] text-center text-xs font-semibold tabular-nums text-[#1C3556]">
             {Math.round(zoom * 100)}%
           </span>
           <button
@@ -435,7 +435,7 @@ export const ManogatPopup: React.FC<ManogatPopupProps> = ({ open, onClose, label
             onClick={() => setZoom((z) => Math.min(2.5, Number((z + 0.25).toFixed(2))))}
             disabled={zoom >= 2.5}
             aria-label={txt.zoomIn}
-            className="flex h-9 w-9 items-center justify-center rounded-r-full text-[#192723] transition-colors hover:text-[#104D3E] disabled:opacity-35"
+            className="flex h-9 w-9 items-center justify-center rounded-r-full text-[#10243B] transition-colors hover:text-[#AC440B] disabled:opacity-35"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -444,7 +444,7 @@ export const ManogatPopup: React.FC<ManogatPopupProps> = ({ open, onClose, label
               type="button"
               onClick={() => setZoom(1)}
               aria-label={txt.resetZoom}
-              className="flex h-9 w-9 items-center justify-center rounded-r-full border-l border-[#E9E5DC] text-[#A94D1C] transition-colors hover:bg-[#FCFBF8]"
+              className="flex h-9 w-9 items-center justify-center rounded-r-full border-l border-[#B88746]/25 text-[#A83E08] transition-colors hover:bg-[#FDFBF6]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>

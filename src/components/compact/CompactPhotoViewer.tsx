@@ -14,8 +14,8 @@ interface CompactPhotoViewerProps {
 }
 
 /**
- * Compact centered floating dark forest-green photo viewer matching PDF Page 10.
- * NOT full-screen: preserves blurred background context around the card.
+ * Compact centered floating Midnight Navy photo viewer (ZERO green).
+ * Preserves blurred background context around the card and displays 01 / 55.
  */
 export const CompactPhotoViewer: React.FC<CompactPhotoViewerProps> = ({
   photos,
@@ -42,14 +42,12 @@ export const CompactPhotoViewer: React.FC<CompactPhotoViewerProps> = ({
     onChangeIndex((activeIndex + 1) % total);
   };
 
-  // Focus close button on open
   useEffect(() => {
     if (!isOpen) return;
     const id = requestAnimationFrame(() => closeBtnRef.current?.focus({ preventScroll: true }));
     return () => cancelAnimationFrame(id);
   }, [isOpen]);
 
-  // Keyboard navigation
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -68,7 +66,6 @@ export const CompactPhotoViewer: React.FC<CompactPhotoViewerProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  // Preload adjacent original images
   useEffect(() => {
     if (!isOpen || activeIndex === null) return;
     const nextPhoto = photos[(activeIndex + 1) % total];
@@ -88,7 +85,7 @@ export const CompactPhotoViewer: React.FC<CompactPhotoViewerProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[180] flex items-center justify-center bg-[#091814]/56 p-4 backdrop-blur-[10px]"
+      className="fixed inset-0 z-[180] flex items-center justify-center bg-[#091522]/74 p-3 backdrop-blur-[10px] md:p-6"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -115,7 +112,7 @@ export const CompactPhotoViewer: React.FC<CompactPhotoViewerProps> = ({
       >
         {/* Top bar: section heading + circular X */}
         <div className="mb-2 flex items-center justify-between gap-4 px-0.5">
-          <p className="rn-body truncate text-[12.5px] font-medium text-[#F4EFE5] md:text-[13.5px]">
+          <p className="rn-body truncate text-[13px] font-medium text-[#FFD493] md:text-[14px]">
             {sectionTitle}
           </p>
           <button
@@ -124,9 +121,9 @@ export const CompactPhotoViewer: React.FC<CompactPhotoViewerProps> = ({
             onClick={onClose}
             aria-label={t.aria.closeDialog}
             data-testid="viewer-close-btn"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/22 md:h-9 md:w-9"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:border-[#EF791B] hover:bg-[#A94308]"
           >
-            <X className="h-4 w-4" strokeWidth={1.9} />
+            <X className="h-4 w-4" strokeWidth={2} />
           </button>
         </div>
 
@@ -138,25 +135,25 @@ export const CompactPhotoViewer: React.FC<CompactPhotoViewerProps> = ({
             alt={current.alt[lang] || current.alt.en}
             width={current.w}
             height={current.h}
-            className="rn-viewer-img select-none bg-[#07261E]"
+            className="rn-viewer-img select-none bg-[#091522]"
             draggable={false}
           />
         </div>
 
-        {/* Bottom bar: ←  01 / 56  → */}
+        {/* Bottom bar: ←  01 / 55  → */}
         <div className="mt-2.5 flex items-center justify-center gap-4 md:mt-3 md:gap-5">
           <button
             type="button"
             onClick={goPrev}
             aria-label={t.aria.prevPhoto}
             data-testid="viewer-prev-btn"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/28 bg-white/8 text-white transition-colors hover:bg-white/20 md:h-9 md:w-9"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/28 bg-white/10 text-white transition-colors hover:border-[#EF791B] hover:bg-[#A94308]"
           >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.9} />
+            <ArrowLeft className="h-4 w-4" strokeWidth={2} />
           </button>
 
           <span
-            className="min-w-[66px] text-center text-[12.5px] font-medium tabular-nums text-[#F4EFE5] md:text-[13.5px]"
+            className="min-w-[68px] text-center text-[13px] font-semibold tabular-nums text-[#FFFFFF] md:text-[14px]"
             data-testid="viewer-counter"
           >
             {displayNum} {t.viewer.counterSeparator} {displayTotal}
@@ -167,9 +164,9 @@ export const CompactPhotoViewer: React.FC<CompactPhotoViewerProps> = ({
             onClick={goNext}
             aria-label={t.aria.nextPhoto}
             data-testid="viewer-next-btn"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/28 bg-white/8 text-white transition-colors hover:bg-white/20 md:h-9 md:w-9"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/28 bg-white/10 text-white transition-colors hover:border-[#EF791B] hover:bg-[#A94308]"
           >
-            <ArrowRight className="h-4 w-4" strokeWidth={1.9} />
+            <ArrowRight className="h-4 w-4" strokeWidth={2} />
           </button>
         </div>
       </div>

@@ -3,6 +3,8 @@ import { BACKGROUND_WALL_ROWS, getWallPhoto } from '../../data/compactManifest';
 
 interface MovingPhotoWallProps {
   paused: boolean;
+  heroActive: boolean;
+  hoveredPhotoId?: string | null;
 }
 
 function useIsMobileViewport(): boolean {
@@ -21,7 +23,11 @@ function useIsMobileViewport(): boolean {
   return isMobile;
 }
 
-export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({ paused }) => {
+export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({
+  paused,
+  heroActive,
+  hoveredPhotoId = null,
+}) => {
   const isMobile = useIsMobileViewport();
   const [tabHidden, setTabHidden] = useState(false);
 
@@ -46,10 +52,11 @@ export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({ paused }) => {
     <div
       className="rn-wall-viewport"
       data-paused={isPaused ? 'true' : 'false'}
+      data-hero={heroActive ? 'true' : 'false'}
       data-testid="moving-photo-wall"
       aria-hidden="true"
     >
-      <div className="rn-wall-tilt">
+      <div className="rn-wall-grid">
         {rowsData.map((row) => {
           const durationSec = isMobile ? row.mobileDurationSec : row.desktopDurationSec;
           return (
@@ -57,7 +64,12 @@ export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({ paused }) => {
               <div
                 className="rn-wall-track"
                 data-dir={row.direction}
-                style={{ '--row-dur': `${durationSec}s` } as React.CSSProperties}
+                style={
+                  {
+                    '--row-dur': `${durationSec}s`,
+                    '--row-delay': `${row.delaySec}s`,
+                  } as React.CSSProperties
+                }
               >
                 {[0, 1].map((copyIdx) => (
                   <div key={copyIdx} className="rn-wall-set">
@@ -65,6 +77,9 @@ export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({ paused }) => {
                       <div
                         key={`${row.id}-${copyIdx}-${photo.id}`}
                         className="rn-wall-tile"
+                        data-wall-photo-id={photo.id}
+                        data-viewer-index={photo.viewerIndex}
+                        data-hovered={hoveredPhotoId === photo.id ? 'true' : 'false'}
                         style={{
                           aspectRatio: `${photo.w} / ${photo.h}`,
                         }}

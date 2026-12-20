@@ -21,7 +21,7 @@ interface RequestDraftModalProps {
 }
 
 /**
- * Compact ivory Request Draft dialog matching PDF Page 11.
+ * Compact ivory Request Draft dialog (Navy, Saffron & Champagne Gold — ZERO green).
  * Generates and downloads a valid UTF-8 .txt file locally — never pretends to submit online.
  */
 export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
@@ -94,7 +94,7 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
     const link = document.createElement('a');
     link.href = url;
     const stamp = now.toISOString().slice(0, 10);
-    link.download = `rajan-naik-request-draft-${stamp}.txt`;
+    link.download = `rajan-naik-feedback-draft-${stamp}.txt`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -104,7 +104,7 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[190] flex items-center justify-center bg-[#0B1C17]/48 p-4 backdrop-blur-[9px]"
+      className="fixed inset-0 z-[190] flex items-center justify-center bg-[#091522]/60 p-4 backdrop-blur-[9px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -112,13 +112,13 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
       data-testid="request-draft-modal"
     >
       <div
-        className="rn-modal-in relative w-full max-w-[420px] rounded-[20px] border border-[#AD813D]/22 bg-[#FAF9F6] px-5 py-5 text-[#142F26] shadow-[0_26px_64px_rgba(0,0,0,0.34)] md:max-w-[460px] md:px-6 md:py-6"
+        className="rn-modal-in relative w-full max-w-[440px] rounded-[20px] border border-[#BE9258]/36 bg-[#FCFAF6] px-5 py-5 text-[#091B35] shadow-[0_26px_64px_rgba(9,21,34,0.42)] md:max-w-[470px] md:px-6 md:py-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-3.5 flex items-center justify-between gap-3">
           <h2
             id="request-draft-title"
-            className="rn-display rn-deva-safe text-[22px] font-semibold text-[#142F26] md:text-[25px]"
+            className="rn-display rn-deva-safe text-[22px] font-bold text-[#091B35] md:text-[25px]"
           >
             {t.request.title}
           </h2>
@@ -127,9 +127,9 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
             onClick={onClose}
             aria-label={t.aria.closeDialog}
             data-testid="request-close-btn"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#142F26]/12 bg-white text-[#142F26] transition-colors hover:bg-[#F3EFE7]"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#091B35]/14 bg-white text-[#091B35] transition-colors hover:border-[#EF791B]/55 hover:bg-[#FAF8F4]"
           >
-            <X className="h-4 w-4" strokeWidth={1.9} />
+            <X className="h-4 w-4" strokeWidth={2} />
           </button>
         </div>
 
@@ -137,7 +137,7 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
           <div>
             <label
               htmlFor="rn-draft-location"
-              className="rn-body mb-1 block text-[12.5px] font-medium text-[#142F26]"
+              className="rn-body mb-1 block text-[13px] font-semibold text-[#091B35]"
             >
               {t.request.locationLabel}
             </label>
@@ -151,14 +151,14 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
                 if (feedback !== 'none') setFeedback('none');
               }}
               placeholder={t.request.locationPlaceholder}
-              className="h-10 w-full rounded-[10px] border border-[#142F26]/16 bg-white px-3 text-[13.5px] text-[#142F26] outline-none transition-colors placeholder:text-[#36473F]/45 focus:border-[#104D3E]"
+              className="h-11 w-full rounded-[10px] border border-[#091B35]/20 bg-white px-3.5 text-[14px] text-[#111827] outline-none transition-colors placeholder:text-[#172E50]/45 focus:border-[#EF791B]"
             />
           </div>
 
           <div>
             <label
               htmlFor="rn-draft-when"
-              className="rn-body mb-1 block text-[12.5px] font-medium text-[#142F26]"
+              className="rn-body mb-1 block text-[13px] font-semibold text-[#091B35]"
             >
               {t.request.whenLabel}
             </label>
@@ -168,14 +168,14 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
               value={draft.when}
               onChange={(e) => onChangeDraft({ ...draft, when: e.target.value })}
               placeholder={t.request.whenPlaceholder}
-              className="h-10 w-full rounded-[10px] border border-[#142F26]/16 bg-white px-3 text-[13.5px] text-[#142F26] outline-none transition-colors placeholder:text-[#36473F]/45 focus:border-[#104D3E]"
+              className="h-11 w-full rounded-[10px] border border-[#091B35]/20 bg-white px-3.5 text-[14px] text-[#111827] outline-none transition-colors placeholder:text-[#172E50]/45 focus:border-[#EF791B]"
             />
           </div>
 
           <div>
             <label
               htmlFor="rn-draft-issue"
-              className="rn-body mb-1 block text-[12.5px] font-medium text-[#142F26]"
+              className="rn-body mb-1 block text-[13px] font-semibold text-[#091B35]"
             >
               {t.request.issueLabel}
             </label>
@@ -188,17 +188,17 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
                 if (feedback !== 'none') setFeedback('none');
               }}
               placeholder={t.request.issuePlaceholder}
-              className="w-full resize-none rounded-[10px] border border-[#142F26]/16 bg-white px-3 py-2 text-[13.5px] text-[#142F26] outline-none transition-colors placeholder:text-[#36473F]/45 focus:border-[#104D3E]"
+              className="w-full resize-none rounded-[10px] border border-[#091B35]/20 bg-white px-3.5 py-2.5 text-[14px] text-[#111827] outline-none transition-colors placeholder:text-[#172E50]/45 focus:border-[#EF791B]"
             />
           </div>
 
           <div>
             <label
               htmlFor="rn-draft-ref"
-              className="rn-body mb-1 block text-[12.5px] font-medium text-[#142F26]"
+              className="rn-body mb-1 block text-[13px] font-semibold text-[#091B35]"
             >
               {t.request.referenceLabel}{' '}
-              <span className="text-[11.5px] font-normal text-[#36473F]/75">
+              <span className="text-[12px] font-normal text-[#172E50]/75">
                 {t.request.optionalTag}
               </span>
             </label>
@@ -208,22 +208,22 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
               value={draft.reference}
               onChange={(e) => onChangeDraft({ ...draft, reference: e.target.value })}
               placeholder={t.request.referencePlaceholder}
-              className="h-10 w-full rounded-[10px] border border-[#142F26]/16 bg-white px-3 text-[13.5px] text-[#142F26] outline-none transition-colors placeholder:text-[#36473F]/45 focus:border-[#104D3E]"
+              className="h-11 w-full rounded-[10px] border border-[#091B35]/20 bg-white px-3.5 text-[14px] text-[#111827] outline-none transition-colors placeholder:text-[#172E50]/45 focus:border-[#EF791B]"
             />
           </div>
 
-          <p className="rn-body pt-0.5 text-[11.5px] leading-[1.45] text-[#36473F]">
+          <p className="rn-body pt-0.5 text-[12px] leading-[1.45] text-[#172E50]">
             {t.request.localNotice}
           </p>
 
           {feedback === 'empty' && (
-            <p className="rn-body text-[12px] font-medium text-[#A94D1C]" role="alert">
+            <p className="rn-body text-[12.5px] font-semibold text-[#A94308]" role="alert">
               {t.request.emptyWarning}
             </p>
           )}
           {feedback === 'saved' && (
             <p
-              className="rn-body text-[12px] font-medium text-[#104D3E]"
+              className="rn-body text-[12.5px] font-semibold text-[#091B35]"
               role="status"
               data-testid="request-saved-feedback"
             >
@@ -234,7 +234,7 @@ export const RequestDraftModal: React.FC<RequestDraftModalProps> = ({
           <button
             type="submit"
             data-testid="request-save-btn"
-            className="mt-1 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#104D3E] px-5 py-2.5 text-[14px] font-medium text-white shadow-[0_10px_22px_rgba(16,77,62,0.24)] transition-colors hover:bg-[#093D30]"
+            className="mt-1 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#091B35] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_10px_22px_rgba(9,27,53,0.28)] transition-colors hover:bg-[#A94308]"
           >
             <span>{t.request.saveButton}</span>
             <ArrowDown className="h-4 w-4" strokeWidth={2} />
