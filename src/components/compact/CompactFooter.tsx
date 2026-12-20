@@ -11,6 +11,7 @@ import type { CompactDictionary } from '../../data/compactTranslations';
 
 interface CompactFooterProps {
   t: CompactDictionary;
+  scrollOffsetPx?: number;
   onOpenJoin: () => void;
   onOpenFeedback: () => void;
   onOpenRequest: () => void;
@@ -84,6 +85,7 @@ const SOCIAL_LINKS = [
  */
 export const CompactFooter: React.FC<CompactFooterProps> = ({
   t,
+  scrollOffsetPx = 0,
   onOpenJoin,
   onOpenFeedback,
   onOpenRequest,
@@ -94,12 +96,41 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
   onBackToTop,
 }) => {
   const [sectionsOpen, setSectionsOpen] = useState(false);
+  const [bannerInView, setBannerInView] = useState(false);
   const menuRef = useRef<HTMLLIElement | null>(null);
+  const bannerRef = useRef<HTMLElement | null>(null);
 
   const portraitPhoto = COMPACT_PHOTO_BY_NUM.get(HERO_FEATURE_PHOTO_IDS.portrait);
   const crowdPhoto = COMPACT_PHOTO_BY_NUM.get(HERO_FEATURE_PHOTO_IDS.bannerCrowd);
   const portraitSrc = portraitPhoto?.mediumSrc ?? '/images/gallery-medium/14-welcome-portrait.webp';
   const crowdSrc = crowdPhoto?.mediumSrc ?? '/images/gallery-medium/28-view-from-the-stage.webp';
+
+  useEffect(() => {
+    const el = bannerRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setBannerInView(true);
+        }
+      },
+      { threshold: 0.12 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  // Subtle GPU-only parallax on the crowd background inside the banner
+  const bannerParallaxY = (() => {
+    const el = bannerRef.current;
+    if (!el) return 0;
+    const rect = el.getBoundingClientRect();
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+    const progress = Math.max(-1, Math.min(1, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
+    return Math.round(progress * 18);
+  })();
+  // Keep scrollOffsetPx referenced so parallax updates cleanly on scroll
+  void scrollOffsetPx;
 
   useEffect(() => {
     if (!sectionsOpen) return;
@@ -177,63 +208,103 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
         </div>
       </section>
 
-      {/* BAND 2: Cinematic Join #Teamrajannaik Banner (Smiling portrait visible on BOTH desktop & mobile) */}
+      {/* BAND 2: Vibrant Cinematic Join #Teamrajannaik Banner */}
       <section
-        className="relative isolate flex w-full items-center overflow-hidden bg-[#091B35] text-[#FFFFFF] md:min-h-[300px]"
+        ref={bannerRef}
+        className="relative isolate flex w-full items-center overflow-hidden bg-[#0E2342] text-[#FFFFFF] md:min-h-[320px]"
         data-testid="join-team-banner"
+        data-banner-inview={bannerInView ? 'true' : 'false'}
       >
-        {/* Stage crowd background photo */}
-        <img
-          src={crowdSrc}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-35"
-        />
-        {/* Midnight Navy cinematic veil */}
+        {/* Vibrant authentic crowd photo (88% opacity, 20s 1.00->1.05 cinematic zoom + subtle parallax) */}
         <div
-          className="absolute inset-0 -z-10"
+          className="pointer-events-none absolute -inset-y-6 inset-x-0 -z-20 will-change-transform"
+          style={{ transform: `translate3d(0, ${bannerParallaxY}px, 0)` }}
+          aria-hidden="true"
+        >
+          <img
+            src={crowdSrc}
+            alt=""
+            loading="lazy"
+            className="rn-join-bg-zoom h-full w-full object-cover object-[center_44%] opacity-[0.88]"
+          />
+        </div>
+
+        {/* Subtle 15-20% dark navy base + soft directional gradient solely for crisp text readability */}
+        <div
+          className="pointer-events-none absolute inset-0 -z-10"
           aria-hidden="true"
           style={{
             background:
-              'linear-gradient(98deg, rgba(9,27,53,0.90) 0%, rgba(14,35,66,0.82) 50%, rgba(9,21,34,0.94) 100%)',
+              'linear-gradient(96deg, rgba(9,27,53,0.16) 0%, rgba(9,27,53,0.22) 30%, rgba(9,27,53,0.58) 54%, rgba(9,27,53,0.40) 100%)',
+          }}
+        />
+        <div
+          className="pointer-events-none absolute inset-0 -z-10 md:hidden"
+          aria-hidden="true"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(9,27,53,0.16) 0%, rgba(9,27,53,0.44) 48%, rgba(9,27,53,0.56) 100%)',
           }}
         />
 
-        {/* Desktop side smiling portrait with horizontal fade */}
+        {/* Desktop side smiling portrait — 100% opacity, edges blended naturally into crowd photo */}
         <img
           src={portraitSrc}
           alt={t.fullName}
           loading="lazy"
-          className="rn-join-portrait-mask pointer-events-none absolute inset-y-0 left-0 -z-10 hidden h-full w-[36%] max-w-[420px] object-cover object-[50%_20%] opacity-90 md:block"
+          className="rn-join-portrait-mask rn-join-reveal pointer-events-none absolute inset-y-0 left-0 -z-10 hidden h-full w-[38%] max-w-[440px] object-cover object-[50%_18%] opacity-100 md:block"
+          style={{ transitionDelay: '40ms' }}
         />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1340px] flex-col items-center px-5 py-9 text-center md:ml-[30%] md:items-start md:px-10 md:py-11 md:text-left lg:ml-[32%]">
-          {/* Mobile smiling circular portrait clearly visible above banner heading */}
-          <div className="mb-4 md:hidden">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1340px] flex-col items-center px-5 py-9 text-center md:ml-[31%] md:items-start md:px-10 md:py-12 md:text-left lg:ml-[33%]">
+          {/* Mobile smiling circular portrait — 100% visible, clear face framing */}
+          <div className="rn-join-reveal mb-4 md:hidden" style={{ transitionDelay: '40ms' }}>
             <img
               src={portraitSrc}
               alt={t.fullName}
-              width={96}
-              height={96}
+              width={104}
+              height={104}
               loading="lazy"
-              className="h-24 w-24 rounded-full object-cover object-[50%_18%] ring-2 ring-[#BE9258]/75 shadow-[0_10px_26px_rgba(0,0,0,0.4)]"
+              className="h-[104px] w-[104px] rounded-full object-cover object-[50%_18%] opacity-100 ring-2 ring-[#FFD493]/85 shadow-[0_12px_28px_rgba(9,21,34,0.48)]"
             />
           </div>
 
-          <h2 className="rn-display rn-deva-safe text-[26px] font-bold text-[#FFFFFF] md:text-[36px]">
-            {t.connect.joinHeading}
+          <h2
+            className="rn-display rn-deva-safe rn-join-reveal text-[26px] font-bold leading-[1.2] text-[#FFFFFF] md:text-[38px]"
+            style={{
+              textShadow: '0 2px 16px rgba(9, 21, 34, 0.85), 0 1px 3px rgba(0, 0, 0, 0.55)',
+              transitionDelay: '100ms',
+            }}
+          >
+            {t.connect.joinHeading.split(/(#Teamrajannaik)/i).map((part, i) =>
+              /#Teamrajannaik/i.test(part) ? (
+                <span key={i} className="text-[#FFD493]">
+                  {part}
+                </span>
+              ) : (
+                <React.Fragment key={i}>{part}</React.Fragment>
+              ),
+            )}
           </h2>
-          <p className="rn-body mt-2.5 max-w-[600px] text-[15.5px] leading-relaxed text-[#E2E8F0] md:text-[17.5px]">
+          <p
+            className="rn-body rn-join-reveal mt-2.5 max-w-[610px] text-[15.5px] font-medium leading-relaxed text-[#FFFFFF] md:text-[18px]"
+            style={{
+              textShadow: '0 2px 14px rgba(9, 21, 34, 0.88), 0 1px 2px rgba(0, 0, 0, 0.6)',
+              transitionDelay: '180ms',
+            }}
+          >
             {t.connect.joinDescription}
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+          <div
+            className="rn-join-reveal mt-6 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center md:justify-start"
+            style={{ transitionDelay: '250ms' }}
+          >
             <button
               type="button"
               onClick={onOpenJoin}
               data-testid="banner-join-now-btn"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#A94308] px-6 py-2.5 text-[14.5px] font-semibold text-[#FFFFFF] shadow-[0_10px_24px_rgba(169,67,8,0.36)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EF791B]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#A94308] px-6 py-2.5 text-[15px] font-semibold text-[#FFFFFF] shadow-[0_10px_24px_rgba(9,21,34,0.38)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#EF791B] active:scale-[0.98]"
             >
               <span>{t.connect.joinButton}</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -243,7 +314,7 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
               type="button"
               onClick={onOpenFeedback}
               data-testid="banner-feedback-btn"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#FFF4E8] px-6 py-2.5 text-[14.5px] font-semibold text-[#8B3303] shadow-[0_8px_20px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#FCFAF6] px-6 py-2.5 text-[15px] font-semibold text-[#091B35] shadow-[0_10px_24px_rgba(9,21,34,0.32)] ring-1 ring-[#FFD493]/40 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFFFFF] active:scale-[0.98]"
             >
               <span>{t.connect.feedbackButton}</span>
             </button>

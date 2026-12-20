@@ -67,8 +67,11 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-b1bafff1'], (function (workbox) { 'use strict';
+define(['./workbox-1d80cd98'], (function (workbox) { 'use strict';
 
+  workbox.setCacheNameDetails({
+    prefix: "rajan-naik-v5-pwa"
+  });
   self.skipWaiting();
   workbox.clientsClaim();
   /**
@@ -81,15 +84,16 @@ define(['./workbox-b1bafff1'], (function (workbox) { 'use strict';
     "revision": "3ca0b8505b4bec776b69afdba2768812"
   }, {
     "url": "/index.html",
-    "revision": "0.b45hp6tb2j8"
+    "revision": "0.58pl3h262mo"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("/index.html"), {
     allowlist: [/^\/$/],
-    denylist: [/^\/api\//]
+    denylist: [/^\/api\//, /\.pdf$/i]
   }));
+  workbox.registerRoute(/^\/api\//i, new workbox.NetworkOnly(), 'GET');
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
-    "cacheName": "google-fonts-stylesheets",
+    "cacheName": "google-fonts-stylesheets-v3",
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 12,
       maxAgeSeconds: 31536000
@@ -98,18 +102,27 @@ define(['./workbox-b1bafff1'], (function (workbox) { 'use strict';
     })]
   }), 'GET');
   workbox.registerRoute(/^https:\/\/fonts\.gstatic\.com\/.*/i, new workbox.CacheFirst({
-    "cacheName": "google-fonts-webfonts",
+    "cacheName": "google-fonts-webfonts-v3",
     plugins: [new workbox.ExpirationPlugin({
-      maxEntries: 20,
+      maxEntries: 24,
       maxAgeSeconds: 31536000
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]
     })]
   }), 'GET');
-  workbox.registerRoute(/\/images\/gallery\/.*/i, new workbox.StaleWhileRevalidate({
-    "cacheName": "gallery-photos-runtime",
+  workbox.registerRoute(/\/images\/gallery-thumb\/.*/i, new workbox.CacheFirst({
+    "cacheName": "gallery-thumbs-v3",
     plugins: [new workbox.ExpirationPlugin({
-      maxEntries: 64,
+      maxEntries: 70,
+      maxAgeSeconds: 2592000
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [0, 200]
+    })]
+  }), 'GET');
+  workbox.registerRoute(/\/images\/(gallery-medium|gallery)\/.*/i, new workbox.StaleWhileRevalidate({
+    "cacheName": "gallery-photos-v3",
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 90,
       maxAgeSeconds: 2592000
     }), new workbox.CacheableResponsePlugin({
       statuses: [0, 200]

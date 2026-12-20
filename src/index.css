@@ -28,10 +28,10 @@
 
   --rn-line: rgba(190, 146, 88, 0.36);
 
-  /* Layout metrics */
+  /* Layout metrics with dynamic viewport fallback for iOS Safari / Android Chrome */
   --header-h: 68px;
   --bottom-nav-h: 0px;
-  --section-h: calc(100dvh - var(--header-h) - var(--bottom-nav-h));
+  --section-h: calc(100vh - var(--header-h) - var(--bottom-nav-h));
 
   /* Typography */
   --font-display-en: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -44,11 +44,22 @@
   --ease-photo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@supports (height: 100svh) {
+  :root {
+    --section-h: calc(100svh - var(--header-h) - var(--bottom-nav-h));
+  }
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --section-h: calc(100dvh - var(--header-h) - var(--bottom-nav-h));
+  }
+}
+
 @media (max-width: 767px) {
   :root {
     --header-h: 58px;
     --bottom-nav-h: calc(64px + env(safe-area-inset-bottom, 0px));
-    --section-h: calc(100dvh - var(--header-h) - var(--bottom-nav-h));
   }
 }
 
@@ -258,8 +269,10 @@ html[lang='en'] .rn-body {
 
 /* ===================================================
    4-ROW CONTINUOUS MOVING PHOTO WALL (55 APPROVED PHOTOS)
-   Hero: 88% opacity | Sections 01–07: 40% opacity on uniform #FCFAF6 base
-   Gaps: 8px desktop / 5px mobile | Durations: 55–85s
+   CSS Grid repeat(4, minmax(0, 1fr)) for rock-solid iPhone Safari & Android Chrome rendering.
+   NO CSS filter on animated parent layer (prevents Safari GPU tile drops!).
+   Hero: 88% opacity | Sections 01–07: 40% opacity over uniform #FCFAF6 base
+   Gaps: 8px desktop / 5px mobile | Durations: 55–85s (static CSS so rerenders never reset)
    =================================================== */
 .rn-wall-viewport {
   position: fixed;
@@ -267,77 +280,132 @@ html[lang='en'] .rn-body {
   left: 0;
   right: 0;
   bottom: var(--bottom-nav-h);
+  height: calc(100vh - var(--header-h) - var(--bottom-nav-h));
+  min-height: 240px;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
   background-color: var(--rn-ivory);
+  contain: layout style size paint;
+}
+
+@supports (height: 100svh) {
+  .rn-wall-viewport {
+    height: calc(100svh - var(--header-h) - var(--bottom-nav-h));
+  }
+}
+
+@supports (height: 100dvh) {
+  .rn-wall-viewport {
+    height: calc(100dvh - var(--header-h) - var(--bottom-nav-h));
+  }
+}
+
+/* Lightweight seamless photographic base layer covering full viewport while individual tiles decode */
+.rn-wall-fallback {
+  position: absolute;
+  inset: 0;
+  background-color: #E8E1D5;
+  background-image:
+    linear-gradient(to bottom, rgba(252, 250, 246, 0.28), rgba(252, 250, 246, 0.28)),
+    url('/images/gallery-thumb/28-view-from-the-stage.webp');
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  opacity: 0.08;
+  transition: opacity 420ms ease;
+}
+
+.rn-wall-viewport[data-hero='true'] .rn-wall-fallback {
+  opacity: 0.32;
 }
 
 .rn-wall-grid {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0;
-  background-color: var(--rn-ivory);
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  row-gap: var(--wall-gap, 8px);
+  padding: var(--wall-gap, 8px) 0;
+  min-height: 0;
+  min-width: 0;
+  background-color: transparent;
   opacity: 0.40;
-  filter: saturate(0.42) contrast(0.64) brightness(1.30);
-  transition:
-    opacity 550ms var(--ease-editorial),
-    filter 550ms var(--ease-editorial);
-  will-change: opacity;
+  transition: opacity 480ms var(--ease-editorial);
 }
 
 .rn-wall-viewport[data-hero='true'] .rn-wall-grid {
   opacity: 0.88;
-  filter: saturate(0.84) contrast(0.95) brightness(1.0);
+}
+
+/* Lightweight flat ivory veil for sections 01–07 (NO blur, NO CSS filter on GPU tracks!) */
+.rn-wall-ivory-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: rgba(252, 250, 246, 0.44);
+  opacity: 1;
+  transition: opacity 480ms var(--ease-editorial);
+}
+
+.rn-wall-viewport[data-hero='true'] .rn-wall-ivory-veil {
+  opacity: 0;
 }
 
 @media (max-width: 767px) {
   .rn-wall-grid {
-    gap: 5px;
-    padding: 5px 0;
+    row-gap: var(--wall-gap, 5px);
+    padding: var(--wall-gap, 5px) 0;
   }
 }
 
 .rn-wall-row {
   position: relative;
-  flex: 1 1 0;
   min-height: 0;
-  overflow: hidden;
+  min-width: 0;
+  height: 100%;
   width: 100%;
+  overflow: hidden;
 }
 
 .rn-wall-track {
   display: flex;
+  flex-direction: row;
+  align-items: stretch;
   height: 100%;
   width: max-content;
+  min-width: 200%;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   will-change: transform;
 }
 
 .rn-wall-set {
   display: flex;
+  flex-direction: row;
+  align-items: stretch;
   height: 100%;
-  gap: 8px;
-  padding-right: 8px;
+  gap: var(--wall-gap, 8px);
+  padding-right: var(--wall-gap, 8px);
   flex-shrink: 0;
 }
 
 @media (max-width: 767px) {
   .rn-wall-set {
-    gap: 5px;
-    padding-right: 5px;
+    gap: var(--wall-gap, 5px);
+    padding-right: var(--wall-gap, 5px);
   }
 }
 
 .rn-wall-tile {
   height: 100%;
-  flex-shrink: 0;
+  min-width: 76px;
+  min-height: 0;
+  flex: 0 0 auto;
   border-radius: 7px;
   overflow: hidden;
-  background-color: var(--rn-ivory);
+  background-color: #E7E1D6;
 }
 
 .rn-wall-tile img {
@@ -346,11 +414,13 @@ html[lang='en'] .rn-body {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  transition: transform 280ms ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .rn-wall-tile[data-hovered='true'] img {
-  transform: scale(1.06);
+  transform: scale(1.05);
+  transition: transform 260ms ease;
 }
 
 @keyframes rnWallRtl {
@@ -371,14 +441,33 @@ html[lang='en'] .rn-body {
   }
 }
 
-.rn-wall-track[data-dir='rtl'] {
-  animation: rnWallRtl var(--row-dur, 62s) linear infinite;
-  animation-delay: var(--row-delay, 0s);
+/* Static CSS durations (55–85s) so rerenders, scrolling, lang changes, and toolbar resizes never restart animations */
+.rn-wall-track-1 {
+  animation: rnWallRtl 62s linear -14s infinite both;
+}
+.rn-wall-track-2 {
+  animation: rnWallLtr 74s linear -38s infinite both;
+}
+.rn-wall-track-3 {
+  animation: rnWallRtl 68s linear -46s infinite both;
+}
+.rn-wall-track-4 {
+  animation: rnWallLtr 82s linear -22s infinite both;
 }
 
-.rn-wall-track[data-dir='ltr'] {
-  animation: rnWallLtr var(--row-dur, 74s) linear infinite;
-  animation-delay: var(--row-delay, 0s);
+@media (max-width: 767px) {
+  .rn-wall-track-1 {
+    animation-duration: 56s;
+  }
+  .rn-wall-track-2 {
+    animation-duration: 66s;
+  }
+  .rn-wall-track-3 {
+    animation-duration: 60s;
+  }
+  .rn-wall-track-4 {
+    animation-duration: 72s;
+  }
 }
 
 .rn-wall-viewport[data-paused='true'] .rn-wall-track {
@@ -395,7 +484,7 @@ html[lang='en'] .rn-body {
 }
 
 /* ===================================================
-   MIDNIGHT NAVY HERO VIGNETTE (NO WHITE GLOW, NO BLUR BOX)
+   SUBTLE HERO SHADING FOR LEGIBLE TEXT (NO EXCESSIVE GREY/WHITE)
    =================================================== */
 .rn-hero-wash {
   position: absolute;
@@ -403,12 +492,12 @@ html[lang='en'] .rn-body {
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(9, 27, 53, 0.72) 0%,
-    rgba(9, 27, 53, 0.42) 22%,
-    rgba(9, 27, 53, 0.14) 42%,
-    rgba(9, 27, 53, 0.34) 60%,
-    rgba(9, 27, 53, 0.74) 76%,
-    rgba(9, 27, 53, 0.86) 100%
+    rgba(9, 27, 53, 0.56) 0%,
+    rgba(9, 27, 53, 0.24) 22%,
+    rgba(9, 27, 53, 0.06) 44%,
+    rgba(9, 27, 53, 0.16) 62%,
+    rgba(9, 27, 53, 0.58) 82%,
+    rgba(9, 27, 53, 0.72) 100%
   );
 }
 
@@ -660,17 +749,48 @@ html[lang='en'] .rn-body {
 }
 
 /* ===================================================
-   JOIN #TEAMRAJANNAIK BANNER & #091522 NAVY FOOTER
+   JOIN #TEAMRAJANNAIK CINEMATIC BANNER & #091522 NAVY FOOTER
    =================================================== */
-.rn-join-portrait-mask {
-  -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 58%, transparent 100%);
+@keyframes rnJoinZoom {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.05);
+  }
 }
 
-@media (max-width: 767px) {
-  .rn-join-portrait-mask-mobile {
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+.rn-join-bg-zoom {
+  animation: rnJoinZoom 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.rn-join-portrait-mask {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 64%, rgba(0, 0, 0, 0.52) 84%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 64%, rgba(0, 0, 0, 0.52) 84%, transparent 100%);
+}
+
+.rn-join-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 620ms var(--ease-editorial),
+    transform 680ms var(--ease-editorial);
+}
+
+[data-banner-inview='true'] .rn-join-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-join-bg-zoom {
+    animation: none !important;
+  }
+  .rn-join-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

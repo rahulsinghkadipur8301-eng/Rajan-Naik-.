@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, X, FileText, Images, BookOpen, ArrowUp } from 'lucide-react';
+import { ChevronDown, Menu, X, FileText, Images, BookOpen, ArrowUp, Download } from 'lucide-react';
 import {
   COMPACT_SECTIONS,
   type CompactLang,
@@ -21,6 +21,8 @@ interface CompactHeaderProps {
   onOpenRequest: () => void;
   onOpenGallery: () => void;
   onBackToTop: () => void;
+  showInstallOption?: boolean;
+  onInstallApp?: () => void;
 }
 
 export const CompactHeader: React.FC<CompactHeaderProps> = ({
@@ -35,6 +37,8 @@ export const CompactHeader: React.FC<CompactHeaderProps> = ({
   onOpenRequest,
   onOpenGallery,
   onBackToTop,
+  showInstallOption = false,
+  onInstallApp,
 }) => {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -298,6 +302,20 @@ export const CompactHeader: React.FC<CompactHeaderProps> = ({
                     <Images className="h-4 w-4 text-[#172E50]" />
                     <span>{t.drawer.galleryCount}</span>
                   </button>
+                  {showInstallOption && onInstallApp && (
+                    <button
+                      type="button"
+                      data-testid="drawer-install-app-btn"
+                      onClick={() => {
+                        setDrawerOpen(false);
+                        onInstallApp();
+                      }}
+                      className="flex min-h-[44px] items-center gap-2.5 rounded-xl bg-[#A94308] px-4 py-2.5 text-[14px] font-semibold text-white shadow-[0_6px_16px_rgba(169,67,8,0.28)] transition-colors hover:bg-[#EF791B]"
+                    >
+                      <Download className="h-4 w-4" />
+                      <span>{t.pwa.menuLabel}</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

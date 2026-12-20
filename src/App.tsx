@@ -30,6 +30,12 @@ import { InfoStripModal } from './components/compact/InfoStripModal';
 import { PrivacyPolicyModal } from './components/compact/PrivacyPolicyModal';
 import { MobileBottomNav } from './components/compact/MobileBottomNav';
 import { ManogatPopup } from './components/modals/ManogatPopup';
+import {
+  IOSInstallSheet,
+  OfflineIndicator,
+  PWAInstallBanner,
+} from './components/compact/PWAInstallUI';
+import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall';
 
 const MANOGAT_SESSION_KEY = 'rn_manogat_seen_v1';
 
@@ -58,6 +64,8 @@ function screenIdToNavTarget(id: string): NavTarget {
 
 export default function App() {
   const { lang, setLang, t } = useCompactLanguage();
+  const isOnline = useOnlineStatus();
+  const pwa = usePWAInstall();
 
   const scrollerRef = useRef<HTMLElement | null>(null);
   const lastViewerTriggerRef = useRef<HTMLElement | null>(null);
@@ -282,7 +290,8 @@ export default function App() {
     requestOpen ||
     teamModalMode !== null ||
     infoTopic !== null ||
-    privacyOpen;
+    privacyOpen ||
+    pwa.showIOSGuide;
 
   const activeNav = screenIdToNavTarget(activeScreenId);
   const heroActive = activeScreenId === 'home';
@@ -327,6 +336,10 @@ export default function App() {
         onOpenRequest={() => setRequestOpen(true)}
         onOpenGallery={() => setViewerIndex(0)}
         onBackToTop={() => scrollToElementId('home')}
+        showInstallOption={pwa.canPromptInstall}
+        onInstallApp={() => {
+          void pwa.triggerInstall();
+        }}
       />
 
       {/* Main vertical snap scroll container */}
@@ -363,6 +376,7 @@ export default function App() {
         {/* 3-Band Social Strip + Join #Teamrajannaik Banner + #091522 Navy Footer */}
         <CompactFooter
           t={t}
+          scrollOffsetPx={scrollOffsetPx}
           onOpenJoin={() => setTeamModalMode('join')}
           onOpenFeedback={() => setTeamModalMode('feedback')}
           onOpenRequest={() => setRequestOpen(true)}
@@ -431,6 +445,26 @@ export default function App() {
         t={t}
         onClose={() => setPrivacyOpen(false)}
       />
+
+      {/* Discreet mobile PWA install banner (appears after ~8s for eligible visitors) */}
+      <PWAInstallBanner
+        visible={pwa.showBanner && !anyModalOpen}
+        t={t}
+        onInstall={() => {
+          void pwa.triggerInstall();
+        }}
+        onDismiss={pwa.dismissBanner}
+      />
+
+      {/* iPhone Safari Add-to-Home-Screen instruction sheet */}
+      <IOSInstallSheet
+        open={pwa.showIOSGuide}
+        t={t}
+        onClose={pwa.closeIOSGuide}
+      />
+
+      {/* Offline status indicator */}
+      <OfflineIndicator online={isOnline} t={t} />
     </div>
   );
 }

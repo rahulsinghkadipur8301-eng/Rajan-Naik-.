@@ -186,6 +186,21 @@ export interface CompactDictionary {
     zoomOut: string;
     resetZoom: string;
   };
+  pwa: {
+    bannerTitle: string;
+    bannerSubtitle: string;
+    installButton: string;
+    dismiss: string;
+    menuLabel: string;
+    iosTitle: string;
+    iosStep1: string;
+    iosStep2: string;
+    iosStep3: string;
+    iosStep4: string;
+    close: string;
+    offlineNotice: string;
+    offlineFormNote: string;
+  };
 }
 
 /**
@@ -459,6 +474,21 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       zoomOut: 'लहान करा',
       resetZoom: 'मूळ आकार',
     },
+    pwa: {
+      bannerTitle: 'Rajan Naik',
+      bannerSubtitle: 'नालासोपारा — विकास कामे आणि जनसंपर्क अ‍ॅप इंस्टॉल करा.',
+      installButton: 'अ‍ॅप इंस्टॉल करा',
+      dismiss: 'नंतर',
+      menuLabel: 'अ‍ॅप इंस्टॉल करा',
+      iosTitle: 'iPhone वर अ‍ॅप जोडा',
+      iosStep1: 'हे संकेतस्थळ Safari मध्ये उघडा.',
+      iosStep2: 'खालील Share आयकॉनवर टॅप करा.',
+      iosStep3: 'Add to Home Screen निवडा.',
+      iosStep4: 'वरच्या कोपऱ्यातील Add वर टॅप करा.',
+      close: 'बंद करा',
+      offlineNotice: 'ऑफलाइन मोड — जतन केलेली माहिती दिसत आहे.',
+      offlineFormNote: 'तुम्ही सध्या ऑफलाइन आहात. कृपया स्थानिक मसुदा जतन करा आणि इंटरनेट आल्यावर WhatsApp वर पाठवा.',
+    },
   },
   hi: {
     langName: 'हिन्दी',
@@ -724,6 +754,21 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       zoomOut: 'छोटा करें',
       resetZoom: 'मूल आकार',
     },
+    pwa: {
+      bannerTitle: 'Rajan Naik',
+      bannerSubtitle: 'नालासोपारा — विकास कार्य और जनसंपर्क ऐप इंस्टॉल करें।',
+      installButton: 'ऐप इंस्टॉल करें',
+      dismiss: 'बाद में',
+      menuLabel: 'ऐप इंस्टॉल करें',
+      iosTitle: 'iPhone पर ऐप जोड़ें',
+      iosStep1: 'यह वेबसाइट Safari में खोलें।',
+      iosStep2: 'नीचे Share आइकन पर टैप करें।',
+      iosStep3: 'Add to Home Screen चुनें।',
+      iosStep4: 'ऊपर दाएँ Add पर टैप करें।',
+      close: 'बंद करें',
+      offlineNotice: 'ऑफ़लाइन मोड — सहेजी गई सामग्री दिखाई दे रही है।',
+      offlineFormNote: 'आप अभी ऑफ़लाइन हैं। कृपया स्थानीय ड्राफ़्ट सेव करें और इंटरनेट होने पर WhatsApp से भेजें।',
+    },
   },
   en: {
     langName: 'English',
@@ -988,6 +1033,21 @@ export const COMPACT_TRANSLATIONS: Record<CompactLang, CompactDictionary> = {
       zoomIn: 'Zoom in',
       zoomOut: 'Zoom out',
       resetZoom: 'Reset zoom',
+    },
+    pwa: {
+      bannerTitle: 'Rajan Naik',
+      bannerSubtitle: 'MLA Nalasopara — Public Work, Development & Citizen Connect.',
+      installButton: 'Install App',
+      dismiss: 'Not now',
+      menuLabel: 'Install App',
+      iosTitle: 'Install on iPhone',
+      iosStep1: 'Open this website in Safari.',
+      iosStep2: 'Tap the Share icon.',
+      iosStep3: 'Select Add to Home Screen.',
+      iosStep4: 'Tap Add.',
+      close: 'Close',
+      offlineNotice: 'Offline mode — showing cached content.',
+      offlineFormNote: 'You are currently offline. Please save a local draft and send it on WhatsApp once back online.',
     },
   },
 };

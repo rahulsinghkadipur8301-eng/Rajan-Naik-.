@@ -141,7 +141,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
       {/* Midnight Navy vignette keeping 88% moving photo wall rich and readable */}
       <div className="rn-hero-wash" aria-hidden="true" />
 
-      <div className="relative z-10 flex w-full max-w-[1320px] flex-1 flex-col items-center justify-between px-4 pb-16 pt-5 md:px-10 md:pb-9 md:pt-7">
+      <div className="relative z-10 flex w-full max-w-[1320px] flex-1 flex-col items-center justify-between px-4 pb-16 pt-5 [@media(max-height:640px)]:pb-3.5 [@media(max-height:640px)]:pt-2 md:px-10 md:pb-9 md:pt-7">
         {/* Top block: Designation + Main Name */}
         <div
           className="flex flex-col items-center text-center will-change-transform"
@@ -168,7 +168,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
           </div>
 
           <h1
-            className="rn-display rn-deva-safe rn-enter-item mt-1 text-center font-bold text-[#FFFFFF] md:mt-1.5"
+            className="rn-display rn-deva-safe rn-enter-item mt-1 text-center font-bold text-[#FFFFFF] [@media(max-height:640px)]:mt-0.5 [@media(max-height:640px)]:!text-[36px] md:mt-1.5"
             style={{
               fontSize: isEnglish
                 ? 'clamp(40px, 10vw, 62px)'
@@ -189,7 +189,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
 
           {/* Mobile-only animated phrase strip in normal flow so it NEVER overlaps the portrait */}
           <div
-            className="rn-enter-item mt-2 flex min-h-[26px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14.5px] sm:text-[15.5px] md:hidden"
+            className="rn-enter-item mt-2 flex min-h-[26px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14.5px] sm:text-[15.5px] [@media(max-height:640px)]:mt-1 [@media(max-height:640px)]:min-h-[22px] [@media(max-height:640px)]:text-[13px] md:hidden"
             style={{ transitionDelay: '180ms' }}
             aria-live="off"
           >
@@ -215,7 +215,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
 
           {/* Centered transparent Smiling Namaste portrait (~8% larger with smooth bottom fade) */}
           <div
-            className="relative flex h-[44dvh] max-h-[420px] w-auto shrink-0 items-end justify-center sm:h-[48dvh] md:h-[58dvh] md:max-h-[590px] lg:h-[62dvh] lg:max-h-[640px] will-change-transform"
+            className="relative flex h-[44dvh] max-h-[420px] w-auto shrink-0 items-end justify-center [@media(max-height:640px)]:h-[35dvh] [@media(max-height:640px)]:max-h-[205px] sm:h-[48dvh] md:h-[58dvh] md:max-h-[590px] lg:h-[62dvh] lg:max-h-[640px] will-change-transform"
             style={{ transform: `translate3d(0, ${portraitParallaxY.toFixed(1)}px, 0)` }}
           >
             <img
@@ -245,9 +245,9 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
         </div>
 
         {/* Bottom block: FIXED untranslated Marathi slogan + Read My Message CTA */}
-        <div className="relative z-20 flex flex-col items-center gap-3 pb-1 pt-2 md:gap-4 md:pb-1 md:pt-2.5">
+        <div className="relative z-20 flex flex-col items-center gap-3 pb-1 pt-2 [@media(max-height:640px)]:gap-2 [@media(max-height:640px)]:pb-0 [@media(max-height:640px)]:pt-0.5 md:gap-4 md:pb-1 md:pt-2.5">
           <div className="rn-enter-item text-center" style={{ transitionDelay: '360ms' }}>
-            <FixedMarathiSlogan className="text-[clamp(22px,6vw,30px)] md:text-[clamp(28px,3.6vh,40px)]" />
+            <FixedMarathiSlogan className="text-[clamp(22px,6vw,30px)] [@media(max-height:640px)]:!text-[21px] md:text-[clamp(28px,3.6vh,40px)]" />
           </div>
 
           <div className="rn-enter-item" style={{ transitionDelay: '460ms' }}>
@@ -255,7 +255,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
               type="button"
               onClick={onOpenManogat}
               data-testid="hero-read-message-btn"
-              className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#091B35] px-6 py-2.5 text-[14.5px] font-semibold text-[#FFFFFF] shadow-[0_12px_28px_rgba(9,21,34,0.44)] ring-1 ring-[#FFD493]/35 transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#A94308] hover:shadow-[0_14px_30px_rgba(169,67,8,0.42)] active:translate-y-0 md:min-h-[48px] md:px-7 md:text-[15px]"
+              className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#091B35] px-6 py-2.5 text-[14.5px] font-semibold text-[#FFFFFF] shadow-[0_12px_28px_rgba(9,21,34,0.44)] ring-1 ring-[#FFD493]/35 transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#A94308] hover:shadow-[0_14px_30px_rgba(169,67,8,0.42)] active:translate-y-0 [@media(max-height:640px)]:min-h-[44px] [@media(max-height:640px)]:px-5 [@media(max-height:640px)]:py-2 [@media(max-height:640px)]:text-[13.5px] md:min-h-[48px] md:px-7 md:text-[15px]"
             >
               <span>{t.heroCta}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -270,7 +270,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
         onClick={onScrollNext}
         aria-label={t.aria.scrollDown}
         data-testid="hero-scroll-down-btn"
-        className="rn-icon-circle absolute bottom-4 left-4 z-20 h-11 w-11 md:bottom-6 md:left-10"
+        className="rn-icon-circle absolute bottom-4 left-4 z-20 h-11 w-11 [@media(max-height:640px)]:bottom-3.5 [@media(max-height:640px)]:left-2.5 md:bottom-6 md:left-10"
       >
         <ArrowDown className="h-4 w-4" strokeWidth={2} />
       </button>
@@ -282,7 +282,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
         aria-label={motionPaused ? t.aria.resumeMotion : t.aria.pauseMotion}
         aria-pressed={motionPaused}
         data-testid="hero-motion-toggle-btn"
-        className="rn-icon-circle absolute bottom-4 right-4 z-20 h-11 w-11 md:bottom-6 md:right-10"
+        className="rn-icon-circle absolute bottom-4 right-4 z-20 h-11 w-11 [@media(max-height:640px)]:bottom-3.5 [@media(max-height:640px)]:right-2.5 md:bottom-6 md:right-10"
       >
         {motionPaused ? (
           <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />

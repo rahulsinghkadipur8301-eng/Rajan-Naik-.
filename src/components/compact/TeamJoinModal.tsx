@@ -125,6 +125,10 @@ export const TeamJoinModal: React.FC<TeamJoinModalProps> = ({
       try {
         const text = buildSummaryText();
         if (kind === 'whatsapp') {
+          if (typeof navigator !== 'undefined' && !navigator.onLine) {
+            setErrorMsg(t.pwa.offlineFormNote);
+            return;
+          }
           const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
           const link = document.createElement('a');
           link.href = url;

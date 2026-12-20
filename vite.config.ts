@@ -13,21 +13,22 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'bjp-logo.svg',
           'apple-touch-icon.png',
+          'favicon-32x32.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
           'offline.html',
+          'images/rajan-naik-hero-cutout.png',
+          'bjp-logo.svg',
         ],
         manifest: {
           id: '/',
           name: 'Rajan Naik',
           short_name: 'Rajan Naik',
-          description:
-            'राजन नाईक, आमदार · नालासोपारा — स्थानिक विकास कामे, सार्वजनिक जीवनातील वाटचाल आणि ५५ मूळ छायाचित्रांचा डिजिटल संग्रह.',
+          description: 'MLA Nalasopara — Public Work, Development and Citizen Connect',
           theme_color: '#FFFFFF',
-          background_color: '#FFFFFF',
+          background_color: '#FCFAF6',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
@@ -52,21 +53,15 @@ export default defineConfig(() => {
               type: 'image/png',
               purpose: 'maskable',
             },
-            {
-              src: '/bjp-logo.svg',
-              sizes: 'any',
-              type: 'image/svg+xml',
-              purpose: 'any',
-            },
           ],
         },
         workbox: {
-          cacheId: 'rajan-naik-v4-navy',
+          cacheId: 'rajan-naik-v5-pwa',
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-          globPatterns: ['**/*.{js,css,html,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2}', 'pwa-*.png', 'apple-touch-icon.png', 'favicon-32x32.png', 'images/rajan-naik-hero-cutout.png'],
           globIgnores: [
             '**/images/gallery/**',
             '**/images/gallery-thumb/**',
@@ -78,10 +73,14 @@ export default defineConfig(() => {
           navigateFallbackDenylist: [/^\/api\//, /\.pdf$/i],
           runtimeCaching: [
             {
+              urlPattern: /^\/api\//i,
+              handler: 'NetworkOnly',
+            },
+            {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'google-fonts-stylesheets-v2',
+                cacheName: 'google-fonts-stylesheets-v3',
                 expiration: {maxEntries: 12, maxAgeSeconds: 60 * 60 * 24 * 365},
                 cacheableResponse: {statuses: [0, 200]},
               },
@@ -90,8 +89,8 @@ export default defineConfig(() => {
               urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'google-fonts-webfonts-v2',
-                expiration: {maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365},
+                cacheName: 'google-fonts-webfonts-v3',
+                expiration: {maxEntries: 24, maxAgeSeconds: 60 * 60 * 24 * 365},
                 cacheableResponse: {statuses: [0, 200]},
               },
             },
@@ -99,8 +98,8 @@ export default defineConfig(() => {
               urlPattern: /\/images\/gallery-thumb\/.*/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'gallery-thumbs-v2',
-                expiration: {maxEntries: 64, maxAgeSeconds: 60 * 60 * 24 * 30},
+                cacheName: 'gallery-thumbs-v3',
+                expiration: {maxEntries: 70, maxAgeSeconds: 60 * 60 * 24 * 30},
                 cacheableResponse: {statuses: [0, 200]},
               },
             },
@@ -108,16 +107,17 @@ export default defineConfig(() => {
               urlPattern: /\/images\/(gallery-medium|gallery)\/.*/i,
               handler: 'StaleWhileRevalidate',
               options: {
-                cacheName: 'gallery-photos-v2',
-                expiration: {maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 30},
+                cacheName: 'gallery-photos-v3',
+                expiration: {maxEntries: 90, maxAgeSeconds: 60 * 60 * 24 * 30},
                 cacheableResponse: {statuses: [0, 200]},
               },
             },
           ],
         },
         devOptions: {
-          enabled: false,
+          enabled: true,
           type: 'module',
+          navigateFallback: '/index.html',
         },
       }),
       // Copies src/assets into dist/ so root-relative URLs still resolve
