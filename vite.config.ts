@@ -12,16 +12,7 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: [
-          'apple-touch-icon.png',
-          'favicon-32x32.png',
-          'pwa-192x192.png',
-          'pwa-512x512.png',
-          'pwa-maskable-512x512.png',
-          'offline.html',
-          'images/rajan-naik-hero-cutout.png',
-          'bjp-logo.svg',
-        ],
+        includeAssets: [],
         manifest: {
           id: '/',
           name: 'Rajan Naik',
@@ -56,7 +47,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'rajan-naik-v5-pwa',
+          cacheId: 'rajan-naik-v6-pwa',
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,

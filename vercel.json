@@ -1,8 +1,41 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|bjp-logo\\.svg|.*\\.png|.*\\.webmanifest|sw\\.js|workbox-.*|offline\\.html).*)",
+      "source": "/((?!api/|assets/|images/|documents/|bjp-logo\\.svg|pdf\\.worker\\.min\\.mjs|.*\\.png|.*\\.webp|.*\\.webmanifest|sw\\.js|workbox-.*|offline\\.html).*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/workbox-(.*).js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
     }
   ]
 }
