@@ -26,7 +26,7 @@ function renderSplitPhrase(text: string, isRight: boolean, phraseKey: number, in
       className={
         inline
           ? 'inline-flex flex-wrap items-center justify-center gap-x-1.5 leading-[1.24]'
-          : 'flex flex-col items-center gap-0.5 leading-[1.08]'
+          : 'flex flex-col items-center gap-1 leading-[1.16]'
       }
       style={{
         textShadow:
@@ -133,6 +133,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
       id="home"
       className="rn-hero-screen flex flex-col items-center justify-center"
       data-entered={entered ? 'true' : 'false'}
+      data-paused={motionPaused ? 'true' : 'false'}
       data-testid="compact-hero"
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={() => onHoverWallPhoto?.(null)}
@@ -141,10 +142,10 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
       {/* Midnight Navy vignette keeping 88% moving photo wall rich and readable */}
       <div className="rn-hero-wash" aria-hidden="true" />
 
-      <div className="relative z-10 flex w-full max-w-[1320px] flex-1 flex-col items-center justify-between px-4 pb-16 pt-5 [@media(max-height:640px)]:pb-3.5 [@media(max-height:640px)]:pt-2 md:px-10 md:pb-9 md:pt-7">
-        {/* Top block: Designation + Main Name */}
+      <div className="relative z-10 flex h-full w-full max-w-[1320px] flex-1 flex-col items-center justify-between px-3.5 pb-3 pt-3 [@media(max-height:640px)]:py-2 sm:px-5 sm:pb-4 sm:pt-4 md:px-10 md:pb-6 md:pt-6">
+        {/* Top block: Designation + Matte Sculpted 3D Main Name */}
         <div
-          className="flex flex-col items-center text-center will-change-transform"
+          className="relative z-20 flex shrink-0 flex-col items-center text-center will-change-transform"
           style={{ transform: `translate3d(0, ${headingParallaxY.toFixed(1)}px, 0)` }}
         >
           <div
@@ -156,7 +157,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
               aria-hidden="true"
             />
             <p
-              className="rn-body text-[12px] font-semibold tracking-[0.14em] text-[#FFF3DC] md:text-[13.5px]"
+              className="rn-body text-[11.5px] font-semibold tracking-[0.14em] text-[#FFF3DC] sm:text-[12.5px] md:text-[13.5px]"
               style={{ textShadow: '0 2px 10px rgba(9, 21, 34, 0.85)' }}
             >
               {t.designation}
@@ -168,28 +169,27 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
           </div>
 
           <h1
-            className="rn-display rn-deva-safe rn-enter-item mt-1 text-center font-bold text-[#FFFFFF] [@media(max-height:640px)]:mt-0.5 [@media(max-height:640px)]:!text-[36px] md:mt-1.5"
+            className="rn-display rn-deva-safe rn-enter-item rn-hero-3d-title mt-1 text-center font-bold [@media(max-height:640px)]:mt-0.5 [@media(max-height:640px)]:!text-[36px] md:mt-1.5"
             style={{
               fontSize: isEnglish
-                ? 'clamp(40px, 10vw, 62px)'
-                : 'clamp(42px, 11vw, 62px)',
-              textShadow: '0 4px 20px rgba(9, 21, 34, 0.72)',
+                ? 'clamp(38px, 9.6vw, 60px)'
+                : 'clamp(40px, 10.6vw, 62px)',
               transitionDelay: '100ms',
             }}
           >
             {isEnglish ? (
-              <span className="inline-flex flex-wrap items-baseline justify-center gap-x-3 md:text-[clamp(62px,7.8vh,104px)]">
-                <span className="text-[#FFFFFF]">{t.firstName}</span>
-                <span className="font-semibold italic text-[#FFD493]">{t.lastName}</span>
+              <span className="inline-flex flex-wrap items-baseline justify-center gap-x-3 md:text-[clamp(62px,7.8vh,102px)]">
+                <span>{t.firstName}</span>
+                <span className="font-semibold italic text-[#E7D4B1]">{t.lastName}</span>
               </span>
             ) : (
-              <span className="text-[#FFFFFF] md:text-[clamp(64px,8.2vh,110px)]">{t.fullName}</span>
+              <span className="md:text-[clamp(64px,8vh,106px)]">{t.fullName}</span>
             )}
           </h1>
 
           {/* Mobile-only animated phrase strip in normal flow so it NEVER overlaps the portrait */}
           <div
-            className="rn-enter-item mt-2 flex min-h-[26px] flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[14.5px] sm:text-[15.5px] [@media(max-height:640px)]:mt-1 [@media(max-height:640px)]:min-h-[22px] [@media(max-height:640px)]:text-[13px] md:hidden"
+            className="rn-enter-item relative z-20 mt-1.5 flex min-h-[24px] flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5 pb-0.5 text-[13.5px] sm:text-[15px] [@media(max-height:640px)]:mt-0.5 [@media(max-height:640px)]:min-h-[20px] [@media(max-height:640px)]:text-[12px] md:hidden"
             style={{ transitionDelay: '180ms' }}
             aria-live="off"
           >
@@ -199,13 +199,13 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
           </div>
         </div>
 
-        {/* Center block: Desktop side phrases flanking larger Smiling Namaste cutout */}
-        <div className="relative flex min-h-0 w-full flex-1 items-end justify-center pt-2 md:pt-1">
+        {/* Center block: Desktop side phrases flanking flexible Smiling Namaste cutout */}
+        <div className="relative flex min-h-0 w-full flex-1 items-end justify-center overflow-visible pt-1 md:pt-0">
           {/* Desktop left phrase */}
           <div
-            className="rn-enter-item pointer-events-none hidden md:flex md:w-[240px] md:shrink-0 md:items-center md:justify-center md:self-center md:pb-8 lg:w-[280px]"
+            className="rn-enter-item pointer-events-none hidden md:flex md:w-[240px] md:shrink-0 md:items-center md:justify-center md:self-center md:pb-12 lg:w-[290px]"
             style={{
-              fontSize: 'clamp(22px, 2.5vw, 32px)',
+              fontSize: 'clamp(22px, 2.4vw, 31px)',
               transitionDelay: '220ms',
             }}
             aria-live="off"
@@ -213,9 +213,9 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
             {renderSplitPhrase(currentPair[0], false, phraseIdx)}
           </div>
 
-          {/* Centered transparent Smiling Namaste portrait (~8% larger with smooth bottom fade) */}
+          {/* Centered transparent Smiling Namaste portrait flexibly sized to viewport height */}
           <div
-            className="relative flex h-[44dvh] max-h-[420px] w-auto shrink-0 items-end justify-center [@media(max-height:640px)]:h-[35dvh] [@media(max-height:640px)]:max-h-[205px] sm:h-[48dvh] md:h-[58dvh] md:max-h-[590px] lg:h-[62dvh] lg:max-h-[640px] will-change-transform"
+            className="relative flex h-full max-h-[520px] min-h-0 w-auto shrink items-end justify-center will-change-transform md:max-h-[600px]"
             style={{ transform: `translate3d(0, ${portraitParallaxY.toFixed(1)}px, 0)` }}
           >
             <img
@@ -226,16 +226,16 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
               fetchPriority="high"
               decoding="async"
               draggable={false}
-              className="rn-enter-portrait rn-hero-portrait-mask relative z-10 h-full w-auto max-w-[92vw] select-none object-contain object-bottom md:max-w-none"
+              className="rn-enter-portrait rn-hero-portrait-mask relative z-10 h-full max-h-full w-auto max-w-[90vw] select-none object-contain object-bottom md:max-w-none"
               style={{ transitionDelay: '200ms' }}
             />
           </div>
 
           {/* Desktop right phrase */}
           <div
-            className="rn-enter-item pointer-events-none hidden md:flex md:w-[240px] md:shrink-0 md:items-center md:justify-center md:self-center md:pb-8 lg:w-[280px]"
+            className="rn-enter-item pointer-events-none hidden md:flex md:w-[240px] md:shrink-0 md:items-center md:justify-center md:self-center md:pb-12 lg:w-[290px]"
             style={{
-              fontSize: 'clamp(22px, 2.5vw, 32px)',
+              fontSize: 'clamp(22px, 2.4vw, 31px)',
               transitionDelay: '260ms',
             }}
             aria-live="off"
@@ -244,52 +244,100 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
           </div>
         </div>
 
-        {/* Bottom block: FIXED untranslated Marathi slogan + Read My Message CTA */}
-        <div className="relative z-20 flex flex-col items-center gap-3 pb-1 pt-2 [@media(max-height:640px)]:gap-2 [@media(max-height:640px)]:pb-0 [@media(max-height:640px)]:pt-0.5 md:gap-4 md:pb-1 md:pt-2.5">
-          <div className="rn-enter-item text-center" style={{ transitionDelay: '360ms' }}>
-            <FixedMarathiSlogan className="text-[clamp(22px,6vw,30px)] [@media(max-height:640px)]:!text-[21px] md:text-[clamp(28px,3.6vh,40px)]" />
+        {/* Bottom block: FIXED Marathi slogan + CTA flanked by Scroll/Pause buttons + tiny Social icon buttons */}
+        <div className="relative z-20 flex w-full shrink-0 flex-col items-center gap-2 pt-1 [@media(max-height:640px)]:gap-1.5 md:gap-2.5 md:pt-1.5">
+          <div className="rn-enter-item text-center" style={{ transitionDelay: '340ms' }}>
+            <FixedMarathiSlogan className="text-[clamp(20px,5.6vw,29px)] [@media(max-height:640px)]:!text-[19px] md:text-[clamp(28px,3.4vh,38px)]" />
           </div>
 
-          <div className="rn-enter-item" style={{ transitionDelay: '460ms' }}>
+          {/* Action bar: Scroll down | Read My Message | Pause/Play (guarantees zero overlap/clipping at any height) */}
+          <div className="rn-enter-item flex w-full items-center justify-between gap-2 md:justify-center" style={{ transitionDelay: '420ms' }}>
+            <button
+              type="button"
+              onClick={onScrollNext}
+              aria-label={t.aria.scrollDown}
+              data-testid="hero-scroll-down-btn"
+              className="rn-icon-circle h-11 w-11 shrink-0 md:absolute md:bottom-0 md:left-0"
+            >
+              <ArrowDown className="h-4 w-4" strokeWidth={2} />
+            </button>
+
             <button
               type="button"
               onClick={onOpenManogat}
               data-testid="hero-read-message-btn"
-              className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#091B35] px-6 py-2.5 text-[14.5px] font-semibold text-[#FFFFFF] shadow-[0_12px_28px_rgba(9,21,34,0.44)] ring-1 ring-[#FFD493]/35 transition-all duration-250 hover:-translate-y-0.5 hover:bg-[#A94308] hover:shadow-[0_14px_30px_rgba(169,67,8,0.42)] active:translate-y-0 [@media(max-height:640px)]:min-h-[44px] [@media(max-height:640px)]:px-5 [@media(max-height:640px)]:py-2 [@media(max-height:640px)]:text-[13.5px] md:min-h-[48px] md:px-7 md:text-[15px]"
+              className="group inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#091B35] px-5 py-2 text-[14px] font-semibold text-[#FFFFFF] shadow-[0_10px_24px_rgba(9,21,34,0.44)] ring-1 ring-[#BE9258]/45 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#A94308] active:translate-y-0 md:min-h-[46px] md:px-7 md:text-[15px]"
             >
               <span>{t.heroCta}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
+
+            <button
+              type="button"
+              onClick={onToggleMotion}
+              aria-label={motionPaused ? t.aria.resumeMotion : t.aria.pauseMotion}
+              aria-pressed={motionPaused}
+              data-testid="hero-motion-toggle-btn"
+              className="rn-icon-circle h-11 w-11 shrink-0 md:absolute md:bottom-0 md:right-0"
+            >
+              {motionPaused ? (
+                <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
+              ) : (
+                <Pause className="h-4 w-4" strokeWidth={2} />
+              )}
+            </button>
+          </div>
+
+          {/* Discreet tiny verified social icon buttons on the main hero screen */}
+          <div
+            className="rn-enter-item flex items-center justify-center gap-2.5"
+            style={{ transitionDelay: '480ms' }}
+            aria-label={t.connect.officialChannelsOnly}
+          >
+            <a
+              href="https://www.instagram.com/mla_rajannaikbjp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @mla_rajannaikbjp"
+              title="Instagram @mla_rajannaikbjp"
+              data-testid="hero-social-instagram"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#BE9258]/45 bg-[#091B35]/85 text-[#F4EFE6] transition-colors hover:border-[#FFD493] hover:bg-[#A94308] [@media(min-height:641px)]:h-8 [@media(min-height:641px)]:w-8"
+            >
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a
+              href="https://www.facebook.com/rajannaikbjp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook @rajannaikbjp"
+              title="Facebook @rajannaikbjp"
+              data-testid="hero-social-facebook"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#BE9258]/45 bg-[#091B35]/85 text-[#F4EFE6] transition-colors hover:border-[#FFD493] hover:bg-[#A94308] [@media(min-height:641px)]:h-8 [@media(min-height:641px)]:w-8"
+            >
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden="true" fill="currentColor">
+                <path d="M13.5 21v-7.5h2.55l.38-3H13.5V8.58c0-.87.24-1.46 1.49-1.46h1.6V4.43A21.3 21.3 0 0 0 14.25 4.3c-2.31 0-3.9 1.41-3.9 4v2.22H7.75v3h2.6V21h3.15Z" />
+              </svg>
+            </a>
+            <a
+              href="https://x.com/Rajannaikbjp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X @Rajannaikbjp"
+              title="X @Rajannaikbjp"
+              data-testid="hero-social-x"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[#BE9258]/45 bg-[#091B35]/85 text-[#F4EFE6] transition-colors hover:border-[#FFD493] hover:bg-[#A94308] [@media(min-height:641px)]:h-8 [@media(min-height:641px)]:w-8"
+            >
+              <svg viewBox="0 0 24 24" className="h-3 w-3" aria-hidden="true" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
-
-      {/* Bottom-left circular white scroll arrow (min 44px touch target) */}
-      <button
-        type="button"
-        onClick={onScrollNext}
-        aria-label={t.aria.scrollDown}
-        data-testid="hero-scroll-down-btn"
-        className="rn-icon-circle absolute bottom-4 left-4 z-20 h-11 w-11 [@media(max-height:640px)]:bottom-3.5 [@media(max-height:640px)]:left-2.5 md:bottom-6 md:left-10"
-      >
-        <ArrowDown className="h-4 w-4" strokeWidth={2} />
-      </button>
-
-      {/* Bottom-right circular white motion pause/resume button (min 44px touch target) */}
-      <button
-        type="button"
-        onClick={onToggleMotion}
-        aria-label={motionPaused ? t.aria.resumeMotion : t.aria.pauseMotion}
-        aria-pressed={motionPaused}
-        data-testid="hero-motion-toggle-btn"
-        className="rn-icon-circle absolute bottom-4 right-4 z-20 h-11 w-11 [@media(max-height:640px)]:bottom-3.5 [@media(max-height:640px)]:right-2.5 md:bottom-6 md:right-10"
-      >
-        {motionPaused ? (
-          <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
-        ) : (
-          <Pause className="h-4 w-4" strokeWidth={2} />
-        )}
-      </button>
     </section>
   );
 };

@@ -128,7 +128,7 @@ export const COMPACT_SECTIONS: readonly CompactSectionDef[] = [
     number: '03',
     order: 3,
     row1Ids: [10, 45, 29, 7],
-    row2Ids: [50, 54, 38, 6],
+    row2Ids: [50, 38, 54, 6],
     navGroup: 'photos',
   },
   {

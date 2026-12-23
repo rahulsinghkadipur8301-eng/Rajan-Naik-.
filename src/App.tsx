@@ -226,7 +226,8 @@ export default function App() {
       },
       {
         root: scroller,
-        threshold: 0.08,
+        threshold: 0.02,
+        rootMargin: '80px 0px',
       },
     );
 

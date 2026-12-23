@@ -93,13 +93,11 @@
 .rn-display {
   font-family: var(--font-display-deva);
   letter-spacing: 0;
-  font-feature-settings: "locl" 0;
 }
 
 html[lang='en'] .rn-display {
   font-family: var(--font-display-en);
   letter-spacing: -0.02em;
-  font-feature-settings: normal;
 }
 
 /* Editorial H3 subheadings: crisp Noto Sans Devanagari for flawless Marathi/Hindi conjuncts (e.g. र्य), Playfair Display on English */
@@ -117,7 +115,6 @@ html[lang='en'] .rn-h3 {
   font-family: var(--font-display-deva);
   letter-spacing: 0;
   line-height: 1.32;
-  font-feature-settings: "locl" 0;
 }
 
 .rn-body {
@@ -170,20 +167,14 @@ html[lang='en'] .rn-body {
   border-radius: 999px;
 }
 
-/* Hero stays full viewport (with natural min-height safety for very short screens) */
+/* Hero locked cleanly to visible viewport height so bottom buttons NEVER slip under fixed bottom nav */
 .rn-hero-screen {
   position: relative;
-  min-height: var(--section-h);
-  height: auto;
+  height: var(--section-h);
+  min-height: 430px;
   width: 100%;
-  overflow-x: clip;
+  overflow: clip;
   scroll-snap-align: start;
-}
-
-@media (min-width: 1024px) and (min-height: 680px) {
-  .rn-hero-screen {
-    height: var(--section-h);
-  }
 }
 
 /* Editorial sections: NEVER fixed height, NEVER overflow:hidden clipping */
@@ -501,6 +492,47 @@ html[lang='en'] .rn-body {
   );
 }
 
+/* Matte sculpted 3D Hero Title — pure architectural extrusion depth, ZERO shine, glare, or gloss */
+@keyframes rnHeroTitleFloat3D {
+  0% {
+    transform: perspective(900px) rotateX(8deg) rotateY(-5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(900px) rotateX(3deg) rotateY(5deg) translate3d(0, -5px, 0);
+  }
+  100% {
+    transform: perspective(900px) rotateX(8deg) rotateY(-5deg) translate3d(0, 0, 0);
+  }
+}
+
+.rn-hero-3d-title {
+  color: #F4EFE6;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: rnHeroTitleFloat3D 9.5s ease-in-out infinite;
+  text-shadow:
+    0 1px 0 #D8CEBC,
+    0 2px 0 #C4B69E,
+    1px 3px 0 #46536A,
+    1px 4px 0 #313E54,
+    2px 5px 0 #212D40,
+    2px 6px 0 #182334,
+    3px 7px 0 #101A29,
+    3px 8px 0 #0B1420,
+    4px 12px 18px rgba(7, 14, 24, 0.62);
+}
+
+.rn-hero-screen[data-paused='true'] .rn-hero-3d-title {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rn-hero-3d-title {
+    animation: none !important;
+    transform: perspective(900px) rotateX(5deg) !important;
+  }
+}
+
 /* Smooth gradual bottom alpha mask with NO hard horizontal cutoff */
 .rn-hero-portrait-mask {
   filter: drop-shadow(0 8px 26px rgba(9, 21, 34, 0.56));
@@ -650,11 +682,11 @@ html[lang='en'] .rn-body {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 16px;
-  border: 2px solid #FFFFFF;
+  border-radius: 18px;
+  border: 2.5px solid #FFFFFF;
   background-color: #F5F2EC;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(9, 27, 53, 0.14), 0 2px 6px rgba(9, 27, 53, 0.08);
+  box-shadow: 0 12px 30px rgba(9, 27, 53, 0.16), 0 3px 8px rgba(9, 27, 53, 0.08);
   cursor: pointer;
   padding: 0;
   transform: perspective(900px) translate3d(0, 0, 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1);
@@ -683,9 +715,21 @@ html[lang='en'] .rn-body {
   transform: scale(1);
 }
 
+@media (min-width: 1024px) {
+  .rn-deck-card {
+    max-height: 258px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .rn-deck-card {
+    max-height: 286px;
+  }
+}
+
 @media (max-width: 767px) {
   .rn-deck-card {
-    border-radius: 13px;
+    border-radius: 14px;
   }
 }
 

@@ -70,7 +70,7 @@ if (!self.define) {
 define(['./workbox-1d80cd98'], (function (workbox) { 'use strict';
 
   workbox.setCacheNameDetails({
-    prefix: "rajan-naik-v5-pwa"
+    prefix: "rajan-naik-v6-pwa"
   });
   self.skipWaiting();
   workbox.clientsClaim();
@@ -84,7 +84,7 @@ define(['./workbox-1d80cd98'], (function (workbox) { 'use strict';
     "revision": "3ca0b8505b4bec776b69afdba2768812"
   }, {
     "url": "/index.html",
-    "revision": "0.58pl3h262mo"
+    "revision": "0.95ddh92lhu8"
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("/index.html"), {

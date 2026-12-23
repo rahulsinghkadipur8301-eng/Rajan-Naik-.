@@ -232,8 +232,8 @@ export const PhotoRow: React.FC<PhotoRowProps> = ({
     >
       {/* Two persistent 4:3 slots (or centered single slot on odd final slide) with stacked crossfade layers */}
       <div
-        className={`grid w-full gap-2.5 md:gap-3 ${
-          isSingleCardSlide ? 'mx-auto max-w-[66%] grid-cols-1' : 'grid-cols-2'
+        className={`grid w-full gap-3 sm:gap-3.5 lg:gap-4 ${
+          isSingleCardSlide ? 'mx-auto w-full grid-cols-1 sm:max-w-[72%]' : 'grid-cols-1 sm:grid-cols-2'
         }`}
       >
         {(isSingleCardSlide ? [0] : [0, 1]).map((slotIdx) => {
@@ -274,7 +274,10 @@ export const PhotoRow: React.FC<PhotoRowProps> = ({
                     data-visible={isCurrent ? 'true' : 'false'}
                     className="rn-deck-layer select-none"
                     style={{
-                      objectPosition: candidate.ratio < 0.9 ? 'center 18%' : 'center 26%',
+                      objectPosition:
+                        candidate.ratio < 0.9
+                          ? 'center 18%'
+                          : candidate.desktopFocal || 'center 25%',
                     }}
                   />
                 );
