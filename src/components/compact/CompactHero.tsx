@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { CompactLang } from '../../data/compactManifest';
 import type { CompactDictionary } from '../../data/compactTranslations';
 import { HERO_CUTOUT_HEIGHT, HERO_CUTOUT_PATH, HERO_CUTOUT_WIDTH } from '../../data/photoMedia';
@@ -10,10 +10,7 @@ interface CompactHeroProps {
   t: CompactDictionary;
   entered: boolean;
   motionPaused: boolean;
-  scrollOffsetPx?: number;
-  onToggleMotion: () => void;
   onOpenManogat: () => void;
-  onScrollNext: () => void;
   onHoverWallPhoto?: (photoId: string | null) => void;
   onClickWallPhoto?: (viewerIndex: number) => void;
 }
@@ -60,15 +57,12 @@ function renderSplitPhrase(text: string, isRight: boolean, phraseKey: number, in
  * - Fixed untranslated Marathi slogan across all languages
  * - Single primary Read My Message CTA
  */
-export const CompactHero: React.FC<CompactHeroProps> = ({
+export const CompactHero: React.FC<CompactHeroProps> = React.memo(({
   lang,
   t,
   entered,
   motionPaused,
-  scrollOffsetPx = 0,
-  onToggleMotion,
   onOpenManogat,
-  onScrollNext,
   onHoverWallPhoto,
   onClickWallPhoto,
 }) => {
@@ -90,10 +84,7 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
 
   const currentPair = t.heroPhrases[phraseIdx] ?? t.heroPhrases[0];
 
-  // Subtle GPU-only parallax while hero is on screen
-  const clampedScroll = Math.max(0, Math.min(480, scrollOffsetPx));
-  const headingParallaxY = motionPaused ? 0 : clampedScroll * -0.1;
-  const portraitParallaxY = motionPaused ? 0 : clampedScroll * 0.06;
+  // Parallax runs via GPU CSS variables (--rn-hero-y / --rn-portrait-y) set in App.tsx rAF loop (zero React re-renders on scroll)
 
   const findWallTileAtPoint = (clientX: number, clientY: number): HTMLElement | null => {
     const tiles = document.querySelectorAll<HTMLElement>('.rn-wall-tile[data-wall-photo-id]');
@@ -145,8 +136,10 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
       <div className="relative z-10 flex h-full w-full max-w-[1320px] flex-1 flex-col items-center justify-between px-3.5 pb-3 pt-3 [@media(max-height:640px)]:py-2 sm:px-5 sm:pb-4 sm:pt-4 md:px-10 md:pb-6 md:pt-6">
         {/* Top block: Designation + Matte Sculpted 3D Main Name */}
         <div
-          className="relative z-20 flex shrink-0 flex-col items-center text-center will-change-transform"
-          style={{ transform: `translate3d(0, ${headingParallaxY.toFixed(1)}px, 0)` }}
+          className="relative z-20 flex shrink-0 flex-col items-center text-center"
+          style={{
+            transform: motionPaused ? 'none' : 'translate3d(0, var(--rn-hero-y, 0px), 0)',
+          }}
         >
           <div
             className="rn-enter-item flex items-center gap-3 md:gap-4"
@@ -215,8 +208,10 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
 
           {/* Centered transparent Smiling Namaste portrait flexibly sized to viewport height */}
           <div
-            className="relative flex h-full max-h-[520px] min-h-0 w-auto shrink items-end justify-center will-change-transform md:max-h-[600px]"
-            style={{ transform: `translate3d(0, ${portraitParallaxY.toFixed(1)}px, 0)` }}
+            className="relative flex h-full max-h-[520px] min-h-0 w-auto shrink items-end justify-center md:max-h-[600px]"
+            style={{
+              transform: motionPaused ? 'none' : 'translate3d(0, var(--rn-portrait-y, 0px), 0)',
+            }}
           >
             <img
               src={HERO_CUTOUT_PATH}
@@ -244,24 +239,14 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
           </div>
         </div>
 
-        {/* Bottom block: FIXED Marathi slogan + CTA flanked by Scroll/Pause buttons + tiny Social icon buttons */}
+        {/* Bottom block: FIXED Marathi slogan + centered CTA + tiny Social icon buttons */}
         <div className="relative z-20 flex w-full shrink-0 flex-col items-center gap-2 pt-1 [@media(max-height:640px)]:gap-1.5 md:gap-2.5 md:pt-1.5">
           <div className="rn-enter-item text-center" style={{ transitionDelay: '340ms' }}>
             <FixedMarathiSlogan className="text-[clamp(20px,5.6vw,29px)] [@media(max-height:640px)]:!text-[19px] md:text-[clamp(28px,3.4vh,38px)]" />
           </div>
 
-          {/* Action bar: Scroll down | Read My Message | Pause/Play (guarantees zero overlap/clipping at any height) */}
-          <div className="rn-enter-item flex w-full items-center justify-between gap-2 md:justify-center" style={{ transitionDelay: '420ms' }}>
-            <button
-              type="button"
-              onClick={onScrollNext}
-              aria-label={t.aria.scrollDown}
-              data-testid="hero-scroll-down-btn"
-              className="rn-icon-circle h-11 w-11 shrink-0 md:absolute md:bottom-0 md:left-0"
-            >
-              <ArrowDown className="h-4 w-4" strokeWidth={2} />
-            </button>
-
+          {/* Centered primary CTA */}
+          <div className="rn-enter-item flex w-full items-center justify-center" style={{ transitionDelay: '420ms' }}>
             <button
               type="button"
               onClick={onOpenManogat}
@@ -270,21 +255,6 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
             >
               <span>{t.heroCta}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleMotion}
-              aria-label={motionPaused ? t.aria.resumeMotion : t.aria.pauseMotion}
-              aria-pressed={motionPaused}
-              data-testid="hero-motion-toggle-btn"
-              className="rn-icon-circle h-11 w-11 shrink-0 md:absolute md:bottom-0 md:right-0"
-            >
-              {motionPaused ? (
-                <Play className="h-4 w-4 translate-x-[1px]" strokeWidth={2} />
-              ) : (
-                <Pause className="h-4 w-4" strokeWidth={2} />
-              )}
             </button>
           </div>
 
@@ -340,4 +310,5 @@ export const CompactHero: React.FC<CompactHeroProps> = ({
       </div>
     </section>
   );
-};
+});
+CompactHero.displayName = 'CompactHero';

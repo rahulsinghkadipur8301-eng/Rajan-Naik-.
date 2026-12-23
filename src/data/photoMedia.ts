@@ -1,9 +1,9 @@
 import { PHOTO_DIMENSIONS } from './photoDimensions';
 import type { PhotoRecord } from './photos';
 
-export const HERO_CUTOUT_PATH = '/images/rajan-naik-hero-cutout.png';
-export const HERO_CUTOUT_WIDTH = 1024;
-export const HERO_CUTOUT_HEIGHT = 1536;
+export const HERO_CUTOUT_PATH = '/images/rajan-naik-hero-cutout.webp';
+export const HERO_CUTOUT_WIDTH = 860;
+export const HERO_CUTOUT_HEIGHT = 1290;
 
 export const OFFICIAL_SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/rajannaikbjp',

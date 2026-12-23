@@ -47,7 +47,7 @@ function renderHighlightedParagraph(text: string): React.ReactNode {
  * - Desktop order: ~65% written content / ~35% foreground 2-photo slideshow alternating (Row 2 flips left/right)
  * - ZERO white text cards, ZERO backdrop blur panels, sits directly over the 40% moving photo wall on #FCFAF6.
  */
-export const EditorialSection: React.FC<EditorialSectionProps> = ({
+export const EditorialSection: React.FC<EditorialSectionProps> = React.memo(({
   section,
   lang,
   t,
@@ -124,12 +124,12 @@ export const EditorialSection: React.FC<EditorialSectionProps> = ({
             style={{ transitionDelay: '90ms' }}
             data-testid="section04-featured-podium-photo"
           >
-            <div className="relative aspect-[1314/762] w-full overflow-hidden">
+            <div className="relative aspect-[1200/696] w-full overflow-hidden">
               <img
-                src="/assets/aistudio/Screenshot_2026-12-23_at_3.48.39_PM_25af5dec.png"
+                src="/images/section04-podium.webp"
                 alt={copy.row1Heading}
-                width={1314}
-                height={762}
+                width={1200}
+                height={696}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full scale-[1.09] select-none object-cover object-center"
@@ -279,4 +279,5 @@ export const EditorialSection: React.FC<EditorialSectionProps> = ({
       </div>
     </section>
   );
-};
+});
+EditorialSection.displayName = 'EditorialSection';

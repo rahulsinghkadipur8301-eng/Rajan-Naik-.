@@ -14,7 +14,6 @@ interface CompactHeaderProps {
   setLang: (next: CompactLang) => void;
   t: CompactDictionary;
   activeNav: NavTarget;
-  scrollProgress: number; // 0..1
   onNavigateTarget: (target: NavTarget) => void;
   onNavigateSection: (sectionId: CompactSectionId) => void;
   onOpenManogat: () => void;
@@ -25,12 +24,11 @@ interface CompactHeaderProps {
   onInstallApp?: () => void;
 }
 
-export const CompactHeader: React.FC<CompactHeaderProps> = ({
+export const CompactHeader: React.FC<CompactHeaderProps> = React.memo(({
   lang,
   setLang,
   t,
   activeNav,
-  scrollProgress,
   onNavigateTarget,
   onNavigateSection,
   onOpenManogat,
@@ -84,7 +82,7 @@ export const CompactHeader: React.FC<CompactHeaderProps> = ({
   return (
     <>
       <header
-        className="fixed left-0 right-0 top-0 z-50 border-b border-[#091B35]/10 bg-[#FFFFFF]/98 backdrop-blur-md"
+        className="fixed left-0 right-0 top-0 z-50 border-b border-[#091B35]/10 bg-[#FFFFFF]/[0.985] md:bg-[#FFFFFF]/96 md:backdrop-blur-sm"
         style={{ height: 'var(--header-h)' }}
       >
         <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-2 px-3.5 sm:px-5 md:px-10">
@@ -197,8 +195,8 @@ export const CompactHeader: React.FC<CompactHeaderProps> = ({
           aria-hidden="true"
         >
           <div
-            className="h-full origin-left bg-[#EF791B] transition-transform duration-150 ease-out"
-            style={{ transform: `scaleX(${Math.max(0, Math.min(1, scrollProgress))})` }}
+            className="h-full origin-left bg-[#EF791B]"
+            style={{ transform: 'scaleX(var(--rn-scroll-progress, 0))' }}
           />
         </div>
       </header>
@@ -336,4 +334,5 @@ export const CompactHeader: React.FC<CompactHeaderProps> = ({
       )}
     </>
   );
-};
+});
+CompactHeader.displayName = 'CompactHeader';

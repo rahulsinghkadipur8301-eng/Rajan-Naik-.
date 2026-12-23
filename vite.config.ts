@@ -47,12 +47,19 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'rajan-naik-v6-pwa',
+          cacheId: 'rajan-naik-v7-pwa',
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-          globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2}', 'pwa-*.png', 'apple-touch-icon.png', 'favicon-32x32.png', 'images/rajan-naik-hero-cutout.png'],
+          globPatterns: [
+            '**/*.{js,css,html,ico,svg,woff,woff2}',
+            'pwa-*.png',
+            'apple-touch-icon.png',
+            'favicon-32x32.png',
+            'images/rajan-naik-hero-cutout.webp',
+            'images/section04-podium.webp',
+          ],
           globIgnores: [
             '**/images/gallery/**',
             '**/images/gallery-thumb/**',
@@ -147,6 +154,25 @@ export default defineConfig(() => {
       dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(import.meta.dirname, '.'),
+      },
+    },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (id.includes('node_modules/three/')) return 'vendor-three';
+            if (id.includes('node_modules/pdfjs-dist/')) return 'vendor-pdf';
+            if (id.includes('node_modules/lucide-react/')) return 'vendor-icons';
+            if (
+              id.includes('node_modules/react/') ||
+              id.includes('node_modules/react-dom/') ||
+              id.includes('node_modules/scheduler/')
+            ) {
+              return 'vendor-react';
+            }
+            return undefined;
+          },
+        },
       },
     },
     server: {

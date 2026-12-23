@@ -184,6 +184,7 @@ html[lang='en'] .rn-body {
   height: auto;
   min-height: auto;
   overflow: visible;
+  contain: layout style;
   scroll-snap-align: start;
   scroll-margin-top: 0px;
 }
@@ -533,9 +534,8 @@ html[lang='en'] .rn-body {
   }
 }
 
-/* Smooth gradual bottom alpha mask with NO hard horizontal cutoff */
+/* Smooth gradual bottom alpha mask with NO hard horizontal cutoff (heavy drop-shadow scoped to desktop only) */
 .rn-hero-portrait-mask {
-  filter: drop-shadow(0 8px 26px rgba(9, 21, 34, 0.56));
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
@@ -552,6 +552,12 @@ html[lang='en'] .rn-body {
     rgba(0, 0, 0, 0.28) 90%,
     transparent 99%
   );
+}
+
+@media (min-width: 768px) {
+  .rn-hero-portrait-mask {
+    filter: drop-shadow(0 8px 24px rgba(9, 21, 34, 0.48));
+  }
 }
 
 /* Word-by-word animated side phrases with smooth reveal, hold, and fade */
@@ -674,6 +680,10 @@ html[lang='en'] .rn-body {
 [data-inview='true'] .rn-reveal-photo {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+}
+
+.rn-deck {
+  contain: layout style;
 }
 
 /* Double-buffered 2-photo automatic slideshow deck cards — 500ms crossfade + subtle scale */

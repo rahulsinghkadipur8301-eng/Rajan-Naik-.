@@ -11,7 +11,6 @@ import type { CompactDictionary } from '../../data/compactTranslations';
 
 interface CompactFooterProps {
   t: CompactDictionary;
-  scrollOffsetPx?: number;
   onOpenJoin: () => void;
   onOpenFeedback: () => void;
   onOpenRequest: () => void;
@@ -83,9 +82,8 @@ const SOCIAL_LINKS = [
  * 2) Cinematic Join #Teamrajannaik banner with clear smiling portrait visible on BOTH desktop and mobile
  * 3) Compact #091522 Midnight Navy footer with Quick Links, Share Feedback, verified contact info, Privacy Policy, and Back to Top
  */
-export const CompactFooter: React.FC<CompactFooterProps> = ({
+export const CompactFooter: React.FC<CompactFooterProps> = React.memo(({
   t,
-  scrollOffsetPx = 0,
   onOpenJoin,
   onOpenFeedback,
   onOpenRequest,
@@ -103,6 +101,7 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
   const portraitPhoto = COMPACT_PHOTO_BY_NUM.get(HERO_FEATURE_PHOTO_IDS.portrait);
   const crowdPhoto = COMPACT_PHOTO_BY_NUM.get(HERO_FEATURE_PHOTO_IDS.bannerCrowd);
   const portraitSrc = portraitPhoto?.mediumSrc ?? '/images/gallery-medium/14-welcome-portrait.webp';
+  const portraitThumbSrc = portraitPhoto?.thumbSrc ?? '/images/gallery-thumb/14-welcome-portrait.webp';
   const crowdSrc = crowdPhoto?.mediumSrc ?? '/images/gallery-medium/28-view-from-the-stage.webp';
 
   useEffect(() => {
@@ -119,18 +118,6 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
-
-  // Subtle GPU-only parallax on the crowd background inside the banner
-  const bannerParallaxY = (() => {
-    const el = bannerRef.current;
-    if (!el) return 0;
-    const rect = el.getBoundingClientRect();
-    const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
-    const progress = Math.max(-1, Math.min(1, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
-    return Math.round(progress * 18);
-  })();
-  // Keep scrollOffsetPx referenced so parallax updates cleanly on scroll
-  void scrollOffsetPx;
 
   useEffect(() => {
     if (!sectionsOpen) return;
@@ -176,11 +163,12 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
               >
                 <div className="relative shrink-0">
                   <img
-                    src={portraitSrc}
+                    src={portraitThumbSrc}
                     alt=""
                     width={42}
                     height={42}
                     loading="lazy"
+                    decoding="async"
                     className="h-10 w-10 rounded-full object-cover object-top ring-1 ring-[#FFFFFF]"
                   />
                   <span
@@ -215,16 +203,16 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
         data-testid="join-team-banner"
         data-banner-inview={bannerInView ? 'true' : 'false'}
       >
-        {/* Vibrant authentic crowd photo (88% opacity, 20s 1.00->1.05 cinematic zoom + subtle parallax) */}
+        {/* Vibrant authentic crowd photo (88% opacity, 20s 1.00->1.05 cinematic zoom) */}
         <div
-          className="pointer-events-none absolute -inset-y-6 inset-x-0 -z-20 will-change-transform"
-          style={{ transform: `translate3d(0, ${bannerParallaxY}px, 0)` }}
+          className="pointer-events-none absolute -inset-y-6 inset-x-0 -z-20"
           aria-hidden="true"
         >
           <img
             src={crowdSrc}
             alt=""
             loading="lazy"
+            decoding="async"
             className="rn-join-bg-zoom h-full w-full object-cover object-[center_44%] opacity-[0.88]"
           />
         </div>
@@ -252,6 +240,7 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
           src={portraitSrc}
           alt={t.fullName}
           loading="lazy"
+          decoding="async"
           className="rn-join-portrait-mask rn-join-reveal pointer-events-none absolute inset-y-0 left-0 -z-10 hidden h-full w-[38%] max-w-[440px] object-cover object-[50%_18%] opacity-100 md:block"
           style={{ transitionDelay: '40ms' }}
         />
@@ -260,11 +249,12 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
           {/* Mobile smiling circular portrait — 100% visible, clear face framing */}
           <div className="rn-join-reveal mb-4 md:hidden" style={{ transitionDelay: '40ms' }}>
             <img
-              src={portraitSrc}
+              src={portraitThumbSrc}
               alt={t.fullName}
               width={104}
               height={104}
               loading="lazy"
+              decoding="async"
               className="h-[104px] w-[104px] rounded-full object-cover object-[50%_18%] opacity-100 ring-2 ring-[#FFD493]/85 shadow-[0_12px_28px_rgba(9,21,34,0.48)]"
             />
           </div>
@@ -478,4 +468,5 @@ export const CompactFooter: React.FC<CompactFooterProps> = ({
       </footer>
     </div>
   );
-};
+});
+CompactFooter.displayName = 'CompactFooter';

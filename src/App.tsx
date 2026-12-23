@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import './i18n';
 import {
   COMPACT_SECTIONS,
@@ -16,26 +16,35 @@ import {
   type InfoStripTopic,
 } from './components/compact/EditorialSection';
 import { CompactFooter } from './components/compact/CompactFooter';
-import { CompactPhotoViewer } from './components/compact/CompactPhotoViewer';
-import {
-  RequestDraftModal,
-  type RequestDraftState,
-} from './components/compact/RequestDraftModal';
-import {
-  TeamJoinModal,
-  type TeamFormState,
-  type TeamModalMode,
-} from './components/compact/TeamJoinModal';
-import { InfoStripModal } from './components/compact/InfoStripModal';
-import { PrivacyPolicyModal } from './components/compact/PrivacyPolicyModal';
 import { MobileBottomNav } from './components/compact/MobileBottomNav';
-import { ManogatPopup } from './components/modals/ManogatPopup';
 import {
   IOSInstallSheet,
   OfflineIndicator,
   PWAInstallBanner,
 } from './components/compact/PWAInstallUI';
 import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall';
+import type { RequestDraftState } from './components/compact/RequestDraftModal';
+import type { TeamFormState, TeamModalMode } from './components/compact/TeamJoinModal';
+
+// Lazy-load heavy PDF.js Manogat viewer and all dialogs so initial mobile bundle parses instantly
+const ManogatPopup = lazy(() =>
+  import('./components/modals/ManogatPopup').then((m) => ({ default: m.ManogatPopup })),
+);
+const CompactPhotoViewer = lazy(() =>
+  import('./components/compact/CompactPhotoViewer').then((m) => ({ default: m.CompactPhotoViewer })),
+);
+const RequestDraftModal = lazy(() =>
+  import('./components/compact/RequestDraftModal').then((m) => ({ default: m.RequestDraftModal })),
+);
+const TeamJoinModal = lazy(() =>
+  import('./components/compact/TeamJoinModal').then((m) => ({ default: m.TeamJoinModal })),
+);
+const InfoStripModal = lazy(() =>
+  import('./components/compact/InfoStripModal').then((m) => ({ default: m.InfoStripModal })),
+);
+const PrivacyPolicyModal = lazy(() =>
+  import('./components/compact/PrivacyPolicyModal').then((m) => ({ default: m.PrivacyPolicyModal })),
+);
 
 const MANOGAT_SESSION_KEY = 'rn_manogat_seen_v1';
 
@@ -70,9 +79,6 @@ export default function App() {
   const scrollerRef = useRef<HTMLElement | null>(null);
   const lastViewerTriggerRef = useRef<HTMLElement | null>(null);
 
-  const [motionPaused, setMotionPaused] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [scrollOffsetPx, setScrollOffsetPx] = useState(0);
   const [activeScreenId, setActiveScreenId] = useState<string>('home');
   const [inViewSections, setInViewSections] = useState<Record<string, boolean>>({});
   const [hoveredWallPhotoId, setHoveredWallPhotoId] = useState<string | null>(null);
@@ -167,11 +173,17 @@ export default function App() {
       raf = 0;
       const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
       const top = scroller.scrollTop;
-      setScrollProgress(Math.max(0, Math.min(1, top / maxScroll)));
-      setScrollOffsetPx(top);
+      const progress = Math.max(0, Math.min(1, top / maxScroll));
+      const clamped = Math.max(0, Math.min(480, top));
+
+      // Write scroll progress & parallax straight to CSS custom properties (ZERO React re-renders during scroll!)
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--rn-scroll-progress', progress.toFixed(4));
+      rootStyle.setProperty('--rn-hero-y', `${(clamped * -0.1).toFixed(1)}px`);
+      rootStyle.setProperty('--rn-portrait-y', `${(clamped * 0.06).toFixed(1)}px`);
 
       if (top + scroller.clientHeight >= scroller.scrollHeight - 80) {
-        setActiveScreenId('contact');
+        setActiveScreenId((prev) => (prev === 'contact' ? prev : 'contact'));
         return;
       }
 
@@ -185,7 +197,7 @@ export default function App() {
           matched = id;
         }
       }
-      setActiveScreenId(matched);
+      setActiveScreenId((prev) => (prev === matched ? prev : matched));
     };
 
     const onScroll = () => {
@@ -285,6 +297,22 @@ export default function App() {
     });
   }, []);
 
+  const handleOpenManogat = useCallback(() => setManogatOpen(true), []);
+  const handleOpenRequest = useCallback(() => setRequestOpen(true), []);
+  const handleOpenGallery = useCallback(() => setViewerIndex(0), []);
+  const handleOpenJoin = useCallback(() => setTeamModalMode('join'), []);
+  const handleOpenFeedback = useCallback(() => setTeamModalMode('feedback'), []);
+  const handleOpenPrivacy = useCallback(() => setPrivacyOpen(true), []);
+  const handleCloseTeamModal = useCallback(() => setTeamModalMode(null), []);
+  const handleCloseRequest = useCallback(() => setRequestOpen(false), []);
+  const handleCloseInfoTopic = useCallback(() => setInfoTopic(null), []);
+  const handleClosePrivacy = useCallback(() => setPrivacyOpen(false), []);
+  const handleBackToTop = useCallback(() => scrollToElementId('home'), [scrollToElementId]);
+  const handleClickWallPhoto = useCallback((idx: number) => setViewerIndex(idx), []);
+  const handleInstallApp = useCallback(() => {
+    void pwa.triggerInstall();
+  }, [pwa.triggerInstall]);
+
   const anyModalOpen =
     manogatOpen ||
     viewerIndex !== null ||
@@ -312,35 +340,31 @@ export default function App() {
 
       {/* Persistent 4-row continuous 55-photo moving wall (94% hero / 40% editorial sections) */}
       <MovingPhotoWall
-        paused={motionPaused || anyModalOpen}
+        paused={anyModalOpen}
         heroActive={heroActive}
         hoveredPhotoId={heroActive ? hoveredWallPhotoId : null}
       />
 
-      {/* Lightweight transparent Navy/Saffron/Gold Three.js ambient silk waves + corner motifs */}
+      {/* Lightweight transparent Navy/Saffron/Gold ambient silk curves (WebGL lazy-loaded desktop-only) */}
       <BackgroundGraphics
-        scrollProgress={scrollProgress}
         heroActive={heroActive}
-        paused={motionPaused || anyModalOpen}
+        paused={anyModalOpen}
       />
 
-      {/* Sticky white header (68px desktop / 54px mobile) */}
+      {/* Sticky white header (68px desktop / 58px mobile) */}
       <CompactHeader
         lang={lang}
         setLang={setLang}
         t={t}
         activeNav={activeNav}
-        scrollProgress={scrollProgress}
         onNavigateTarget={handleNavigateTarget}
         onNavigateSection={handleNavigateSection}
-        onOpenManogat={() => setManogatOpen(true)}
-        onOpenRequest={() => setRequestOpen(true)}
-        onOpenGallery={() => setViewerIndex(0)}
-        onBackToTop={() => scrollToElementId('home')}
+        onOpenManogat={handleOpenManogat}
+        onOpenRequest={handleOpenRequest}
+        onOpenGallery={handleOpenGallery}
+        onBackToTop={handleBackToTop}
         showInstallOption={pwa.canPromptInstall}
-        onInstallApp={() => {
-          void pwa.triggerInstall();
-        }}
+        onInstallApp={handleInstallApp}
       />
 
       {/* Main vertical snap scroll container */}
@@ -350,13 +374,10 @@ export default function App() {
           lang={lang}
           t={t}
           entered={heroEntered}
-          motionPaused={motionPaused}
-          scrollOffsetPx={scrollOffsetPx}
-          onToggleMotion={() => setMotionPaused((v) => !v)}
-          onOpenManogat={() => setManogatOpen(true)}
-          onScrollNext={() => scrollToElementId('neighbourhoods')}
+          motionPaused={anyModalOpen}
+          onOpenManogat={handleOpenManogat}
           onHoverWallPhoto={setHoveredWallPhotoId}
-          onClickWallPhoto={(idx) => setViewerIndex(idx)}
+          onClickWallPhoto={handleClickWallPhoto}
         />
 
         {/* Exactly 7 editorial sections (55 unique approved photos; ID 39 excluded) */}
@@ -368,7 +389,7 @@ export default function App() {
             t={t}
             inView={Boolean(inViewSections[section.id])}
             isActive={activeScreenId === section.id}
-            globalPaused={motionPaused || anyModalOpen}
+            globalPaused={anyModalOpen}
             onSelectPhoto={handleSelectPhoto}
             onOpenInfoTopic={setInfoTopic}
           />
@@ -377,15 +398,14 @@ export default function App() {
         {/* 3-Band Social Strip + Join #Teamrajannaik Banner + #091522 Navy Footer */}
         <CompactFooter
           t={t}
-          scrollOffsetPx={scrollOffsetPx}
-          onOpenJoin={() => setTeamModalMode('join')}
-          onOpenFeedback={() => setTeamModalMode('feedback')}
-          onOpenRequest={() => setRequestOpen(true)}
-          onOpenGallery={() => setViewerIndex(0)}
-          onOpenManogat={() => setManogatOpen(true)}
-          onOpenPrivacy={() => setPrivacyOpen(true)}
+          onOpenJoin={handleOpenJoin}
+          onOpenFeedback={handleOpenFeedback}
+          onOpenRequest={handleOpenRequest}
+          onOpenGallery={handleOpenGallery}
+          onOpenManogat={handleOpenManogat}
+          onOpenPrivacy={handleOpenPrivacy}
           onNavigateSection={handleNavigateSection}
-          onBackToTop={() => scrollToElementId('home')}
+          onBackToTop={handleBackToTop}
         />
       </main>
 
@@ -396,64 +416,71 @@ export default function App() {
         onNavigateTarget={handleNavigateTarget}
       />
 
-      {/* Introductory Manogat PDF letter modal */}
-      <ManogatPopup
-        open={manogatOpen}
-        onClose={handleCloseManogat}
-        labels={t.manogat}
-      />
+      {/* Lazy-loaded modals & PDF.js Manogat viewer (only downloaded when opened) */}
+      <Suspense fallback={null}>
+        {manogatOpen && (
+          <ManogatPopup
+            open={manogatOpen}
+            onClose={handleCloseManogat}
+            labels={t.manogat}
+          />
+        )}
 
-      {/* Compact floating Midnight Navy Photo Viewer (01 / 55) */}
-      <CompactPhotoViewer
-        photos={ORDERED_COMPACT_PHOTOS}
-        activeIndex={viewerIndex}
-        lang={lang}
-        t={t}
-        onChangeIndex={setViewerIndex}
-        onClose={handleCloseViewer}
-      />
+        {viewerIndex !== null && (
+          <CompactPhotoViewer
+            photos={ORDERED_COMPACT_PHOTOS}
+            activeIndex={viewerIndex}
+            lang={lang}
+            t={t}
+            onChangeIndex={setViewerIndex}
+            onClose={handleCloseViewer}
+          />
+        )}
 
-      {/* Join #Teamrajannaik / Feedback modal (WhatsApp + local .txt draft) */}
-      <TeamJoinModal
-        mode={teamModalMode}
-        t={t}
-        form={teamForm}
-        onChangeForm={setTeamForm}
-        onClose={() => setTeamModalMode(null)}
-      />
+        {teamModalMode !== null && (
+          <TeamJoinModal
+            mode={teamModalMode}
+            t={t}
+            form={teamForm}
+            onChangeForm={setTeamForm}
+            onClose={handleCloseTeamModal}
+          />
+        )}
 
-      {/* Compact Share Feedback draft dialog (UTF-8 .txt download) */}
-      <RequestDraftModal
-        open={requestOpen}
-        lang={lang}
-        t={t}
-        draft={draft}
-        onChangeDraft={setDraft}
-        onClose={() => setRequestOpen(false)}
-      />
+        {requestOpen && (
+          <RequestDraftModal
+            open={requestOpen}
+            lang={lang}
+            t={t}
+            draft={draft}
+            onChangeDraft={setDraft}
+            onClose={handleCloseRequest}
+          />
+        )}
 
-      {/* Verified project & public life summary modal for Section 02 & 04 strips */}
-      <InfoStripModal
-        topic={infoTopic}
-        lang={lang}
-        t={t}
-        onClose={() => setInfoTopic(null)}
-      />
+        {infoTopic !== null && (
+          <InfoStripModal
+            topic={infoTopic}
+            lang={lang}
+            t={t}
+            onClose={handleCloseInfoTopic}
+          />
+        )}
 
-      {/* Multilingual Privacy Policy modal */}
-      <PrivacyPolicyModal
-        open={privacyOpen}
-        t={t}
-        onClose={() => setPrivacyOpen(false)}
-      />
+        {privacyOpen && (
+          <PrivacyPolicyModal
+            open={privacyOpen}
+            t={t}
+            onClose={handleClosePrivacy}
+          />
+        )}
+      </Suspense>
 
       {/* Discreet mobile PWA install banner (appears after ~8s for eligible visitors) */}
       <PWAInstallBanner
         visible={pwa.showBanner && !anyModalOpen}
         t={t}
-        onInstall={() => {
-          void pwa.triggerInstall();
-        }}
+        onInstall={handleInstallApp}
         onDismiss={pwa.dismissBanner}
       />
 

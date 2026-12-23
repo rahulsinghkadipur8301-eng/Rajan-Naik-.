@@ -11,10 +11,10 @@ interface MovingPhotoWallProps {
 const FALLBACK_THUMBS = [
   '/images/gallery-thumb/14-welcome-portrait.webp',
   '/images/gallery-thumb/01-meeting-address.webp',
-  '/images/gallery-thumb/09-infra-site-visit.webp',
+  '/images/gallery-thumb/09-construction-site-visit.webp',
   '/images/gallery-thumb/28-view-from-the-stage.webp',
-  '/images/gallery-thumb/22-tiranga-yatra-walk.webp',
-  '/images/gallery-thumb/34-blood-donation-drive.webp',
+  '/images/gallery-thumb/22-march-participants.webp',
+  '/images/gallery-thumb/34-blood-donation-certificates.webp',
   '/images/gallery-thumb/41-evening-welcome.webp',
   '/images/gallery-thumb/02-ceremonial-presentation.webp',
 ] as const;
@@ -48,7 +48,7 @@ function measureWallFallback(): WallMetrics {
  * - Uses lightweight WebP thumbnails with fallback recovery and zero CSS filter on animated GPU layers
  * - Uses static CSS animation durations (55–85s) so rerenders, scrolls, language switches, and toolbar resizes never reset loops
  */
-export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({
+export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = React.memo(({
   paused,
   heroActive,
   hoveredPhotoId = null,
@@ -115,29 +115,6 @@ export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({
     [],
   );
 
-  // Decode replacement thumbnails ahead of display so sliding rows never show blank cards
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    let cancelled = false;
-    const thumbsToWarm = rowsData.flatMap((row) => row.photos.slice(0, 6).map((p) => p.thumbSrc));
-    const preloadBatch = (startIdx: number) => {
-      if (cancelled || startIdx >= thumbsToWarm.length) return;
-      const end = Math.min(thumbsToWarm.length, startIdx + 4);
-      for (let i = startIdx; i < end; i++) {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = thumbsToWarm[i];
-        img.decode?.().catch(() => {});
-      }
-      window.setTimeout(() => preloadBatch(end), 120);
-    };
-    const startTimer = window.setTimeout(() => preloadBatch(0), 60);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(startTimer);
-    };
-  }, [rowsData]);
-
   const handleTileError = useCallback((photo: WallPhotoRef) => {
     const fallbackUrl = FALLBACK_THUMBS[photo.num % FALLBACK_THUMBS.length];
     const img = new Image();
@@ -200,7 +177,7 @@ export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({
                     {expandedPhotos.map((photo, tileIdx) => {
                       const tileW = Math.max(76, Math.round(metrics.rowH * photo.ratio));
                       const src = brokenSrcMap[photo.id] ?? photo.thumbSrc;
-                      const isInitialVisible = copyIdx === 0 && tileIdx < 5;
+                      const isInitialVisible = copyIdx === 0 && tileIdx < 3;
                       return (
                         <div
                           key={`${row.id}-${copyIdx}-${tileIdx}-${photo.id}`}
@@ -219,7 +196,7 @@ export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({
                             width={tileW}
                             height={metrics.rowH}
                             loading="eager"
-                            decoding={isInitialVisible ? 'sync' : 'async'}
+                            decoding="async"
                             fetchPriority={isInitialVisible ? 'high' : 'low'}
                             draggable={false}
                             onError={() => handleTileError(photo)}
@@ -239,4 +216,5 @@ export const MovingPhotoWall: React.FC<MovingPhotoWallProps> = ({
       <div className="rn-wall-ivory-veil" aria-hidden="true" />
     </div>
   );
-};
+});
+MovingPhotoWall.displayName = 'MovingPhotoWall';

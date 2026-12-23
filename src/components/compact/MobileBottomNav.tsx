@@ -30,7 +30,7 @@ const NavIcon: React.FC<{ id: NavTarget; active: boolean }> = ({ id, active }) =
 /**
  * Fixed mobile bottom navigation with 5 accessible outline tabs (>=44px touch targets).
  */
-export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
+export const MobileBottomNav: React.FC<MobileBottomNavProps> = React.memo(({
   activeNav,
   t,
   onNavigateTarget,
@@ -45,7 +45,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#091B35]/12 bg-[#FFFFFF]/98 backdrop-blur-md md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#091B35]/12 bg-[#FFFFFF]/[0.985] md:hidden"
       style={{
         height: 'var(--bottom-nav-h)',
         paddingBottom: 'env(safe-area-inset-bottom, 0px)',
@@ -85,4 +85,5 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       </div>
     </nav>
   );
-};
+});
+MobileBottomNav.displayName = 'MobileBottomNav';

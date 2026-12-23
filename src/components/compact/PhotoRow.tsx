@@ -58,7 +58,7 @@ function preloadAndDecode(src: string): Promise<void> {
  * - Pauses on hover, focus, manual interaction, open viewer, offscreen, or reduced motion.
  * - Includes Previous, Next, Pause/Play controls and accurate counter.
  */
-export const PhotoRow: React.FC<PhotoRowProps> = ({
+export const PhotoRow: React.FC<PhotoRowProps> = React.memo(({
   photos,
   lang,
   openLabel,
@@ -81,34 +81,48 @@ export const PhotoRow: React.FC<PhotoRowProps> = ({
   const [userPaused, setUserPaused] = useState(false);
   const [manualCooldown, setManualCooldown] = useState(false);
   const [isVisibleOnScreen, setIsVisibleOnScreen] = useState(false);
+  const [isNearViewport, setIsNearViewport] = useState(active);
   const [loadedSrcs, setLoadedSrcs] = useState<Record<string, boolean>>(() => {
     const init: Record<string, boolean> = {};
-    // Pre-mark first two visible photos for immediate render
     if (photos[0]) init[photos[0].mediumSrc] = true;
     if (photos[1]) init[photos[1].mediumSrc] = true;
     return init;
   });
 
-  // Track whether this deck itself is actually visible in the viewport
+  // Track both exact on-screen visibility (for slideshow playback) and near-viewport proximity (for lazy prefetch)
   useEffect(() => {
     const node = rootRef.current;
     if (!node || typeof IntersectionObserver === 'undefined') {
       setIsVisibleOnScreen(active);
+      setIsNearViewport(true);
       return;
     }
-    const obs = new IntersectionObserver(
+    const visObs = new IntersectionObserver(
       (entries) => {
         setIsVisibleOnScreen(Boolean(entries[0]?.isIntersecting));
       },
       { threshold: 0.15 },
     );
-    obs.observe(node);
-    return () => obs.disconnect();
+    const nearObs = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setIsNearViewport(true);
+          nearObs.disconnect();
+        }
+      },
+      { rootMargin: '420px 0px' },
+    );
+    visObs.observe(node);
+    nearObs.observe(node);
+    return () => {
+      visObs.disconnect();
+      nearObs.disconnect();
+    };
   }, [active]);
 
-  // Preload & decode all photos in this small group (3–4 items) as soon as section is near/active
+  // Preload & decode remaining photos in this small group (3–4 items) ONLY once section approaches view
   useEffect(() => {
-    if (!active && !isVisibleOnScreen) return;
+    if (!active && !isVisibleOnScreen && !isNearViewport) return;
     let cancelled = false;
     photos.forEach((p) => {
       preloadAndDecode(p.mediumSrc).then(() => {
@@ -119,7 +133,7 @@ export const PhotoRow: React.FC<PhotoRowProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [active, isVisibleOnScreen, photos]);
+  }, [active, isVisibleOnScreen, isNearViewport, photos]);
 
   // Ensure slide stays decoded BEFORE switching visible index
   const goToSlide = useCallback(
@@ -253,12 +267,12 @@ export const PhotoRow: React.FC<PhotoRowProps> = ({
               onPointerLeave={handlePointerLeave}
               onClick={(e) => onSelectPhoto(activePhoto, e.currentTarget)}
             >
-              {/* All photos assigned to this slot remain mounted for zero-flash 500ms crossfade */}
+              {/* Keep visible slide mounted; mount secondary slides only as deck approaches viewport */}
               {slides.map((sPhotos, sIdx) => {
                 const candidate = sPhotos[slotIdx];
                 if (!candidate) return null;
                 const isCurrent = sIdx === slide;
-                const shouldLoad = isCurrent || Boolean(loadedSrcs[candidate.mediumSrc]) || active || isVisibleOnScreen;
+                const shouldLoad = isCurrent || (isNearViewport && Boolean(loadedSrcs[candidate.mediumSrc])) || active || isVisibleOnScreen;
                 if (!shouldLoad) return null;
                 return (
                   <img
@@ -268,7 +282,7 @@ export const PhotoRow: React.FC<PhotoRowProps> = ({
                     aria-hidden={!isCurrent}
                     width={candidate.w}
                     height={candidate.h}
-                    loading="eager"
+                    loading={isNearViewport || active || isVisibleOnScreen ? 'eager' : 'lazy'}
                     decoding="async"
                     draggable={false}
                     data-visible={isCurrent ? 'true' : 'false'}
@@ -338,4 +352,5 @@ export const PhotoRow: React.FC<PhotoRowProps> = ({
       )}
     </div>
   );
-};
+});
+PhotoRow.displayName = 'PhotoRow';

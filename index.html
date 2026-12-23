@@ -29,8 +29,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Preload critical hero portrait -->
-    <link rel="preload" as="image" href="/images/rajan-naik-hero-cutout.png" fetchpriority="high" />
+    <!-- Preload critical hero portrait (83KB alpha WebP) & wall fallback -->
+    <link rel="preload" as="image" type="image/webp" href="/images/rajan-naik-hero-cutout.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/images/gallery-thumb/28-view-from-the-stage.webp" />
 
     <!-- Luxury Typography: Eczar (MR/HI headings), Noto Sans Devanagari (MR/HI body), Playfair Display (EN headings), Manrope (EN body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

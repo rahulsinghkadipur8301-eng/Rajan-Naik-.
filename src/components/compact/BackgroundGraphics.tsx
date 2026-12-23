@@ -1,194 +1,243 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
 
 interface BackgroundGraphicsProps {
-  scrollProgress: number; // 0..1
   heroActive: boolean;
   paused: boolean;
 }
 
+const FALLBACK_CURVES = Array.from({ length: 12 }, (_, idx) => {
+  const y = 460 + idx * 12;
+  const stroke = idx < 5 ? '#091B35' : idx % 2 === 0 ? '#BE9258' : '#EF791B';
+  return {
+    key: idx,
+    d: `M-40 ${y} C 320 ${y - 44 + idx * 3}, 740 ${y + 38 - idx * 2}, 1480 ${y - 12}`,
+    stroke,
+  };
+});
+
 /**
- * Lightweight transparent Three.js ambient silk curves using ONLY
- * Midnight Navy (#10243B / #3B4A5F), Premium Saffron (#EA741B / #DF8532),
- * and Champagne Gold (#B88746) — ZERO green.
- * Paired with rotating thin ellipse corner motifs matching Rajan_Naik_Navy reference.
+ * Lightweight ambient silk curves using ONLY Midnight Navy, Saffron, and Champagne Gold.
+ * - Mobile (< 768px), reduced motion, and low-memory devices render zero-cost crisp SVG curves
+ *   so scrolling and the 4-row photo wall stay silky smooth without WebGL GPU contention.
+ * - Desktop dynamically lazy-loads Three.js during idle time so it stays out of the initial JS bundle.
  */
-export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
-  scrollProgress,
+export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = React.memo(({
   heroActive,
   paused,
 }) => {
   const mountRef = useRef<HTMLDivElement | null>(null);
-  const stateRef = useRef({ scrollProgress, heroActive, paused });
-  const [useFallback, setUseFallback] = useState(false);
+  const stateRef = useRef({ heroActive, paused });
+  const [enableWebGL, setEnableWebGL] = useState(false);
 
-  stateRef.current = { scrollProgress, heroActive, paused };
+  stateRef.current = { heroActive, paused };
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setUseFallback(true);
+    if (typeof window === 'undefined') return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.innerWidth < 768;
+    const navMem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    const isLowMemory = typeof navMem === 'number' && navMem <= 4;
+
+    if (prefersReduced || isMobile || isLowMemory) {
+      setEnableWebGL(false);
       return;
     }
 
-    const container = mountRef.current;
-    if (!container) return;
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      renderer = new THREE.WebGLRenderer({
-        alpha: true,
-        antialias: true,
-        powerPreference: 'low-power',
-      });
-    } catch {
-      setUseFallback(true);
-      return;
-    }
+    const boot = async () => {
+      if (cancelled || !mountRef.current) return;
+      try {
+        const THREE = await import('three');
+        if (cancelled || !mountRef.current) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    renderer.setPixelRatio(dpr);
-    renderer.setClearColor(0x000000, 0);
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.domElement.style.display = 'block';
-    renderer.domElement.style.width = '100%';
-    renderer.domElement.style.height = '100%';
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+        const container = mountRef.current;
+        const renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          antialias: false,
+          powerPreference: 'low-power',
+        });
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
-    camera.position.z = 1;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        renderer.setPixelRatio(dpr);
+        renderer.setClearColor(0x000000, 0);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.domElement.style.display = 'block';
+        renderer.domElement.style.width = '100%';
+        renderer.domElement.style.height = '100%';
+        container.innerHTML = '';
+        container.appendChild(renderer.domElement);
 
-    const segments = 96;
-    const waveGroup = new THREE.Group();
-    const lines: {
-      line: THREE.Line;
-      baseY: number;
-      amp: number;
-      freq: number;
-      phase: number;
-      speed: number;
-    }[] = [];
+        setEnableWebGL(true);
 
-    const totalLines = 16;
-    const palette = [0x091b35, 0x172e50, 0xbe9258, 0xef791b, 0xa94308];
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+        camera.position.z = 1;
 
-    for (let i = 0; i < totalLines; i++) {
-      const ratio = i / (totalLines - 1);
-      const isNavy = i < 7;
-      const colorHex = isNavy
-        ? i % 2 === 0
-          ? palette[0]
-          : palette[1]
-        : i % 3 === 0
-          ? palette[2]
-          : i % 2 === 0
-            ? palette[3]
-            : palette[4];
-      const positions = new Float32Array((segments + 1) * 3);
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const segments = 64;
+        const waveGroup = new THREE.Group();
+        const lines: {
+          line: InstanceType<typeof THREE.Line>;
+          baseY: number;
+          amp: number;
+          freq: number;
+          phase: number;
+          speed: number;
+        }[] = [];
 
-      const material = new THREE.LineBasicMaterial({
-        color: colorHex,
-        transparent: true,
-        opacity: isNavy ? 0.18 - Math.abs(ratio - 0.25) * 0.09 : 0.22 - Math.abs(ratio - 0.72) * 0.11,
-      });
+        const totalLines = 12;
+        const palette = [0x091b35, 0x172e50, 0xbe9258, 0xef791b, 0xa94308];
 
-      const line = new THREE.Line(geometry, material);
-      waveGroup.add(line);
-      lines.push({
-        line,
-        baseY: -0.22 + (ratio - 0.5) * 0.28,
-        amp: 0.042 + (i % 5) * 0.01,
-        freq: 2.0 + (i % 4) * 0.42,
-        phase: i * 0.3,
-        speed: isNavy ? 0.32 : 0.26,
-      });
-    }
-    scene.add(waveGroup);
+        for (let i = 0; i < totalLines; i++) {
+          const ratio = i / (totalLines - 1);
+          const isNavy = i < 5;
+          const colorHex = isNavy
+            ? i % 2 === 0
+              ? palette[0]
+              : palette[1]
+            : i % 3 === 0
+              ? palette[2]
+              : i % 2 === 0
+                ? palette[3]
+                : palette[4];
+          const positions = new Float32Array((segments + 1) * 3);
+          const geometry = new THREE.BufferGeometry();
+          geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 
-    const updateWaveGeometry = (t: number, progress: number) => {
-      for (let i = 0; i < lines.length; i++) {
-        const cfg = lines[i];
-        const attr = cfg.line.geometry.getAttribute('position') as THREE.BufferAttribute;
-        const arr = attr.array as Float32Array;
-        const drift = progress * 0.48;
-        for (let s = 0; s <= segments; s++) {
-          const u = s / segments;
-          const x = -1.08 + u * 2.16;
-          const env = Math.sin(u * Math.PI);
-          const y =
-            cfg.baseY +
-            Math.sin(u * cfg.freq * Math.PI + t * cfg.speed + cfg.phase + drift) *
-              cfg.amp *
-              (0.45 + 0.55 * env) +
-            Math.cos(u * 1.35 * Math.PI - t * 0.2 + cfg.phase * 0.55) * 0.025;
-          arr[s * 3] = x;
-          arr[s * 3 + 1] = y;
-          arr[s * 3 + 2] = 0;
+          const material = new THREE.LineBasicMaterial({
+            color: colorHex,
+            transparent: true,
+            opacity: isNavy ? 0.18 - Math.abs(ratio - 0.25) * 0.09 : 0.22 - Math.abs(ratio - 0.72) * 0.11,
+          });
+
+          const line = new THREE.Line(geometry, material);
+          waveGroup.add(line);
+          lines.push({
+            line,
+            baseY: -0.22 + (ratio - 0.5) * 0.28,
+            amp: 0.042 + (i % 5) * 0.01,
+            freq: 2.0 + (i % 4) * 0.42,
+            phase: i * 0.34,
+            speed: isNavy ? 0.32 : 0.26,
+          });
         }
-        attr.needsUpdate = true;
+        scene.add(waveGroup);
+
+        const readScrollProgress = () => {
+          const raw = getComputedStyle(document.documentElement).getPropertyValue('--rn-scroll-progress');
+          const parsed = Number.parseFloat(raw);
+          return Number.isFinite(parsed) ? parsed : 0;
+        };
+
+        const updateWaveGeometry = (t: number, progress: number) => {
+          const drift = progress * 0.48;
+          for (let i = 0; i < lines.length; i++) {
+            const cfg = lines[i];
+            const attr = cfg.line.geometry.getAttribute('position') as {
+              array: Float32Array;
+              needsUpdate: boolean;
+            };
+            const arr = attr.array;
+            for (let s = 0; s <= segments; s++) {
+              const u = s / segments;
+              const x = -1.08 + u * 2.16;
+              const env = Math.sin(u * Math.PI);
+              const y =
+                cfg.baseY +
+                Math.sin(u * cfg.freq * Math.PI + t * cfg.speed + cfg.phase + drift) *
+                  cfg.amp *
+                  (0.45 + 0.55 * env) +
+                Math.cos(u * 1.35 * Math.PI - t * 0.2 + cfg.phase * 0.55) * 0.025;
+              arr[s * 3] = x;
+              arr[s * 3 + 1] = y;
+              arr[s * 3 + 2] = 0;
+            }
+            attr.needsUpdate = true;
+          }
+          waveGroup.position.y = -progress * 0.12;
+          const targetScale = stateRef.current.heroActive ? 0.85 : 1;
+          waveGroup.scale.y += (targetScale - waveGroup.scale.y) * 0.06;
+        };
+
+        const onResize = () => {
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        };
+        window.addEventListener('resize', onResize, { passive: true });
+
+        let rafId = 0;
+        let time = 0;
+        let lastTs = performance.now();
+        let hidden = document.hidden;
+        let frameAccum = 0;
+
+        const onVis = () => {
+          hidden = document.hidden;
+        };
+        document.addEventListener('visibilitychange', onVis);
+
+        const onContextLost = (e: Event) => {
+          e.preventDefault();
+          setEnableWebGL(false);
+        };
+        renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+        updateWaveGeometry(0, readScrollProgress());
+        renderer.render(scene, camera);
+
+        // Cap ambient background silk wave updates to ~30fps on desktop to save battery/CPU
+        const tick = (now: number) => {
+          rafId = requestAnimationFrame(tick);
+          if (hidden || stateRef.current.paused) {
+            lastTs = now;
+            return;
+          }
+          const dt = Math.min(0.05, (now - lastTs) / 1000);
+          lastTs = now;
+          frameAccum += dt;
+          if (frameAccum < 0.032) return;
+          time += frameAccum;
+          frameAccum = 0;
+          updateWaveGeometry(time, readScrollProgress());
+          renderer.render(scene, camera);
+        };
+        rafId = requestAnimationFrame(tick);
+
+        cleanup = () => {
+          cancelAnimationFrame(rafId);
+          window.removeEventListener('resize', onResize);
+          document.removeEventListener('visibilitychange', onVis);
+          renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+          for (const cfg of lines) {
+            cfg.line.geometry.dispose();
+            (cfg.line.material as { dispose: () => void }).dispose();
+          }
+          renderer.dispose();
+          if (container.contains(renderer.domElement)) {
+            container.removeChild(renderer.domElement);
+          }
+        };
+      } catch {
+        setEnableWebGL(false);
       }
-      waveGroup.position.y = -progress * 0.12;
-      const targetScale = stateRef.current.heroActive ? 0.85 : 1;
-      waveGroup.scale.y += (targetScale - waveGroup.scale.y) * 0.06;
     };
 
-    const onResize = () => {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    };
-    window.addEventListener('resize', onResize, { passive: true });
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void }).requestIdleCallback;
+    const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
 
-    let rafId = 0;
-    let time = 0;
-    let lastTs = performance.now();
-    let hidden = document.hidden;
-
-    const onVis = () => {
-      hidden = document.hidden;
-    };
-    document.addEventListener('visibilitychange', onVis);
-
-    const onContextLost = (e: Event) => {
-      e.preventDefault();
-      setUseFallback(true);
-    };
-    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
-
-    updateWaveGeometry(0, stateRef.current.scrollProgress);
-    renderer.render(scene, camera);
-
-    const tick = (now: number) => {
-      rafId = requestAnimationFrame(tick);
-      if (hidden || stateRef.current.paused) {
-        lastTs = now;
-        return;
-      }
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
-      lastTs = now;
-      time += dt;
-      updateWaveGeometry(time, stateRef.current.scrollProgress);
-      renderer.render(scene, camera);
-    };
-    rafId = requestAnimationFrame(tick);
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    if (ric) {
+      idleId = ric(() => void boot(), { timeout: 1800 });
+    } else {
+      timeoutId = window.setTimeout(() => void boot(), 900);
+    }
 
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', onVis);
-      renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
-      for (const cfg of lines) {
-        cfg.line.geometry.dispose();
-        (cfg.line.material as THREE.Material).dispose();
-      }
-      renderer.dispose();
-      if (container.contains(renderer.domElement)) {
-        container.removeChild(renderer.domElement);
-      }
+      cancelled = true;
+      if (idleId !== undefined && cic) cic(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      cleanup?.();
     };
   }, []);
 
@@ -203,7 +252,7 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
     >
       {/* Delicate rotating thin ellipse corner motifs (Navy/Copper/Gold) */}
       <svg
-        className={`absolute -left-24 top-[18%] h-[320px] w-[320px] opacity-30 ${paused ? '' : 'rn-motif-spin'}`}
+        className={`absolute -left-24 top-[18%] hidden h-[320px] w-[320px] opacity-30 md:block ${paused ? '' : 'rn-motif-spin'}`}
         viewBox="0 0 320 320"
         fill="none"
       >
@@ -213,7 +262,7 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
       </svg>
 
       <svg
-        className={`absolute -right-24 bottom-[10%] h-[300px] w-[300px] opacity-24 ${paused ? '' : 'rn-motif-spin-reverse'}`}
+        className={`absolute -right-24 bottom-[10%] hidden h-[300px] w-[300px] opacity-24 md:block ${paused ? '' : 'rn-motif-spin-reverse'}`}
         viewBox="0 0 300 300"
         fill="none"
       >
@@ -221,30 +270,30 @@ export const BackgroundGraphics: React.FC<BackgroundGraphicsProps> = ({
         <ellipse cx="150" cy="150" rx="112" ry="54" stroke="#EF791B" strokeWidth="0.65" transform="rotate(10 150 150)" />
       </svg>
 
-      {useFallback ? (
+      {!enableWebGL && (
         <svg
           className="h-full w-full"
           viewBox="0 0 1440 900"
           preserveAspectRatio="none"
           fill="none"
         >
-          {Array.from({ length: 12 }).map((_, idx) => {
-            const y = 460 + idx * 12;
-            const stroke = idx < 5 ? '#091B35' : idx % 2 === 0 ? '#BE9258' : '#EF791B';
-            return (
-              <path
-                key={idx}
-                d={`M-40 ${y} C 320 ${y - 44 + idx * 3}, 740 ${y + 38 - idx * 2}, 1480 ${y - 12}`}
-                stroke={stroke}
-                strokeWidth="1"
-                opacity={0.14}
-              />
-            );
-          })}
+          {FALLBACK_CURVES.map((c) => (
+            <path
+              key={c.key}
+              d={c.d}
+              stroke={c.stroke}
+              strokeWidth="1"
+              opacity={0.14}
+            />
+          ))}
         </svg>
-      ) : (
-        <div ref={mountRef} className="h-full w-full" />
       )}
+      <div
+        ref={mountRef}
+        className="absolute inset-0 h-full w-full"
+        style={{ opacity: enableWebGL ? 1 : 0, transition: 'opacity 600ms ease' }}
+      />
     </div>
   );
-};
+});
+BackgroundGraphics.displayName = 'BackgroundGraphics';
